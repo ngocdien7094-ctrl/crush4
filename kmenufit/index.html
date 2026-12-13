@@ -4,129 +4,191 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K-MenuFit demo</title>
-<meta name="claude:search" content="Bản demo của K-MenuFit (메뉴핏 AI): chủ quán cà phê hoặc quán ăn nhập món mới, giá, giờ bán và kênh đăng, rồi nhận câu mở đầu, caption kèm hashtag, dòng bảng menu và danh sách cảnh quay 20 giây bằng tiếng Hàn và tiếng Việt đặt cạnh nhau, do AI viết theo quy tắc giữ nguyên giá và giờ. Có tải ảnh món cho AI xem, video xem trước 20 giây dạng khung điện thoại với hình minh hoạ, màn hình đăng nhập, gói miễn phí và gói chủ quán, giới hạn số món mỗi tháng. Giao diện xanh dương và hồng, logo AD.">
+<meta name="claude:search" content="Bản demo của K-MenuFit (메뉴핏 AI), app một trang có tab Trang chủ, Tạo nội dung, Món mẫu và Mô hình kinh doanh, đổi giao diện Hàn, Việt, Anh. Chủ quán cà phê hoặc quán ăn nhập món mới, giá, giờ bán, có thể tải ảnh món, rồi AI viết câu mở đầu, caption, dòng bảng menu và danh sách cảnh quay 20 giây kèm video xem trước, giữ nguyên giá và giờ. Có đăng nhập, gói miễn phí và gói chủ quán, thanh kéo tính doanh thu. Màu xanh dương và hồng, hình minh hoạ vẽ tay, logo AD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---blue:#1f4fff;--blue2:#1638c4;--pink:#ff3d8b;
---bg:light-dark(#ffffff,#0d1020);--ink:light-dark(#111633,#eef0ff);--mut:light-dark(#4d5680,#a9b0d6);
---soft:light-dark(#f1f4ff,#161b34);--psoft:light-dark(#fff0f6,#2a1426);--line:light-dark(#d6dcf5,#2b3152);--card:light-dark(#fff,#131830)}
+--blue:#1f4fff;--blue2:#1638c4;--pink:#ff3d8b;--deep:#0e1a66;
+--bg:light-dark(#f4f6fc,#0b0e1c);--ink:light-dark(#111633,#eef0ff);--mut:light-dark(#4d5680,#a9b0d6);
+--soft:light-dark(#eef1fb,#161b34);--psoft:light-dark(#fff0f6,#2a1426);--line:light-dark(#dfe3f3,#2b3152);--card:light-dark(#fff,#131830);--eye:light-dark(#e0115f,#ff6fa8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html{scroll-padding-top:130px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 :lang(ko){font-family:"Noto Sans KR","Be Vietnam Pro",system-ui,sans-serif}
-h1,h2,h3{line-height:1.1;margin:0;word-break:keep-all}
-:lang(ko) p,.board,.phone{word-break:keep-all}
+h1,h2,h3{line-height:1.12;margin:0;word-break:keep-all}
+p{margin:0}
+:lang(ko) p,.board{word-break:keep-all}
 button,input,select{font:inherit;font-size:16px}
-button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:600}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px;font-weight:600;color:inherit;background:none}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.vi{display:block;font-size:13px;color:var(--mut);font-weight:400}
 .hide{display:none!important}
 .pri{background:var(--blue);color:#fff}.pri:hover{background:var(--blue2)}
-.pk{background:var(--pink);color:#fff}
-.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
-.logo{width:44px;height:44px;flex:none}
-.demo{background:var(--pink);color:#fff;font-size:13px;text-align:center;padding:6px 16px}
+.pk{background:var(--pink);color:#fff;box-shadow:0 6px 0 -2px rgba(255,61,139,.25)}
+.ghost{border:1.5px solid currentColor}
+.note{font-size:13px;color:var(--mut)}
+.eye{color:var(--eye);font-weight:800;font-size:14px}
+.wrap{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
 
-/* login */
-#login{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.hero{background:var(--blue);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:28px;justify-content:center;position:relative;overflow:hidden}
-.hero>*{position:relative;z-index:1}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
-.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}
-.hero p{margin:0;max-width:34em;opacity:.92}
-.stage{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.scene{flex:1 1 220px;max-width:420px;min-width:200px;border-radius:22px}
-.phone{flex:1 1 260px;background:#fff;color:#111633;border-radius:26px;padding:18px;max-width:380px;box-shadow:0 24px 0 -8px rgba(0,0,0,.18);border:6px solid #0e1a66}
-.phone small{color:#4d5680;display:block;font-size:13px}
-.phone .line{font-weight:800;font-size:17px;margin:4px 0 12px}
-.phone .cap{background:#fff0f6;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:8px}
-.phone .cap b{color:#d81b6a}
-.auth{display:flex;align-items:center;justify-content:center;padding:clamp(24px,5vw,64px)}
-.auth form{width:100%;max-width:400px;display:grid;gap:14px}
-.tabs{display:flex;background:var(--soft);border-radius:14px;padding:4px}
-.tabs button{flex:1;background:transparent;color:var(--mut)}
-.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-right:auto;line-height:1.1}
+.logo{width:42px;height:42px;flex:none}
+.pill{background:var(--deep);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px}
+.lang button{min-height:40px;padding:0 10px;display:grid;justify-items:center;font-size:12px;line-height:1.1;gap:2px;color:var(--mut)}
+.lang button svg{width:18px;height:12px;border-radius:2px}
+.lang button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.cta{min-height:46px;max-width:9em;line-height:1.2;font-size:15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.tabs button{flex:none;min-height:40px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.tabs button[aria-current=page]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+main{padding-top:20px;padding-bottom:40px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,32px)}
+.card h2{font-size:clamp(24px,3vw,34px);margin-top:6px}
+
+/* home hero */
+.herocard{position:relative;overflow:hidden;border-radius:28px;background:var(--deep);color:#fff;min-height:min(560px,78vh);display:flex;align-items:flex-end}
+.herocard>svg{position:absolute;inset:0;width:100%;height:100%}
+.herocard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,56,.15) 20%,rgba(8,14,56,.88) 75%)}
+.hc{position:relative;z-index:1;padding:clamp(22px,4vw,48px);display:grid;gap:16px;max-width:720px}
+.hc .eye{color:#ff8fbd}
+.hc h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+.hc p{opacity:.92;max-width:36em}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.hc .ghost{color:#fff;background:rgba(255,255,255,.08)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.step{background:var(--soft);border-radius:18px;padding:16px;display:grid;gap:6px;position:relative}
+.step svg{width:44px;height:44px}
+.step b{font-size:17px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feat{border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr}
+.feat svg{width:100%;height:auto;display:block;aspect-ratio:16/10}
+.feat div{padding:16px 18px;display:grid;gap:6px;align-content:start}
+.feat b{font-size:18px}
+
+/* gallery */
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.chips2 button{min-height:40px;background:var(--soft);font-size:15px}
+.chips2 button[aria-pressed=true]{background:var(--deep);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.gc{border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr}
+.gimg{position:relative}
+.gimg svg{width:100%;height:auto;display:block;aspect-ratio:16/10}
+.tagrow{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--deep);color:#fff}
+.tag.p{background:var(--pink)}
+.gb{padding:16px 18px;display:grid;gap:8px;align-content:start}
+.gb h3{font-size:19px}
+.gb .board{font-weight:700;font-size:15px;background:var(--soft);border-radius:12px;padding:8px 10px}
+.gb .hook{color:var(--mut);font-size:15px}
+.gb button{margin-top:4px}
+
+/* business */
+.copy1{display:inline-flex;align-items:center;gap:8px;background:var(--deep);color:#fff;margin-top:14px}
+.plans2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pl{border:2px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:8px;align-content:start}
+.pl.on{border-color:var(--pink);background:var(--psoft)}
+.pl .pr{font-size:30px;font-weight:800}
+.pl ul{margin:0;padding-left:18px}
+.sim{background:var(--deep);color:#fff;border-radius:26px;padding:clamp(18px,3vw,32px);display:grid;gap:18px}
+.sim h2{font-size:clamp(22px,2.6vw,30px)}
+.sim p{opacity:.85}
+.sl{display:grid;gap:6px}
+.sl div{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.sl output{color:#ff8fbd;font-weight:800}
+input[type=range]{width:100%;accent-color:var(--pink);min-height:32px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:rgba(255,255,255,.08);border-radius:18px;padding:14px}
+.kpi span{font-size:13px;opacity:.8;display:block}
+.kpi b{font-size:clamp(20px,2.6vw,28px)}
+.kpi.main{background:var(--pink)}
+.gtm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gt{background:var(--soft);border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start}
+.gt q{display:block;background:var(--card);border-radius:12px;padding:10px;font-weight:600;quotes:"“" "”"}
+.gt button{justify-self:start;min-height:38px;font-size:14px;color:var(--blue);border:1.5px solid var(--line);background:var(--card)}
+
+/* auth */
+.authc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden}
+.authc .side{background:var(--blue);color:#fff;padding:clamp(20px,3vw,36px);display:grid;gap:14px;align-content:center}
+.authc .side svg{width:100%;max-width:380px;height:auto;border-radius:18px}
+.authc form{padding:clamp(20px,3vw,36px);display:grid;gap:14px;align-content:center;max-width:460px;width:100%;margin:auto}
+.atabs{display:flex;background:var(--soft);border-radius:14px;padding:4px}
+.atabs button{flex:1;color:var(--mut)}
+.atabs button[aria-selected=true]{background:var(--card);color:var(--ink)}
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
 input,select{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 input:focus{border-color:var(--blue)}
-.note{font-size:13px;color:var(--mut);margin:0}
-.or{text-align:center;font-size:13px;color:var(--mut)}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .plan{border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;display:block;font-weight:400}
 .plan input{width:auto;min-height:0;margin:0 6px 0 0}
 .plan:has(input:checked){border-color:var(--pink);background:var(--psoft)}
-.plan b{font-size:15px}
 
 /* app */
-header{background:var(--blue);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-header .brand{margin-right:auto}
-header .brand small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--deep);color:#fff;border-radius:20px;padding:12px 16px}
+.sub .who{margin-right:auto;font-weight:700}
+.sub .who small{display:block;font-weight:400;opacity:.8;font-size:13px}
 .badge{background:var(--pink);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
-.use{font-size:13px;line-height:1.3}
-.use b{font-size:15px}
-header button{min-height:40px;padding:0 14px;background:rgba(255,255,255,.14);color:#fff}
-main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:clamp(16px,3vw,36px) max(4vw,16px);max-width:1300px;margin:auto}
-.panel{background:var(--soft);border-radius:20px;padding:20px;display:grid;gap:16px;align-self:start}
+.use{font-size:14px}
+.sub button{min-height:40px;padding:0 14px;background:rgba(255,255,255,.14);color:#fff}
+.aib{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.aib::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.aib.on::before{background:#2fd47a}
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:16px}
 .panel h2{font-size:22px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
-legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .chips label{font-weight:400;display:block}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips span{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;line-height:1.25}
-.chips span i{font-style:normal;font-size:12.5px;color:var(--mut)}
-.chips input:checked+span{border-color:var(--blue);background:var(--blue);color:#fff}
-.chips input:checked+span i{color:#dfe5ff}
+.chips span{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:48px;padding:6px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);cursor:pointer;font-size:15px;line-height:1.25;font-weight:600}
+.chips span i{font-style:normal;font-size:12.5px;color:var(--mut);font-weight:400}
+.chips input:checked+span{border-color:var(--blue);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.chips input:checked+span i{color:var(--blue)}
 .chips input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
-.lock{font-size:12px;color:var(--pink);font-weight:600}
-.row{display:flex;gap:8px;align-items:end}
-.row>*{flex:1}
-#go{min-height:52px;font-size:17px}
-.out{display:grid;gap:18px;align-content:start}
-.ohead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.ohead h2{font-size:clamp(26px,3vw,36px);margin-right:auto}
-.sample{font-size:13px;color:var(--mut)}.src{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--psoft);color:var(--pink)}.src.ai{background:var(--blue);color:#fff}
+.row{display:flex;gap:8px;align-items:end}.row>*{flex:1}
+#go{min-height:54px;font-size:17px}
 #go[disabled]{opacity:.7;cursor:wait}
-.sec{border:1.5px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
-.sec>div{padding:16px 18px}
-.sh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px!important;background:var(--soft)}
-.sh h3{font-size:17px;margin-right:auto}
-.sh h3 .vi{display:inline;margin-left:6px}
-.cp{min-height:36px;padding:0 12px;font-size:14px;background:var(--card);color:var(--blue);border:1.5px solid var(--line)}
-.bi{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:14px}
-.bi>div{display:grid;gap:8px;align-content:start}
-.lh{font-size:13px;font-weight:600;color:var(--mut)}
-.bi>div[lang=vi]{border-left:3px solid var(--pink);padding-left:12px}
-.bi>div[lang=ko]:not(:only-child),.bi>div[lang=en]:not(:only-child){border-left:3px solid var(--blue);padding-left:12px}
-ol{margin:0;padding-left:20px;display:grid;gap:6px}
-.cap2{white-space:pre-line}
-.tags{color:var(--blue);font-weight:600}
-:root[data-theme=dark] .tags{color:#8fa6ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tags{color:#8fa6ff}}
-.board{font-size:19px;font-weight:800}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mut);font-weight:600}
-td .vi{margin-top:2px}
-td:first-child{font-weight:800;color:var(--pink);white-space:nowrap}
-.chk li::marker{color:var(--pink)}
-.scroll{overflow-x:auto}
-.empty{padding:40px 18px;text-align:center;color:var(--mut)}
-
-/* photo upload */
-.file{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--blue);border-radius:14px;padding:10px;background:var(--card)}
+.file{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--blue);border-radius:14px;padding:10px;flex-wrap:wrap}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .file .fb{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
 .file:focus-within{outline:3px solid var(--pink);outline-offset:2px}
 .thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
-.file .x{min-height:36px;padding:0 10px;background:transparent;color:var(--pink);border:1.5px solid var(--pink);margin-left:auto}
-/* video preview */
-.vwrap{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:22px;align-items:center}
-.ph9{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#0e1a66;border:8px solid #0b0f2a;width:100%;max-width:280px;margin:auto;cursor:pointer;padding:0;min-height:0}
+.file .x{min-height:36px;padding:0 10px;color:var(--pink);border:1.5px solid var(--pink);margin-left:auto}
+.out{display:grid;gap:16px;align-content:start}
+.ohead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ohead h2{font-size:clamp(26px,3vw,36px);margin-right:auto}
+.src{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--psoft);color:var(--eye)}
+.src.ai{background:var(--blue);color:#fff}
+.sec{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+.sec>div{padding:16px 18px}
+.sh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px!important;background:var(--soft)}
+.sh h3{font-size:17px;margin-right:auto}
+.cp{min-height:38px;padding:0 12px;font-size:14px;background:var(--card);color:var(--blue);border:1.5px solid var(--line)}
+.bi{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:14px}
+.bi>div{display:grid;gap:8px;align-content:start}
+.lh{font-size:13px;font-weight:600;color:var(--mut)}
+.bi>div[lang=vi]:not(:only-child){border-left:3px solid var(--pink);padding-left:12px}
+.bi>div[lang=ko]:not(:only-child){border-left:3px solid var(--blue);padding-left:12px}
+ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.cap2{white-space:pre-line}
+.tags{color:var(--blue);font-weight:600;margin-top:10px!important}
+.board{font-size:19px;font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td .v2{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+td:first-child{font-weight:800;color:var(--eye);white-space:nowrap}
+.chk li::marker{color:var(--pink)}
+.scroll{overflow-x:auto}
+/* video */
+.vwrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center}
+.ph9{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:var(--deep);border:8px solid #0b0f2a;width:100%;max-width:260px;margin:auto;padding:0;min-height:0}
 .ph9 .img{position:absolute;inset:0;will-change:transform;transform-origin:50% 55%}
 .ph9 .img>*{width:100%;height:100%;object-fit:cover;display:block}
 .vtop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;color:#fff;font-size:12px;font-weight:600}
@@ -139,266 +201,461 @@ td:first-child{font-weight:800;color:var(--pink);white-space:nowrap}
 .vplay{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:rgba(255,61,139,.92);display:flex;align-items:center;justify-content:center}
 .vplay::after{content:"";border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
 .vlist{display:grid;gap:8px}
-.vlist button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;text-align:left;background:var(--soft);color:var(--ink);padding:10px 12px;font-weight:400;border:2px solid transparent;align-items:start}
-.vlist button b{color:var(--pink)}
+.vlist button{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;text-align:left;background:var(--soft);padding:10px 12px;font-weight:400;border:2px solid transparent;align-items:start}
+.vlist button b{color:var(--eye)}
 .vlist button[aria-current=true]{border-color:var(--pink);background:var(--psoft)}
-.vlist .vi{margin-top:2px}
-.vctl{display:flex;gap:8px;flex-wrap:wrap}
-/* modal */
+.vlist .v2{display:block;font-size:13px;color:var(--mut)}
+/* modal, toast, footer */
 .mod{position:fixed;inset:0;background:rgba(10,14,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
-.box{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:640px;width:100%;display:grid;gap:16px;max-height:100%;overflow:auto}
+.box{background:var(--card);color:var(--ink);border-radius:24px;padding:24px;max-width:640px;width:100%;display:grid;gap:16px;max-height:100%;overflow:auto}
 .box h2{font-size:24px}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pc>div{border:2px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
-.pc>div.on{border-color:var(--pink);background:var(--psoft)}
-.pc .pr{font-size:28px;font-weight:800}
-.pc ul{margin:0;padding-left:18px;font-size:15px}
 .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;z-index:10}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;z-index:10;max-width:calc(100% - 32px)}
+footer{border-top:1px solid var(--line);padding-top:20px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;color:var(--mut);font-size:14px}
+footer b{color:var(--ink)}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:inherit}
 
-@media(max-width:900px){#login{grid-template-columns:1fr}main{grid-template-columns:1fr}}
-@media(max-width:700px){.vwrap{grid-template-columns:1fr}}
-@media(max-width:560px){.pair,.plans,.pc{grid-template-columns:1fr}.bi{grid-template-columns:1fr}.bi>div[lang]{border-left:0!important;padding-left:0!important}.bi>div[lang=vi]{border-top:2px dashed var(--pink);padding-top:10px!important}
-.use{order:5;width:100%}}
+@media(max-width:900px){.grid,.authc{grid-template-columns:1fr}.feats,.gtm{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:700px){.vwrap{grid-template-columns:1fr}.plans2,.kpis{grid-template-columns:1fr}.brand .pill{display:none}}
+@media(max-width:560px){.pair,.plans{grid-template-columns:1fr}.bi{grid-template-columns:1fr}.bi>div[lang]{border-left:0!important;padding-left:0!important}.bi>div[lang=vi]:not(:only-child){border-top:2px dashed var(--pink);padding-top:10px!important}
+.brand{font-size:16px}.logo{width:36px;height:36px}.cta{font-size:13px;padding:0 10px;max-width:7.5em}.lang button{padding:0 7px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 48 48"><rect x="1" y="1" width="30" height="30" rx="9" fill="#1f4fff" stroke="#fff" stroke-width="2"/><rect x="17" y="17" width="30" height="30" rx="9" fill="#ff3d8b" stroke="#fff" stroke-width="2"/><text x="16" y="23" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">A</text><text x="32" y="39" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">D</text></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lg" viewBox="0 0 48 48"><rect x="1" y="1" width="30" height="30" rx="9" fill="#1f4fff" stroke="#fff" stroke-width="2"/><rect x="17" y="17" width="30" height="30" rx="9" fill="#ff3d8b" stroke="#fff" stroke-width="2"/><text x="16" y="23" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">A</text><text x="32" y="39" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">D</text></symbol>
+<symbol id="fkr" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff" stroke="#ccc" stroke-width=".5"/><path d="M6 6a3 3 0 0 1 6 0z" fill="#cd2e3a"/><path d="M6 6a3 3 0 0 0 6 0z" fill="#0047a0"/><g stroke="#111" stroke-width=".8"><path d="M2 2.5l1.6 1.2M14.4 8.3l1.6 1.2M2 9.5l1.6-1.2M14.4 3.7l1.6-1.2"/></g></symbol>
+<symbol id="fvn" viewBox="0 0 18 12"><rect width="18" height="12" fill="#da251d"/><path d="M9 2.4l1.06 3.2h3.36l-2.72 1.98 1.04 3.2L9 8.8l-2.74 1.98 1.04-3.2-2.72-1.98h3.36z" fill="#ff0"/></symbol>
+<symbol id="fen" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><g fill="#b22234"><rect width="18" height="1.4"/><rect y="2.8" width="18" height="1.4"/><rect y="5.6" width="18" height="1.4"/><rect y="8.4" width="18" height="1.4"/><rect y="11" width="18" height="1"/></g><rect width="8" height="6.4" fill="#3c3b6e"/></symbol>
 <symbol id="food" viewBox="0 0 400 300">
- <rect width="400" height="300" fill="#ffe3ef"/>
- <circle cx="250" cy="140" r="120" fill="#ff3d8b"/>
- <circle cx="80" cy="60" r="34" fill="#ffffff" opacity=".55"/>
- <rect y="228" width="400" height="72" fill="#1f4fff"/>
- <rect y="222" width="400" height="10" fill="#4f74ff"/>
- <ellipse cx="300" cy="236" rx="70" ry="9" fill="#0e1a66" opacity=".35"/>
- <ellipse cx="196" cy="234" rx="44" ry="7" fill="#0e1a66" opacity=".35"/>
- <path d="M150 92h92l-12 140h-68z" fill="#eef3ff"/>
- <path d="M155 150h82l-7 82h-68z" fill="#8a5a3c"/>
- <path d="M155 150h82l-1 14h-80z" fill="#a8734f"/>
- <path d="M152 112h88l-3 38h-82z" fill="#fff6ea"/>
- <path d="M226 96h10l-10 134h-6z" fill="#ffffff" opacity=".7"/>
- <rect x="144" y="84" width="104" height="12" rx="6" fill="#d6defa"/>
+ <rect width="400" height="300" fill="#ffe3ef"/><circle cx="250" cy="140" r="120" fill="#ff3d8b"/><circle cx="80" cy="60" r="34" fill="#fff" opacity=".55"/>
+ <rect y="228" width="400" height="72" fill="#1f4fff"/><rect y="222" width="400" height="10" fill="#4f74ff"/>
+ <ellipse cx="300" cy="236" rx="70" ry="9" fill="#0e1a66" opacity=".35"/><ellipse cx="196" cy="234" rx="44" ry="7" fill="#0e1a66" opacity=".35"/>
+ <path d="M150 92h92l-12 140h-68z" fill="#eef3ff"/><path d="M155 150h82l-7 82h-68z" fill="#8a5a3c"/><path d="M155 150h82l-1 14h-80z" fill="#a8734f"/><path d="M152 112h88l-3 38h-82z" fill="#fff6ea"/>
+ <path d="M226 96h10l-10 134h-6z" fill="#fff" opacity=".7"/><rect x="144" y="84" width="104" height="12" rx="6" fill="#d6defa"/>
  <rect x="206" y="30" width="9" height="70" rx="4" fill="#ff3d8b" transform="rotate(14 210 65)"/>
- <path d="M240 224c-4-30 30-46 62-46s66 16 62 46z" fill="#d98f3e"/>
- <path d="M252 206c10-18 30-24 50-24s40 6 50 24c-14-8-32-11-50-11s-36 3-50 11z" fill="#f2c27b"/>
+ <path d="M240 224c-4-30 30-46 62-46s66 16 62 46z" fill="#d98f3e"/><path d="M252 206c10-18 30-24 50-24s40 6 50 24c-14-8-32-11-50-11s-36 3-50 11z" fill="#f2c27b"/>
  <path d="M262 192l12 22M290 182l6 30M318 182l-4 30M344 192l-12 22" stroke="#b8702c" stroke-width="4" stroke-linecap="round"/>
  <g fill="#fff"><circle cx="280" cy="196" r="2.5"/><circle cx="305" cy="190" r="2.5"/><circle cx="330" cy="197" r="2.5"/><circle cx="296" cy="204" r="2"/><circle cx="318" cy="205" r="2"/></g>
 </symbol>
+<symbol id="latte" viewBox="0 0 400 250">
+ <rect width="400" height="250" fill="#dfe6ff"/><circle cx="290" cy="90" r="110" fill="#1f4fff"/><rect y="200" width="400" height="50" fill="#0e1a66"/>
+ <ellipse cx="200" cy="206" rx="56" ry="8" fill="#000" opacity=".3"/>
+ <path d="M150 50h100l-12 156h-76z" fill="#f4f7ff"/><path d="M156 112h88l-8 94h-72z" fill="#c69468"/><path d="M154 82h92l-2 30h-88z" fill="#fffaf2"/><path d="M154 74h92l-1 10h-90z" fill="#f0d6b8"/>
+ <g fill="#fff"><circle cx="176" cy="78" r="2"/><circle cx="196" cy="76" r="2"/><circle cx="220" cy="79" r="2"/></g>
+ <path d="M236 54h10l-12 152h-6z" fill="#fff" opacity=".7"/><rect x="144" y="42" width="112" height="12" rx="6" fill="#c9d3ff"/>
+ <rect x="208" y="0" width="9" height="56" rx="4" fill="#ff3d8b" transform="rotate(12 212 30)"/>
+ <g fill="#fff" opacity=".85"><rect x="166" y="130" width="22" height="18" rx="4" transform="rotate(-12 177 139)"/><rect x="196" y="150" width="20" height="17" rx="4" transform="rotate(10 206 158)"/></g>
+</symbol>
+<symbol id="bowl" viewBox="0 0 400 250">
+ <rect width="400" height="250" fill="#ffe8d6"/><circle cx="110" cy="80" r="90" fill="#ff3d8b"/><rect y="196" width="400" height="54" fill="#1f4fff"/>
+ <path d="M150 40c-10 20 10 30 0 50M200 30c-10 20 10 30 0 50M250 40c-10 20 10 30 0 50" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+ <ellipse cx="200" cy="206" rx="120" ry="12" fill="#000" opacity=".25"/>
+ <path d="M80 120h240c0 60-54 90-120 90S80 180 80 120z" fill="#fff"/><path d="M80 120h240c-2 10-6 18-10 26H90c-4-8-8-16-10-26z" fill="#1f4fff"/>
+ <ellipse cx="200" cy="120" rx="120" ry="22" fill="#f3d9a4"/>
+ <path d="M110 118c20-10 40 8 60-2s40 8 60-2 40 8 60-2" stroke="#fff4d6" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <g fill="#6b5a4c"><ellipse cx="150" cy="112" rx="14" ry="8"/><ellipse cx="236" cy="124" rx="14" ry="8"/><ellipse cx="200" cy="108" rx="13" ry="7"/></g>
+ <g fill="#c8b6a6"><ellipse cx="150" cy="110" rx="10" ry="5"/><ellipse cx="236" cy="122" rx="10" ry="5"/></g>
+ <g fill="#3aa35b"><circle cx="176" cy="126" r="5"/><circle cx="262" cy="112" r="5"/><circle cx="126" cy="124" r="4"/></g>
+ <rect x="250" y="40" width="8" height="120" rx="4" fill="#8a5a3c" transform="rotate(28 254 100)"/><rect x="266" y="44" width="8" height="120" rx="4" fill="#a8734f" transform="rotate(32 270 104)"/>
+</symbol>
+<symbol id="cake" viewBox="0 0 400 250">
+ <rect width="400" height="250" fill="#e8eeff"/><circle cx="300" cy="70" r="90" fill="#ff3d8b" opacity=".9"/><rect y="200" width="400" height="50" fill="#0e1a66"/>
+ <ellipse cx="200" cy="200" rx="130" ry="22" fill="#fff"/><ellipse cx="200" cy="196" rx="112" ry="16" fill="#eef1fb"/>
+ <path d="M110 130l150-40v96l-150 8z" fill="#fff6ea"/><path d="M260 90l50 20v80l-50-4z" fill="#f2dcc0"/>
+ <path d="M110 150l150-20v12l-150 18z" fill="#ff8fbd"/><path d="M260 130l50 8v10l-50-6z" fill="#e56d9c"/>
+ <path d="M110 130l150-40 50 20-150 36z" fill="#fff"/>
+ <circle cx="200" cy="108" r="20" fill="#e11d48"/><path d="M190 92c6-8 14-8 20 0-6 2-14 2-20 0z" fill="#3aa35b"/>
+ <g fill="#ffd3e5"><circle cx="194" cy="104" r="2"/><circle cx="206" cy="112" r="2"/><circle cx="198" cy="116" r="2"/></g>
+</symbol>
+<symbol id="cafe" viewBox="0 0 600 400">
+ <rect width="600" height="400" fill="#0e1a66"/>
+ <rect x="330" y="30" width="240" height="230" rx="8" fill="#1f4fff" opacity=".55"/><circle cx="500" cy="90" r="26" fill="#ffd3e5" opacity=".8"/>
+ <path d="M450 30v230M330 145h240" stroke="#0e1a66" stroke-width="8"/>
+ <g fill="#2b3a9e"><rect x="345" y="190" width="30" height="70"/><rect x="380" y="170" width="40" height="90"/><rect x="470" y="200" width="36" height="60"/><rect x="512" y="180" width="44" height="80"/></g>
+ <rect x="40" y="40" width="230" height="130" rx="10" fill="#0a1033" stroke="#3a4bb8" stroke-width="4"/>
+ <rect x="62" y="62" width="110" height="12" rx="6" fill="#ff8fbd"/><g fill="#c9d3ff" opacity=".85"><rect x="62" y="88" width="170" height="8" rx="4"/><rect x="62" y="106" width="140" height="8" rx="4"/><rect x="62" y="124" width="160" height="8" rx="4"/><rect x="62" y="142" width="100" height="8" rx="4"/></g>
+ <g stroke="#3a4bb8" stroke-width="3"><path d="M150 0v40M300 0v60M440 0v20"/></g>
+ <g fill="#ff3d8b"><path d="M280 60h40l12 26h-64z"/><path d="M420 20h40l12 26h-64z"/></g>
+ <g fill="#ffd3e5" opacity=".18"><circle cx="300" cy="100" r="50"/><circle cx="440" cy="60" r="50"/></g>
+ <rect x="0" y="290" width="600" height="110" fill="#0a1033"/><rect x="0" y="280" width="600" height="14" fill="#2a3a9a"/>
+ <rect x="60" y="196" width="130" height="86" rx="12" fill="#c9d3ff"/><rect x="74" y="210" width="102" height="22" rx="6" fill="#0e1a66"/><circle cx="90" cy="221" r="5" fill="#ff3d8b"/>
+ <rect x="96" y="240" width="12" height="20" fill="#5a6ad6"/><rect x="140" y="240" width="12" height="20" fill="#5a6ad6"/><rect x="92" y="262" width="20" height="16" rx="3" fill="#fff"/>
+ <path d="M226 246h34l-4 34h-26z" fill="#fff"/><path d="M276 250h30l-3 30h-24z" fill="#ff8fbd"/>
+ <path d="M520 280h44l-6-40h-32z" fill="#ff3d8b"/><g fill="#3aa35b"><ellipse cx="530" cy="222" rx="14" ry="30" transform="rotate(-20 530 222)"/><ellipse cx="552" cy="218" rx="14" ry="32" transform="rotate(18 552 218)"/><ellipse cx="542" cy="206" rx="12" ry="30"/></g>
+ <ellipse cx="330" cy="268" rx="40" ry="9" fill="#ff3d8b"/><rect x="326" y="268" width="8" height="12" fill="#ff3d8b"/>
+</symbol>
 <symbol id="cam" viewBox="0 0 120 200">
- <rect x="8" y="8" width="104" height="184" rx="18" fill="#0b0f2a"/>
- <rect x="16" y="24" width="88" height="150" rx="8" fill="#ffe3ef"/>
- <path d="M16 140h88v34H16z" fill="#1f4fff"/>
- <circle cx="60" cy="100" r="30" fill="#ff3d8b"/>
- <path d="M48 86h24l-3 34H51z" fill="#fff"/>
- <circle cx="60" cy="16" r="3" fill="#3a4270"/>
- <circle cx="30" cy="36" r="5" fill="#ff3d8b"/>
- <rect x="40" y="33" width="26" height="6" rx="3" fill="#0b0f2a" opacity=".6"/>
-</symbol></defs></svg>
+ <rect x="8" y="8" width="104" height="184" rx="18" fill="#0b0f2a"/><rect x="16" y="24" width="88" height="150" rx="8" fill="#ffe3ef"/><path d="M16 140h88v34H16z" fill="#1f4fff"/>
+ <circle cx="60" cy="100" r="30" fill="#ff3d8b"/><path d="M48 86h24l-3 34H51z" fill="#fff"/><circle cx="60" cy="16" r="3" fill="#3a4270"/><circle cx="30" cy="36" r="5" fill="#ff3d8b"/>
+</symbol>
+<symbol id="i1" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#1f4fff"/><rect x="11" y="10" width="22" height="26" rx="4" fill="#fff"/><path d="M15 17h14M15 23h14M15 29h8" stroke="#1f4fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="i2" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#ff3d8b"/><path d="M22 9l3.2 8.6L34 21l-8.8 3.4L22 33l-3.2-8.6L10 21l8.8-3.4z" fill="#fff"/></symbol>
+<symbol id="i3" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#0e1a66"/><path d="M13 23l6 6 12-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
 
-<!-- LOGIN -->
-<section id="login">
-  <div class="hero">
-    <div class="brand"><svg class="logo"><use href="#lg"/></svg>K-MenuFit <span style="font-weight:400;opacity:.8">메뉴핏 AI</span></div>
-    <div>
-      <h1>신메뉴 문구,<br>가격은 그대로 채널에 맞게</h1>
-      <p style="margin-top:14px">동네 카페·식당의 신메뉴를, 가격 실수 없이 채널 문구와 촬영 컷으로.<br><span lang="vi">Viết quảng cáo tiếng Hàn, đọc lại nghĩa bằng tiếng Việt.</span></p>
+<div class="top">
+  <div class="wrap bar1">
+    <div class="brand"><svg class="logo" aria-hidden="true"><use href="#lg"/></svg><span>K-<br>MenuFit</span><span class="pill">메뉴핏 AI</span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-ui="ko" aria-pressed="true"><svg><use href="#fkr"/></svg>KR</button>
+      <button type="button" data-ui="vi" aria-pressed="false"><svg><use href="#fvn"/></svg>VN</button>
+      <button type="button" data-ui="en" aria-pressed="false"><svg><use href="#fen"/></svg>EN</button>
     </div>
-    <div class="stage">
-    <svg class="scene" viewBox="0 0 400 300" role="img" aria-label="아이스 라떼와 소금빵을 스마트폰으로 촬영하는 그림 · Hình minh hoạ quay latte và bánh mì muối bằng điện thoại"><use href="#food"/><use href="#cam" x="12" y="96" width="78" height="130"/></svg>
-    <div class="phone" aria-label="결과 미리보기 · Xem trước kết quả">
-      <small>메뉴판 한 줄 · Dòng bảng menu</small>
-      <div class="line">모닝 세트 (08~10시) 아메리카노 + 소금빵 5,900원</div>
-      <div class="cap">출근길, 아메리카노 + 소금빵 어때요?<br><b lang="vi">Trên đường đi làm, thử Americano + bánh mì muối nhé?</b></div>
-      <small>확인 필요 · Cần xác nhận: 포장·매장 가격이 같은지</small>
-    </div>
+    <button type="button" class="pk cta" data-go="make" data-t="cta"></button>
+  </div>
+  <nav class="wrap tabs" aria-label="Sections">
+    <button type="button" data-go="home" data-t="tHome"></button>
+    <button type="button" data-go="make" data-t="tMake"></button>
+    <button type="button" data-go="gallery" data-t="tGal"></button>
+    <button type="button" data-go="business" data-t="tBiz"></button>
+  </nav>
+</div>
+
+<main class="wrap">
+<!-- HOME -->
+<section id="v-home" data-view="home" style="display:grid;gap:20px">
+  <div class="herocard">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#cafe"/></svg>
+    <div class="hc">
+      <span class="eye" data-t="heroEye"></span>
+      <h1 data-t="heroH"></h1>
+      <p data-t="heroP"></p>
+      <div class="btns">
+        <button type="button" class="pk" data-go="make" data-t="heroB1"></button>
+        <button type="button" class="ghost" data-go="gallery" data-t="heroB2"></button>
+      </div>
     </div>
   </div>
-  <div class="auth">
+  <div class="card">
+    <span class="eye" data-t="howEye"></span>
+    <h2 data-t="howH"></h2>
+    <div class="steps">
+      <div class="step"><svg><use href="#i1"/></svg><b data-t="st1"></b><span class="note" data-t="st1d"></span></div>
+      <div class="step"><svg><use href="#i2"/></svg><b data-t="st2"></b><span class="note" data-t="st2d"></span></div>
+      <div class="step"><svg><use href="#i3"/></svg><b data-t="st3"></b><span class="note" data-t="st3d"></span></div>
+    </div>
+  </div>
+  <div class="feats">
+    <div class="feat"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#food" width="400" height="300" y="-30"/></svg><div><span class="eye" data-t="f1e"></span><b data-t="f1"></b><p class="note" data-t="f1d"></p></div></div>
+    <div class="feat"><svg viewBox="0 0 400 250" aria-hidden="true"><use href="#latte"/></svg><div><span class="eye" data-t="f2e"></span><b data-t="f2"></b><p class="note" data-t="f2d"></p></div></div>
+    <div class="feat"><svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#0e1a66"/><use href="#cam" x="140" y="20" width="120" height="210"/><circle cx="320" cy="60" r="40" fill="#ff3d8b"/><circle cx="70" cy="190" r="30" fill="#1f4fff"/></svg><div><span class="eye" data-t="f3e"></span><b data-t="f3"></b><p class="note" data-t="f3d"></p></div></div>
+  </div>
+</section>
+
+<!-- MAKE -->
+<section id="v-make" data-view="make" class="hide" style="display:grid;gap:16px">
+  <div class="card authc" id="login">
+    <div class="side">
+      <span class="eye" style="color:#ffd3e5" data-t="authEye"></span>
+      <h2 style="font-size:clamp(24px,3vw,34px)" data-t="authH"></h2>
+      <svg viewBox="0 0 400 300" role="img" aria-hidden="true"><use href="#food"/><use href="#cam" x="12" y="96" width="78" height="130"/></svg>
+    </div>
     <form id="af" novalidate>
-      <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="t-in" aria-selected="true">로그인 <span class="vi" style="display:inline">· Đăng nhập</span></button>
-        <button type="button" role="tab" id="t-up" aria-selected="false">회원가입 <span class="vi" style="display:inline">· Đăng ký</span></button>
+      <div class="atabs" role="tablist">
+        <button type="button" role="tab" id="t-in" aria-selected="true" data-t="login"></button>
+        <button type="button" role="tab" id="t-up" aria-selected="false" data-t="signup"></button>
       </div>
-      <label>이메일 <span class="vi">Email</span><input id="em" type="email" autocomplete="username" placeholder="owner@cafe.kr" required></label>
-      <label>비밀번호 <span class="vi">Mật khẩu</span><input id="pw" type="password" autocomplete="current-password" required></label>
+      <label><span data-t="email"></span><input id="em" type="email" autocomplete="username" placeholder="owner@cafe.kr"></label>
+      <label><span data-t="pw"></span><input id="pw" type="password" autocomplete="current-password"></label>
       <div id="upx" class="hide" style="display:grid;gap:14px">
-        <label>매장 이름 <span class="vi">Tên quán</span><input id="shop0" placeholder="예: 소금빵 카페"></label>
+        <label><span data-t="shop"></span><input id="shop0"></label>
         <div class="plans">
-          <label class="plan"><input type="radio" name="pl" value="free" checked><b>무료 · Miễn phí</b><span class="vi">월 메뉴 2개 · 1 ngôn ngữ</span></label>
-          <label class="plan"><input type="radio" name="pl" value="pro"><b>사장님 플랜</b><span class="vi">9,900원/월 · 10 món · Hàn + Việt</span></label>
+          <label class="plan"><input type="radio" name="pl" value="free" checked><b data-t="pFree"></b><span class="note" style="display:block" data-t="pFreeS"></span></label>
+          <label class="plan"><input type="radio" name="pl" value="pro"><b data-t="pPro"></b><span class="note" style="display:block" data-t="pProS"></span></label>
         </div>
       </div>
       <p id="aerr" class="note" style="color:var(--pink)"></p>
-      <button class="pri" id="asub">로그인 · Đăng nhập</button>
-      <div class="or">또는 · hoặc</div>
-      <button type="button" class="ghost" id="demo" style="color:var(--blue)">데모 계정으로 둘러보기 · Dùng thử tài khoản demo</button>
-      <p class="note">데모 버전: 계정은 이 브라우저에만 저장되고 비밀번호는 저장하지 않습니다. 실제 비밀번호를 쓰지 마세요.<br>Bản giả lập: tài khoản chỉ lưu trên trình duyệt này, không lưu mật khẩu. Đừng dùng mật khẩu thật.</p>
+      <button class="pri" id="asub"></button>
+      <button type="button" class="ghost" id="demo" style="color:var(--blue)" data-t="demo"></button>
+      <p class="note" data-t="authNote"></p>
     </form>
+  </div>
+
+  <div id="app" class="hide" style="display:grid;gap:16px">
+    <div class="sub">
+      <div class="who"><span id="hshop"></span><small id="hmail"></small></div>
+      <span class="badge" id="hplan"></span>
+      <span class="use" id="huse"></span>
+      <button type="button" id="bplan" data-t="plansBtn"></button>
+      <button type="button" id="bout" data-t="logout"></button>
+    </div>
+    <div class="grid">
+      <form class="panel" id="f" novalidate>
+        <span class="eye" data-t="formEye"></span>
+        <h2 data-t="formH"></h2>
+        <span class="aib" id="aib"></span>
+        <div class="row">
+          <label><span><span data-t="shop"></span> <span class="note" id="shoplock"></span></span><input id="shop"></label>
+          <button type="button" class="cp" id="saveshop" style="flex:none;min-height:46px" data-t="save"></button>
+        </div>
+        <div class="pair">
+          <label><span data-t="nKo"></span><input id="nko"></label>
+          <label><span data-t="nVi"></span><input id="nvi"></label>
+        </div>
+        <div>
+          <span style="font-weight:600;font-size:15px" data-t="photo"></span>
+          <div class="file" style="margin-top:6px"><img id="thumb" class="thumb hide" alt=""><label class="fb" for="ph" data-t="pick"></label><input id="ph" type="file" accept="image/png,image/jpeg,image/webp"><span class="note" id="phn"></span><button type="button" class="x hide" id="phx" data-t="del"></button></div>
+        </div>
+        <div class="pair">
+          <label><span data-t="cKo"></span><input id="cko" placeholder="아메리카노 + 소금빵"></label>
+          <label><span data-t="cVi"></span><input id="cvi"></label>
+        </div>
+        <div class="pair">
+          <label><span data-t="fKo"></span><input id="fko" placeholder="오트밀크 무료 변경"></label>
+          <label><span data-t="fVi"></span><input id="fvi"></label>
+        </div>
+        <label><span data-t="price"></span><input id="pr" type="number" inputmode="numeric" min="0" step="100"></label>
+        <div class="pair">
+          <label><span data-t="t1"></span><input id="t1" type="time"></label>
+          <label><span data-t="t2"></span><input id="t2" type="time"></label>
+        </div>
+        <fieldset><legend data-t="lTg"></legend><div class="chips" id="tg"></div></fieldset>
+        <fieldset><legend data-t="lGl"></legend><div class="chips" id="gl"></div></fieldset>
+        <fieldset><legend data-t="lTn"></legend><div class="chips" id="tn"></div></fieldset>
+        <fieldset><legend data-t="lLang"></legend><div class="chips" id="lg2"></div></fieldset>
+        <button class="pk" id="go" data-t="go"></button>
+        <p class="note" data-t="rule"></p>
+      </form>
+      <div class="out" id="out"></div>
+    </div>
   </div>
 </section>
 
-<!-- APP -->
-<section id="app" class="hide">
-  <div class="demo"><span id="aimode">데모 버전 · AI 연결 확인 중 &nbsp;|&nbsp; Bản demo · đang kiểm tra kết nối AI</span></div>
-  <header>
-    <div class="brand"><svg class="logo"><use href="#lg"/></svg><div>K-MenuFit<small id="hshop"></small></div></div>
-    <span class="badge" id="hplan"></span>
-    <div class="use" id="huse"></div>
-    <button id="bplan">요금제 · Gói</button>
-    <button id="bout">로그아웃 · Đăng xuất</button>
-  </header>
-  <main>
-    <form class="panel" id="f" novalidate>
-      <h2>신메뉴 입력 <span class="vi">Nhập món mới</span></h2>
-      <div class="row">
-        <label>매장 이름 <span class="vi">Tên quán <span class="lock" id="shoplock"></span></span><input id="shop" placeholder="예: 소금빵 카페"></label>
-        <button type="button" class="cp" id="saveshop" style="flex:none;min-height:46px">저장 · Lưu</button>
-      </div>
-      <div>
-        <div class="pair">
-          <label>메뉴·세트 이름 * <span class="vi">Tên món (tiếng Hàn)</span><input id="nko" required></label>
-          <label lang="vi">Tên món tiếng Việt <span class="vi">베트남어 이름</span><input id="nvi"></label>
-        </div>
-      </div>
-      <div>
-        <span style="font-weight:600;font-size:15px">메뉴 사진 <span class="vi">Ảnh món (tuỳ chọn) · AI xem ảnh để tả món và gợi ý cảnh quay</span></span>
-        <div class="file" style="margin-top:6px"><img id="thumb" class="thumb hide" alt="올린 메뉴 사진 · Ảnh món đã tải"><label class="fb" for="ph">사진 선택 · Chọn ảnh</label><input id="ph" type="file" accept="image/png,image/jpeg,image/webp"><span class="note" id="phn">JPG·PNG · 사진은 저장되지 않아요 · Ảnh không được lưu lại</span><button type="button" class="x hide" id="phx">삭제 · Xoá</button></div>
-      </div>
-      <div class="pair">
-        <label>구성 <span class="vi">Thành phần (Hàn)</span><input id="cko" placeholder="아메리카노 + 소금빵"></label>
-        <label lang="vi">Thành phần (Việt) <span class="vi">구성 베트남어</span><input id="cvi"></label>
-      </div>
-      <div class="pair">
-        <label>특징·옵션 <span class="vi">Đặc điểm (Hàn)</span><input id="fko" placeholder="오트밀크 무료 변경"></label>
-        <label lang="vi">Đặc điểm (Việt) <span class="vi">특징 베트남어</span><input id="fvi"></label>
-      </div>
-      <div class="pair">
-        <label>가격 (원) <span class="vi">Giá (won)</span><input id="pr" type="number" inputmode="numeric" min="0" step="100"></label>
-        <div></div>
-      </div>
-      <div class="pair">
-        <label>판매 시작 <span class="vi">Giờ bắt đầu bán</span><input id="t1" type="time"></label>
-        <label>판매 종료 <span class="vi">Giờ kết thúc</span><input id="t2" type="time"></label>
-      </div>
-      <fieldset><legend>타깃 고객 <span class="vi">Khách hàng mục tiêu</span></legend><div class="chips" id="tg"></div></fieldset>
-      <fieldset><legend>채널·목표 <span class="vi">Kênh & mục tiêu</span></legend><div class="chips" id="gl"></div></fieldset>
-      <fieldset><legend>톤 <span class="vi">Giọng văn</span></legend><div class="chips" id="tn"></div></fieldset>
-      <fieldset><legend>출력 언어 <span class="vi">Ngôn ngữ đầu ra</span></legend><div class="chips" id="lg2"></div></fieldset>
-      <button class="pk" id="go">문구 만들기 · Tạo nội dung</button>
-      <p class="note">가격·시간은 입력한 값만 사용하고, 없는 정보는 '확인 필요'로 표시합니다.<br>Giá và giờ chỉ lấy đúng như bạn nhập; thông tin thiếu sẽ nằm ở mục "Cần xác nhận".</p>
-    </form>
-    <div class="out" id="out"></div>
-  </main>
+<!-- GALLERY -->
+<section id="v-gallery" data-view="gallery" class="hide">
+  <div class="card">
+    <span class="eye" data-t="galEye"></span>
+    <h2 data-t="galH"></h2>
+    <div class="chips2" id="gf"></div>
+    <p class="note" data-t="galNote" style="margin-bottom:14px"></p>
+    <div class="gal" id="gal"></div>
+  </div>
 </section>
 
+<!-- BUSINESS -->
+<section id="v-business" data-view="business" class="hide" style="display:grid;gap:20px">
+  <div class="card">
+    <span class="eye" data-t="bizEye"></span>
+    <h2 data-t="bizH"></h2>
+    <p class="note" style="margin-top:8px" data-t="bizP"></p>
+    <button type="button" class="copy1" id="copy1" data-t="copy1"></button>
+  </div>
+  <div class="card">
+    <span class="eye" data-t="plEye"></span>
+    <h2 data-t="plH" style="margin-bottom:16px"></h2>
+    <div class="plans2" id="plans2"></div>
+    <p class="note" style="margin-top:12px" data-t="plNote"></p>
+  </div>
+  <div class="sim">
+    <h2 data-t="simH"></h2>
+    <p data-t="simP"></p>
+    <div class="sl"><div><span data-t="sPaid"></span><output id="o-paid"></output></div><input type="range" id="s-paid" min="0" max="2000" step="10" value="150"></div>
+    <div class="sl"><div><span data-t="sFree"></span><output id="o-free"></output></div><input type="range" id="s-free" min="0" max="10000" step="50" value="1000"></div>
+    <div class="sl"><div><span data-t="sMenus"></span><output id="o-menus"></output></div><input type="range" id="s-menus" min="1" max="10" step="1" value="5"></div>
+    <div class="sl"><div><span data-t="sCost"></span><output id="o-cost"></output></div><input type="range" id="s-cost" min="10" max="500" step="10" value="100"></div>
+    <div class="kpis">
+      <div class="kpi"><span data-t="kRev"></span><b id="k-rev"></b></div>
+      <div class="kpi"><span data-t="kCost"></span><b id="k-cost"></b></div>
+      <div class="kpi main"><span data-t="kNet"></span><b id="k-net"></b></div>
+    </div>
+    <p class="note" style="color:#c9d3ff" data-t="simNote"></p>
+  </div>
+  <div class="card">
+    <span class="eye" data-t="gtmEye"></span>
+    <h2 data-t="gtmH" style="margin-bottom:16px"></h2>
+    <div class="gtm" id="gtm"></div>
+    <p style="margin-top:16px"><b data-t="kpiL"></b> <span data-t="kpiT"></span></p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <b>K-MenuFit (메뉴핏 AI)</b><span data-t="foot"></span>
+  <nav><a href="#home" data-t="tHome"></a><a href="#make" data-t="tMake"></a><a href="#gallery" data-t="tGal"></a><a href="#business" data-t="tBiz"></a></nav>
+</footer>
 <div id="modal"></div>
 
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('kmf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kmf.'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('kmf.'+k)}catch(e){}}};
+
+/* ---------- UI strings (KR / VN / EN) ---------- */
+const S={
+cta:['무료로 시작','Dùng thử miễn phí','Start free'],
+tHome:['홈','Trang chủ','Home'],tMake:['문구 만들기','Tạo nội dung','Create copy'],tGal:['메뉴 예시','Món mẫu','Examples'],tBiz:['비즈니스 모델','Mô hình kinh doanh','Business model'],
+heroEye:['동네 카페·베이커리·식당 사장님을 위한 AI 홍보 도우미','Trợ lý quảng cáo AI cho quán cà phê, tiệm bánh, quán ăn','AI promo helper for neighborhood cafes and restaurants'],
+heroH:['신메뉴 문구, 가격은 그대로 채널에 맞게','Món mới lên kênh nào cũng đúng giá, đúng giờ','New-menu copy for every channel, prices untouched'],
+heroP:['메뉴 하나만 알려 주세요. 플레이스·배달앱·릴스에 바로 붙여 넣을 문구와 20초 촬영 컷을 만들고, 한국어와 베트남어를 나란히 보여 드려요.','Chỉ cần cho biết một món. AI viết sẵn nội dung cho Naver Place, app giao hàng, Reels và danh sách cảnh quay 20 giây, tiếng Hàn và tiếng Việt đặt cạnh nhau.','Tell us one menu item. Get ready-to-paste copy for Place, delivery apps and Reels plus a 20-second shot list, with Korean and Vietnamese side by side.'],
+heroB1:['AI로 문구 만들기','Tạo nội dung bằng AI','Create copy with AI'],heroB2:['메뉴 예시 보기 →','Xem món mẫu →','See examples →'],
+howEye:['3단계','3 bước','3 steps'],howH:['입력하고, 확인하고, 게시하세요','Nhập, kiểm tra, rồi đăng','Enter, check, post'],
+st1:['메뉴·가격·시간 입력','Nhập món, giá, giờ','Enter menu, price, hours'],st1d:['사진을 올리면 AI가 메뉴 모습도 참고해요.','Tải ảnh lên để AI tả đúng món.','Add a photo and the AI uses it too.'],
+st2:['AI가 채널 문구 작성','AI viết nội dung theo kênh','AI writes channel copy'],st2d:['첫 문장 3안, 캡션·해시태그, 메뉴판 한 줄, 20초 컷 리스트.','3 câu mở đầu, caption, hashtag, dòng bảng menu, cảnh quay 20 giây.','3 hooks, caption and hashtags, menu line, 20s shot list.'],
+st3:['확인 필요 항목 체크 후 게시','Xem mục cần xác nhận rồi đăng','Check flagged items, then post'],st3d:['없는 정보는 지어내지 않고 따로 표시해요.','Thông tin thiếu không bị bịa, được ghi riêng.','Missing facts are flagged, never invented.'],
+f1e:['차별점 1','Điểm khác biệt 1','Difference 1'],f1:['가격·시간 고정','Giữ nguyên giá và giờ','Prices and hours locked'],f1d:['입력한 값만 사용하고, AI 문구에 다른 가격이 보이면 경고해요.','Chỉ dùng số bạn nhập; nếu AI viết giá khác, trang sẽ cảnh báo.','Only your numbers are used; a different price in AI copy is flagged.'],
+f2e:['차별점 2','Điểm khác biệt 2','Difference 2'],f2:['한국어·베트남어 나란히','Tiếng Hàn và tiếng Việt song song','Korean and Vietnamese side by side'],f2d:['뜻을 베트남어로 확인한 뒤 한국어 문구를 게시하세요.','Đọc nghĩa bằng tiếng Việt rồi mới đăng bản tiếng Hàn.','Check the meaning in Vietnamese, then post the Korean.'],
+f3e:['차별점 3','Điểm khác biệt 3','Difference 3'],f3:['채널 문구 + 20초 컷','Nội dung theo kênh + cảnh quay 20 giây','Channel copy + 20s shots'],f3d:['휴대폰 한 대로 찍는 컷 리스트와 미리보기 영상까지.','Danh sách cảnh quay bằng 1 điện thoại, kèm video xem trước.','A one-phone shot list with a preview video.'],
+authEye:['문구 만들기','Tạo nội dung','Create copy'],authH:['로그인하고 첫 메뉴를 만들어 보세요','Đăng nhập để tạo món đầu tiên','Sign in to create your first menu'],
+login:['로그인','Đăng nhập','Sign in'],signup:['회원가입','Đăng ký','Sign up'],email:['이메일','Email','Email'],pw:['비밀번호','Mật khẩu','Password'],shop:['매장 이름','Tên quán','Shop name'],
+pFree:['무료','Miễn phí','Free'],pFreeS:['월 메뉴 2개 · 한 가지 언어','2 món/tháng · 1 ngôn ngữ','2 menus/month · 1 language'],pPro:['사장님 플랜','Gói chủ quán','Owner plan'],pProS:['월 9,900원 · 메뉴 10개 · 한+베','9.900 won/tháng · 10 món · Hàn+Việt','₩9,900/month · 10 menus · KO+VI'],
+loginGo:['로그인','Đăng nhập','Sign in'],signupGo:['가입하고 시작','Đăng ký và bắt đầu','Sign up and start'],demo:['데모 계정으로 둘러보기','Dùng thử tài khoản demo','Try the demo account'],
+authNote:['데모: 계정은 이 브라우저에만 저장되고 비밀번호는 저장하지 않아요. 실제 비밀번호를 쓰지 마세요.','Bản demo: tài khoản chỉ lưu trên trình duyệt này, không lưu mật khẩu. Đừng dùng mật khẩu thật.','Demo: accounts stay in this browser and passwords are not stored. Do not use a real password.'],
+eMail:['이메일 형식을 확인해 주세요','Email chưa đúng định dạng','Check the email format'],ePw:['비밀번호는 4자 이상','Mật khẩu tối thiểu 4 ký tự','Password needs 4+ characters'],eNo:['가입된 계정이 없어요. 회원가입을 눌러 주세요','Chưa có tài khoản, hãy đăng ký','No account yet. Please sign up'],eDup:['이미 가입된 이메일이에요','Email đã được đăng ký','This email is already registered'],
+plansBtn:['요금제','Gói','Plans'],logout:['로그아웃','Đăng xuất','Sign out'],
+useT:['이번 달 {n}/{m} 메뉴','Tháng này {n}/{m} món','{n}/{m} menus this month'],
+formEye:['신메뉴 입력','Nhập món mới','New menu'],formH:['메뉴 정보를 알려 주세요','Cho biết thông tin món','Tell us about the menu'],
+aiOn:['AI 연결됨 · 처음 한 번 사용 허락이 필요해요','Đã nối AI · lần đầu cần cho phép','AI connected · allow it once on first use'],aiOff:['AI를 쓸 수 없는 화면이라 템플릿으로 만들어요','Không dùng được AI ở đây, sẽ tạo theo mẫu','AI is not available here; templates will be used'],aiWait:['AI 연결 확인 중','Đang kiểm tra AI','Checking AI'],
+save:['저장','Lưu','Save'],proOnly:['· 사장님 플랜','· Gói chủ quán','· Owner plan'],
+nKo:['메뉴·세트 이름 (한국어) *','Tên món (tiếng Hàn) *','Menu name (Korean) *'],nVi:['메뉴 이름 (베트남어)','Tên món (tiếng Việt)','Menu name (Vietnamese)'],
+photo:['메뉴 사진 (선택) · AI가 보고 메뉴 모습과 촬영 컷에 참고해요','Ảnh món (tuỳ chọn) · AI xem ảnh để tả món và gợi ý cảnh quay','Menu photo (optional) · the AI uses it for looks and shots'],
+pick:['사진 선택','Chọn ảnh','Choose photo'],del:['삭제','Xoá','Remove'],phNone:['JPG·PNG · 사진은 저장되지 않아요','JPG/PNG · ảnh không được lưu lại','JPG/PNG · photos are not saved'],phOk:['사진 준비됨','Đã có ảnh','Photo ready'],
+cKo:['구성 (한국어)','Thành phần (tiếng Hàn)','Items (Korean)'],cVi:['구성 (베트남어)','Thành phần (tiếng Việt)','Items (Vietnamese)'],
+fKo:['특징·옵션 (한국어)','Đặc điểm (tiếng Hàn)','Features (Korean)'],fVi:['특징·옵션 (베트남어)','Đặc điểm (tiếng Việt)','Features (Vietnamese)'],
+price:['가격 (원)','Giá (won)','Price (KRW)'],t1:['판매 시작','Giờ bắt đầu bán','Sales start'],t2:['판매 종료','Giờ kết thúc','Sales end'],
+lTg:['타깃 고객','Khách hàng mục tiêu','Target customer'],lGl:['채널·목표','Kênh và mục tiêu','Channel and goal'],lTn:['톤','Giọng văn','Tone'],lLang:['출력 언어','Ngôn ngữ đầu ra','Output language'],
+go:['AI로 문구 만들기','Tạo nội dung bằng AI','Create copy with AI'],goBusy:['AI가 쓰는 중…','AI đang viết…','AI is writing…'],
+rule:['가격·시간은 입력한 값만 사용하고, 없는 정보는 ‘확인 필요’로 표시해요.','Giá và giờ chỉ lấy đúng như bạn nhập; thông tin thiếu nằm ở mục “Cần xác nhận”.','Prices and hours are used exactly as entered; missing facts go under “Check”.'],
+result:['결과','Kết quả','Result'],sample:['기획안 예시 입력','Ví dụ từ bản kế hoạch','Example from the plan'],srcAi:['AI 생성','Do AI viết','Written by AI'],srcTpl:['템플릿','Theo mẫu','Template'],
+vid:['미리보기 영상 · 20초','Video xem trước · 20 giây','Preview video · 20s'],play:['재생','Phát','Play'],pause:['일시정지','Tạm dừng','Pause'],replay:['다시 보기','Xem lại','Replay'],
+vNoteP:['올린 사진으로 만든 미리보기예요.','Xem trước bằng ảnh bạn tải lên.','Preview made from your photo.'],vNoteN:['사진을 올리면 실제 메뉴 사진으로 보여 드려요.','Tải ảnh món lên để xem bằng ảnh thật.','Upload a photo to preview your real dish.'],vNote2:['실제 촬영은 컷 리스트대로 휴대폰 한 대로 하면 돼요.','Quay thật theo danh sách cảnh, chỉ cần 1 điện thoại.','Film it for real with one phone, following the shot list.'],
+s1:['1. 첫 문장 3안','1. Ba câu mở đầu','1. Three hooks'],s2:['2. 채널 문구 (캡션 + 해시태그)','2. Caption + hashtag','2. Caption + hashtags'],s3:['3. 메뉴판 한 줄','3. Dòng bảng menu','3. Menu board line'],s4:['4. 20초 컷 리스트','4. Cảnh quay 20 giây','4. 20-second shot list'],s5:['5. 확인 필요','5. Cần xác nhận','5. Check before posting'],
+copy:['복사','Sao chép','Copy'],copied:['복사했어요','Đã sao chép','Copied'],copyFail:['복사가 막혔어요. 직접 선택해 주세요','Không sao chép được, hãy bôi đen để chép','Copy was blocked; select the text instead'],
+needName:['메뉴 이름을 입력해 주세요','Hãy nhập tên món','Enter the menu name'],badTime:['종료 시간이 시작보다 늦어야 해요','Giờ kết thúc phải sau giờ bắt đầu','End time must be after start time'],
+lockLang:['한국어+베트남어 나란히 보기는 사장님 플랜 기능이에요. 무료 플랜은 한 가지 언어만 출력해요.','Xem song song Hàn + Việt thuộc gói chủ quán; gói miễn phí chỉ có 1 ngôn ngữ.','Korean + Vietnamese side by side is an Owner plan feature; Free outputs one language.'],
+lockShop:['매장 정보 저장은 사장님 플랜 기능이에요','Lưu thông tin quán thuộc gói chủ quán','Saving shop info is an Owner plan feature'],
+limit:['이번 달 메뉴 {m}개를 모두 썼어요. 같은 메뉴는 다시 만들어도 차감되지 않아요.','Bạn đã dùng hết {m} món tháng này; tạo lại món cũ không bị tính thêm.','You used all {m} menus this month; re-running the same menu is free.'],
+saved:['저장했어요','Đã lưu','Saved'],toPro:['사장님 플랜으로 변경했어요','Đã nâng cấp gói','Switched to Owner plan'],toFree:['무료 플랜으로 변경했어요','Đã về gói miễn phí','Switched to Free'],
+aiBusy:['AI 요청이 많아요. 잠시 후 다시 해 주세요','AI đang bận, thử lại sau','AI is busy, try again shortly'],aiDenied:['AI 사용이 허락되지 않아 템플릿으로 만들었어요','Chưa cho phép AI, đã tạo theo mẫu','AI not allowed; used a template'],aiErr:['AI 응답을 못 받아 템플릿으로 만들었어요','AI lỗi, đã tạo theo mẫu','AI failed; used a template'],
+badImg:['JPG·PNG 사진만 가능해요','Chỉ nhận ảnh JPG/PNG','JPG/PNG only'],noImg:['사진을 열 수 없어요','Không mở được ảnh','Could not open the photo'],
+mPlans:['요금제','Chọn gói','Plans'],mDemo:['데모라서 결제 없이 바로 바뀌어요.','Bản demo: đổi gói ngay, không thanh toán.','Demo: switches instantly, no payment.'],close:['닫기','Đóng','Close'],upgrade:['사장님 플랜 시작','Nâng cấp gói chủ quán','Start Owner plan'],downgrade:['무료로 변경','Về gói miễn phí','Switch to Free'],
+pm:['/월','/tháng','/month'],pf1:['월 메뉴 2개','2 món mỗi tháng','2 menus a month'],pf2:['한 가지 언어 출력','1 ngôn ngữ đầu ra','One output language'],pp1:['월 메뉴 10개','10 món mỗi tháng','10 menus a month'],pp2:['한국어+베트남어 나란히 보기','Xem song song Hàn + Việt','Korean + Vietnamese side by side'],pp3:['매장 정보 저장','Lưu thông tin quán','Saved shop info'],cur:['현재 플랜','Gói hiện tại','Current plan'],
+galEye:['메뉴 예시','Món mẫu','Examples'],galH:['우리 가게와 비슷한 메뉴로 시작해 보세요','Bắt đầu từ món giống quán của bạn','Start from a menu like yours'],
+galNote:['예시 메뉴예요. 모닝 세트와 라떼는 기획안에서, 나머지는 데모용으로 만든 예시예요.','Món mẫu: set buổi sáng và latte lấy từ bản kế hoạch, các món còn lại là ví dụ cho bản demo.','Sample menus: the morning set and latte come from the plan; the rest are demo examples.'],
+fAll:['전체','Tất cả','All'],fCafe:['카페','Cà phê','Cafe'],fBakery:['베이커리','Tiệm bánh','Bakery'],fRest:['식당','Quán ăn','Restaurant'],
+useEx:['이 메뉴로 만들기','Tạo với món này','Use this menu'],
+bizEye:['수익화 (검증 전 가설)','Kiếm tiền (giả thuyết, chưa kiểm chứng)','Monetization (unvalidated hypothesis)'],bizH:['영상 수가 아니라 메뉴 수로 과금해요','Tính phí theo số món, không theo số video','Priced per menu, not per video'],
+bizP:['신메뉴는 매일 나오지 않으므로 메뉴 수로 과금합니다. 가격은 사장님 인터뷰와 AI 사용 원가를 확인한 뒤 확정해요. 무료 한도는 간편 로그인으로 관리해요.','Món mới không ra mỗi ngày nên tính phí theo số món. Giá sẽ chốt sau khi phỏng vấn chủ quán và tính chi phí AI. Giới hạn miễn phí quản lý bằng đăng nhập nhanh.','New menus do not launch daily, so pricing is per menu. Prices are confirmed after owner interviews and AI cost checks. Free limits use simple sign-in.'],
+copy1:['한 줄 소개 복사','Sao chép câu giới thiệu 1 dòng','Copy one-line pitch'],
+pitch:['K-MenuFit: 동네 카페·식당의 신메뉴를, 가격 실수 없이 채널 문구와 촬영 컷으로.','K-MenuFit: món mới của quán cà phê, quán ăn thành nội dung cho từng kênh và cảnh quay, không sai giá.','K-MenuFit: turn a neighborhood cafe’s new menu into channel copy and shots, without price mistakes.'],
+plEye:['요금제','Gói dịch vụ','Plans'],plH:['무료로 시작하고, 필요하면 사장님 플랜','Bắt đầu miễn phí, cần thì lên gói chủ quán','Start free, upgrade when needed'],plNote:['가격은 가설이며 인터뷰와 AI 원가 확인 후 확정해요.','Giá là giả thuyết, sẽ chốt sau phỏng vấn và tính chi phí AI.','Prices are a hypothesis, to be confirmed after interviews and AI cost checks.'],
+simH:['월 예상 매출 시뮬레이터','Mô phỏng doanh thu hằng tháng','Monthly revenue simulator'],simP:['슬라이더를 움직여 가입 매장 수와 AI 원가에 따른 월 수익을 확인해 보세요.','Kéo thanh trượt để xem doanh thu theo số quán đăng ký và chi phí AI.','Move the sliders to see monthly results by sign-ups and AI cost.'],
+sPaid:['사장님 플랜 매장 수','Số quán dùng gói chủ quán','Owner-plan shops'],sFree:['무료 사용자 수','Số người dùng miễn phí','Free users'],sMenus:['유료 매장당 월 메뉴 수','Số món mỗi tháng / quán trả phí','Menus per paid shop / month'],sCost:['메뉴 1개당 AI 원가','Chi phí AI cho 1 món','AI cost per menu'],
+kRev:['월 매출','Doanh thu tháng','Monthly revenue'],kCost:['월 AI 원가','Chi phí AI tháng','Monthly AI cost'],kNet:['월 남는 금액','Còn lại mỗi tháng','Monthly margin'],
+simNote:['모든 값은 직접 조정하는 가정이에요. 무료 사용자는 월 2개를 모두 쓴다고 계산해요. 결제 수수료·인건비는 빠져 있어요.','Mọi số là giả định bạn tự chỉnh. Người dùng miễn phí được tính là dùng hết 2 món/tháng. Chưa trừ phí thanh toán và nhân sự.','All values are your assumptions. Free users are counted as using both menus. Payment fees and staff costs are not included.'],
+gtmEye:['초기 고객 100명 확보','Có 100 khách hàng đầu tiên','First 100 customers'],gtmH:['세 가지 채널로 시작해요','Bắt đầu từ ba kênh','Three starting channels'],
+g1:['동네 매장 방문 (첫 10곳)','Đến tận quán (10 quán đầu)','Visit local shops (first 10)'],g1d:['사장님의 실제 메뉴로 현장에서 만들어 드리고 수정 요청을 기록해요.','Tạo nội dung ngay tại quán bằng món thật và ghi lại yêu cầu chỉnh sửa.','Create copy on the spot with the real menu and log edit requests.'],
+g2:['베트남인 사장님 커뮤니티 (Facebook·Zalo)','Cộng đồng chủ quán người Việt (Facebook, Zalo)','Vietnamese owner groups (Facebook, Zalo)'],g2d:['두 언어 비교 화면을 보여 줘요.','Cho xem màn hình so sánh hai ngôn ngữ.','Show the side-by-side language screen.'],
+g3:['자영업자 커뮤니티','Cộng đồng chủ cửa hàng nhỏ','Small-business owner communities'],g3d:['운영 규칙을 확인하고 전후 비교 사례를 공유해요.','Xem quy định nhóm rồi chia sẻ ví dụ trước và sau.','Check group rules, then share before-and-after examples.'],
+kpiL:['확인 지표:','Chỉ số theo dõi:','Metrics:'],kpiT:['생성한 문구를 실제로 게시한 비율, 일주일 안에 다시 사용한 비율','tỉ lệ nội dung được đăng thật, tỉ lệ quay lại dùng trong 1 tuần','share of generated copy actually posted, share who return within a week'],
+foot:['데모 버전 · 동네 카페·식당의 신메뉴를, 가격 실수 없이 채널 문구와 촬영 컷으로.','Bản demo · nội dung món mới cho từng kênh, không sai giá.','Demo · new-menu copy for every channel, without price mistakes.'],
+};
+const UIX={ko:0,vi:1,en:2};
+let ui=store.get('ui','ko');if(!(ui in UIX))ui='ko';
+const t=(k,v)=>{let s=(S[k]||['?'])[UIX[ui]];if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+
+/* ---------- data ---------- */
 const LIM={free:2,pro:10};
-const PLAN={free:'무료 · Miễn phí',pro:'사장님 플랜 · Gói chủ quán'};
 const month=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
 let user=store.get('user',null);
-
 const TG=[
- {k:'office',ko:'출근길 직장인',vi:'Dân văn phòng',h:{ko:'출근길',vi:'Trên đường đi làm',en:'On your way to work'},tag:'#출근길카페'},
- {k:'student',ko:'등굣길 대학생',vi:'Sinh viên',h:{ko:'등굣길',vi:'Trên đường đến trường',en:'On your way to class'},tag:'#대학가카페'},
- {k:'family',ko:'주말 가족',vi:'Gia đình cuối tuần',h:{ko:'주말 나들이',vi:'Cuối tuần đi chơi',en:'Weekend outing'},tag:'#주말나들이'},
- {k:'local',ko:'동네 주민',vi:'Cư dân quanh đây',h:{ko:'동네 산책길',vi:'Đi dạo quanh khu phố',en:'Out for a walk'},tag:'#동네카페'},
- {k:'none',ko:'선택 안 함',vi:'Chưa chọn',h:null,tag:''}];
-const GL=[{k:'place',ko:'플레이스 재방문·리뷰',vi:'Quay lại & đánh giá'},{k:'delivery',ko:'배달 주문',vi:'Đơn giao hàng'},{k:'reels',ko:'릴스 저장·댓글',vi:'Reels: lưu & bình luận'}];
-const TN=[{k:'plain',ko:'담백',vi:'Mộc mạc'},{k:'warm',ko:'감성',vi:'Cảm xúc'},{k:'value',ko:'가성비',vi:'Giá hời'}];
-const LG=[{k:'ko',ko:'한국어',vi:'Tiếng Hàn'},{k:'vi',ko:'베트남어',vi:'Tiếng Việt'},{k:'en',ko:'영어',vi:'Tiếng Anh'},{k:'kovi',ko:'한국어+베트남어',vi:'Hàn + Việt',pro:1}];
-const chips=(id,name,arr)=>{$(id).innerHTML=arr.map(o=>`<label><input type="radio" name="${name}" id="${name}-${o.k}" value="${o.k}"><span>${o.ko}<i>${o.vi}${o.pro?' · 사장님 플랜':''}</i></span></label>`).join('')};
-chips('#tg','tg',TG);chips('#gl','gl',GL);chips('#tn','tn',TN);chips('#lg2','lang',LG);
+ {k:'office',l:['출근길 직장인','Dân văn phòng','Commuters'],h:{ko:'출근길',vi:'Trên đường đi làm',en:'On your way to work'},tag:'#출근길카페'},
+ {k:'student',l:['등굣길 대학생','Sinh viên','Students'],h:{ko:'등굣길',vi:'Trên đường đến trường',en:'On your way to class'},tag:'#대학가카페'},
+ {k:'family',l:['주말 가족','Gia đình cuối tuần','Weekend families'],h:{ko:'주말 나들이',vi:'Cuối tuần đi chơi',en:'Weekend outing'},tag:'#주말나들이'},
+ {k:'local',l:['동네 주민','Cư dân quanh đây','Neighbors'],h:{ko:'동네 산책길',vi:'Đi dạo quanh khu phố',en:'Out for a walk'},tag:'#동네카페'},
+ {k:'none',l:['선택 안 함','Chưa chọn','Not set'],h:null,tag:''}];
+const GL=[{k:'place',l:['플레이스 재방문·리뷰','Quay lại & đánh giá','Revisits & reviews']},{k:'delivery',l:['배달 주문','Đơn giao hàng','Delivery orders']},{k:'reels',l:['릴스 저장·댓글','Reels: lưu & bình luận','Reels saves & comments']}];
+const TN=[{k:'plain',l:['담백','Mộc mạc','Plain']},{k:'warm',l:['감성','Cảm xúc','Warm']},{k:'value',l:['가성비','Giá hời','Good value']}];
+const LG=[{k:'ko',l:['한국어','Tiếng Hàn','Korean']},{k:'vi',l:['베트남어','Tiếng Việt','Vietnamese']},{k:'en',l:['영어','Tiếng Anh','English']},{k:'kovi',l:['한국어+베트남어','Hàn + Việt','Korean + Vietnamese'],pro:1}];
+const IDS=['shop','nko','nvi','cko','cvi','fko','fvi','pr','t1','t2'],RAD=['tg','gl','tn','lang'];
+const EX={nko:'모닝 세트',nvi:'Set buổi sáng',cko:'아메리카노 + 소금빵',cvi:'Americano + bánh mì muối',fko:'',fvi:'',pr:'5900',t1:'08:00',t2:'10:00',tg:'office',gl:'place',tn:'plain',lang:'kovi'};
+const GAL=[
+ {type:'bakery',art:'food',src:1,v:{...EX}},
+ {type:'cafe',art:'latte',src:1,v:{nko:'시그니처 아이스 솔티드 크림 라떼',nvi:'Latte kem muối đá',cko:'',cvi:'',fko:'오트밀크 무료 변경',fvi:'Đổi sữa yến mạch miễn phí',pr:'',t1:'',t2:'',tg:'student',gl:'reels',tn:'warm',lang:'kovi'}},
+ {type:'rest',art:'bowl',v:{nko:'바지락 칼국수',nvi:'Mì dao nghêu',cko:'',cvi:'',fko:'',fvi:'',pr:'9000',t1:'11:00',t2:'15:00',tg:'local',gl:'delivery',tn:'plain',lang:'kovi'}},
+ {type:'cafe',art:'cake',v:{nko:'딸기 생크림 케이크 조각',nvi:'Bánh kem dâu (1 miếng)',cko:'',cvi:'',fko:'',fvi:'',pr:'6500',t1:'',t2:'',tg:'family',gl:'reels',tn:'value',lang:'kovi'}},
+];
 
-const EX={shop:'',nko:'모닝 세트',nvi:'Set buổi sáng',cko:'아메리카노 + 소금빵',cvi:'Americano + bánh mì muối',fko:'',fvi:'',pr:'5900',t1:'08:00',t2:'10:00',tg:'office',gl:'place',tn:'plain',lang:'kovi'};
-const IDS=['shop','nko','nvi','cko','cvi','fko','fvi','pr','t1','t2'];
-const RAD=['tg','gl','tn','lang'];
-function setForm(v){IDS.forEach(i=>$('#'+i).value=v[i]??'');RAD.forEach(r=>{const el=$(`#${r}-${v[r]}`);if(el)el.checked=true})}
-function getForm(){const v={};IDS.forEach(i=>v[i]=$('#'+i).value.trim());RAD.forEach(r=>v[r]=(document.querySelector(`input[name=${r}]:checked`)||{}).value);return v}
+/* ---------- static text + chips ---------- */
+function chips(id,name,arr){const cur=(document.querySelector(`input[name=${name}]:checked`)||{}).value;
+ $(id).innerHTML=arr.map(o=>`<label><input type="radio" name="${name}" id="${name}-${o.k}" value="${o.k}"${o.k===cur?' checked':''}><span>${o.l[UIX[ui]]}${o.pro?`<i>${t('pPro')}</i>`:''}</span></label>`).join('')}
+function applyUI(){
+ document.documentElement.lang=ui;
+ $$('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ui===ui));
+ chips('#tg','tg',TG);chips('#gl','gl',GL);chips('#tn','tn',TN);chips('#lg2','lang',LG);
+ $('#asub').textContent=t(mode==='in'?'loginGo':'signupGo');
+ $('#shop0').placeholder=$('#shop').placeholder=ui==='vi'?'VD: Quán bánh mì muối':ui==='en'?'e.g. Salt Bread Cafe':'예: 소금빵 카페';
+ aiBanner();if(user)head();if(!photo)$('#phn').textContent=t('phNone');else $('#phn').textContent=t('phOk');
+ renderGal();renderBiz();if(last)render(last.o,last.sample,last.src);
+}
+$$('.lang button').forEach(b=>b.onclick=()=>{ui=b.dataset.ui;store.set('ui',ui);applyUI()});
 
-/* formatting of fixed facts */
+/* ---------- routing ---------- */
+const VIEWS=['home','make','gallery','business'];
+function show(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ $$('[data-view]').forEach(s=>s.classList.toggle('hide',s.dataset.view!==v));
+ $$('.tabs [data-go]').forEach(b=>{if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ const cur=$('.tabs [aria-current]');if(cur){const n=cur.parentElement;n.scrollLeft=cur.offsetLeft-n.clientWidth/2+cur.offsetWidth/2}
+ if(v!=='make'&&V.on)vToggle();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;
+ if(location.hash==='#'+g.dataset.go)show();else location.hash=g.dataset.go;window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+addEventListener('hashchange',show);
+
+/* ---------- facts + templates ---------- */
 const pad=n=>String(n).padStart(2,'0');
-const hm=t=>{const[h,m]=t.split(':').map(Number);return{h,m}};
+const hm=x=>{const[h,m]=x.split(':').map(Number);return{h,m}};
 function times(a,b){
  if(!a||!b)return null;const A=hm(a),B=hm(b);
- const kp=h=>h<12?'오전':'오후',k12=h=>h%12||12;
- const kpart=(x,end)=>k12(x.h)+(x.m?`시 ${x.m}분`:(end?'시':''));
+ const kp=h=>h<12?'오전':'오후',k12=h=>h%12||12,kpart=(x,end)=>k12(x.h)+(x.m?`시 ${x.m}분`:(end?'시':''));
  const ko=kp(A.h)===kp(B.h)?`${kp(A.h)} ${kpart(A)}~${kpart(B,1)}`:`${kp(A.h)} ${kpart(A,1)}~${kp(B.h)} ${kpart(B,1)}`;
- const anyM=A.m||B.m;
- const koS=anyM?`${pad(A.h)}:${pad(A.m)}~${pad(B.h)}:${pad(B.m)}`:`${pad(A.h)}~${pad(B.h)}시`;
- const vh=x=>`${x.h}h${x.m?pad(x.m):''}`;
- const vs=B.h<=12?' sáng':(A.h>=12&&B.h<=18?' chiều':(A.h>=17?' tối':''));
- const vi=`${vh(A)}–${vh(B)}${vs}`;
+ const koS=(A.m||B.m)?`${pad(A.h)}:${pad(A.m)}~${pad(B.h)}:${pad(B.m)}`:`${pad(A.h)}~${pad(B.h)}시`;
+ const vh=x=>`${x.h}h${x.m?pad(x.m):''}`,vs=B.h<=12?' sáng':(A.h>=12&&B.h<=18?' chiều':(A.h>=17?' tối':''));
  const e12=x=>`${x.h%12||12}${x.m?':'+pad(x.m):''}`,ap=h=>h<12?'am':'pm';
  const en=ap(A.h)===ap(B.h)?`${e12(A)}–${e12(B)}${ap(B.h)}`:`${e12(A)}${ap(A.h)}–${e12(B)}${ap(B.h)}`;
- return{ko,koS,vi,viS:`${vh(A)}–${vh(B)}`,en,enS:en};
+ return{ko,koS,vi:`${vh(A)}–${vh(B)}${vs}`,viS:`${vh(A)}–${vh(B)}`,en,enS:en};
 }
 function prices(p){const n=Number(p);if(!p||!isFinite(n)||n<=0)return null;return{ko:n.toLocaleString('ko-KR')+'원',vi:n.toLocaleString('vi-VN')+' won',en:'₩'+n.toLocaleString('en-US')}}
-
 function facts(v){
- const t=times(v.t1,v.t2),p=prices(v.pr),tg=TG.find(x=>x.k===v.tg)||TG[4];
- const L={};
+ const tm=times(v.t1,v.t2),p=prices(v.pr),tg=TG.find(x=>x.k===v.tg)||TG[4],L={};
  for(const l of['ko','vi','en']){
-  const name=l==='vi'?(v.nvi||v.nko):v.nko, comp=l==='vi'?(v.cvi||v.cko):v.cko, feat=l==='vi'?(v.fvi||v.fko):v.fko;
+  const name=l==='vi'?(v.nvi||v.nko):v.nko,comp=l==='vi'?(v.cvi||v.cko):v.cko,feat=l==='vi'?(v.fvi||v.fko):v.fko;
   const items=comp?comp.split(/\s*[+,]\s*/).filter(Boolean):[];
-  L[l]={name,comp,feat,items,first:items[0]||name,second:items[1]||'',what:comp||name,price:p?p[l]:'',time:t?t[l]:'',timeS:t?t[l+'S']:'',hook:tg.h?tg.h[l]:'',goal:v.gl,tone:v.tn};
+  L[l]={name,comp,feat,items,first:items[0]||name,second:items[1]||'',what:comp||name,price:p?p[l]:'',time:tm?tm[l]:'',timeS:tm?tm[l+'S']:'',hook:tg.h?tg.h[l]:'',goal:v.gl,tone:v.tn};
  }
- return{L,tg,t,p};
+ return{L,tg,t:tm,p};
 }
-
 const TPL={
- ko:f=>({
-  hooks:[f.hook?`${f.hook}, ${f.what} 어때요?`:`오늘은 ${f.what} 어때요?`,
-   [f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),
-   {plain:`${f.name}, 간단하게 든든하게`,warm:`하루를 여는 작은 여유, ${f.name}`,value:f.price?`${f.price}으로 든든하게, ${f.name}`:`부담 없이 든든하게, ${f.name}`}[f.tone]],
+ ko:f=>({hooks:[f.hook?`${f.hook}, ${f.what} 어때요?`:`오늘은 ${f.what} 어때요?`,[f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),{plain:`${f.name}, 간단하게 든든하게`,warm:`하루를 여는 작은 여유, ${f.name}`,value:f.price?`${f.price}으로 든든하게, ${f.name}`:`부담 없이 든든하게, ${f.name}`}[f.tone]],
   open:{plain:'',warm:'천천히 시작하고 싶은 날.',value:'가볍게, 든든하게, 부담 없이.'}[f.tone],
   cta:{place:'다음에도 들러 주시고, 드셔 보신 솔직한 후기도 남겨 주세요.',delivery:`배달앱에서 ${f.name} 주문해 보세요.`,reels:'다음에 들를 때 보려면 저장해 두고, 같이 올 친구를 댓글로 불러 주세요.'}[f.goal],
-  cuts:[[`${f.first} 근접 샷 (반으로 가르거나 들어 올리기)`,f.hook?`${f.hook} ${f.first} 한 입`:`${f.first} 한 입`],
-   f.second?[`옆에 ${f.second} 내려놓기`,`${f.second}까지 함께`]:['메뉴를 돌려 가며 특징 보여 주기',f.feat||f.name],
-   [`${f.items.length>1?'세트':'메뉴'} 전체를 45도 각도에서 촬영`,[f.time,f.price].filter(Boolean).join(', ')||f.name],
-   [{place:'포장을 건네는 손',delivery:'배달 봉투에 담는 손',reels:'카메라 쪽으로 메뉴 들어 올리기'}[f.goal],{place:'또 만나요. 후기도 남겨 주세요',delivery:'배달앱에서 주문하세요',reels:'저장하고 친구 태그!'}[f.goal]]],
+  cuts:[[`${f.first} 근접 샷 (반으로 가르거나 들어 올리기)`,f.hook?`${f.hook} ${f.first} 한 입`:`${f.first} 한 입`],f.second?[`옆에 ${f.second} 내려놓기`,`${f.second}까지 함께`]:['메뉴를 돌려 가며 특징 보여 주기',f.feat||f.name],[`${f.items.length>1?'세트':'메뉴'} 전체를 45도 각도에서 촬영`,[f.time,f.price].filter(Boolean).join(', ')||f.name],[{place:'포장을 건네는 손',delivery:'배달 봉투에 담는 손',reels:'카메라 쪽으로 메뉴 들어 올리기'}[f.goal],{place:'또 만나요. 후기도 남겨 주세요',delivery:'배달앱에서 주문하세요',reels:'저장하고 친구 태그!'}[f.goal]]],
   col:['시간','찍을 장면','자막 / 멘트'],sec:'초'}),
- vi:f=>({
-  hooks:[f.hook?`${f.hook}, thử ${f.what} nhé?`:`Hôm nay thử ${f.what} nhé?`,
-   [f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),
-   {plain:`${f.name}: gọn nhẹ, no lâu`,warm:`Chút thảnh thơi mở đầu ngày mới, ${f.name}`,value:f.price?`${f.price}, ${f.name} no bụng`:`No bụng mà nhẹ ví, ${f.name}`}[f.tone]],
+ vi:f=>({hooks:[f.hook?`${f.hook}, thử ${f.what} nhé?`:`Hôm nay thử ${f.what} nhé?`,[f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),{plain:`${f.name}: gọn nhẹ, no lâu`,warm:`Chút thảnh thơi mở đầu ngày mới, ${f.name}`,value:f.price?`${f.price}, ${f.name} no bụng`:`No bụng mà nhẹ ví, ${f.name}`}[f.tone]],
   open:{plain:'',warm:'Một ngày muốn bắt đầu thật chậm.',value:'Nhẹ nhàng, no bụng, không lo giá.'}[f.tone],
   cta:{place:'Lần sau ghé lại nhé, và để lại đánh giá thật lòng sau khi thưởng thức.',delivery:`Đặt ${f.name} trên app giao hàng nhé.`,reels:'Lưu lại để lần sau ghé, và gọi bạn đi cùng ở phần bình luận.'}[f.goal],
-  cuts:[[`Cận cảnh ${f.first} (bẻ đôi hoặc nâng lên)`,f.hook?`${f.hook}, một miếng ${f.first}`:`Một miếng ${f.first}`],
-   f.second?[`Đặt ${f.second} bên cạnh`,`Thêm ${f.second}`]:['Xoay món để thấy điểm đặc biệt',f.feat||f.name],
-   [`Quay cả ${f.items.length>1?'set':'món'} từ góc 45 độ`,[f.time,f.price].filter(Boolean).join(', ')||f.name],
-   [{place:'Tay trao túi mang đi',delivery:'Tay cho món vào túi giao hàng',reels:'Nâng món về phía camera'}[f.goal],{place:'Hẹn gặp lại. Nhớ để lại đánh giá nhé',delivery:'Đặt trên app giao hàng',reels:'Lưu lại và tag bạn bè!'}[f.goal]]],
+  cuts:[[`Cận cảnh ${f.first} (bẻ đôi hoặc nâng lên)`,f.hook?`${f.hook}, một miếng ${f.first}`:`Một miếng ${f.first}`],f.second?[`Đặt ${f.second} bên cạnh`,`Thêm ${f.second}`]:['Xoay món để thấy điểm đặc biệt',f.feat||f.name],[`Quay cả ${f.items.length>1?'set':'món'} từ góc 45 độ`,[f.time,f.price].filter(Boolean).join(', ')||f.name],[{place:'Tay trao túi mang đi',delivery:'Tay cho món vào túi giao hàng',reels:'Nâng món về phía camera'}[f.goal],{place:'Hẹn gặp lại. Nhớ để lại đánh giá nhé',delivery:'Đặt trên app giao hàng',reels:'Lưu lại và tag bạn bè!'}[f.goal]]],
   col:['Thời gian','Cảnh quay','Phụ đề / lời thoại'],sec:'s'}),
- en:f=>({
-  hooks:[f.hook?`${f.hook}? Try ${f.what}.`:`Try ${f.what} today.`,
-   [f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),
-   {plain:`${f.name}: simple and filling`,warm:`A slow, easy start: ${f.name}`,value:f.price?`${f.price} for ${f.what}`:`Filling and easy on the wallet: ${f.name}`}[f.tone]],
+ en:f=>({hooks:[f.hook?`${f.hook}? Try ${f.what}.`:`Try ${f.what} today.`,[f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),{plain:`${f.name}: simple and filling`,warm:`A slow, easy start: ${f.name}`,value:f.price?`${f.price} for ${f.what}`:`Filling and easy on the wallet: ${f.name}`}[f.tone]],
   open:{plain:'',warm:'For days you want to start slowly.',value:'Simple, filling, easy on the wallet.'}[f.tone],
   cta:{place:'Come back again, and leave an honest review after you try it.',delivery:`Order ${f.name} on the delivery app.`,reels:'Save this for your next visit, and tag a friend to bring along.'}[f.goal],
-  cuts:[[`Close-up of ${f.first} (split or lift it)`,f.hook?`${f.hook}: a bite of ${f.first}`:`A bite of ${f.first}`],
-   f.second?[`Set ${f.second} down beside it`,`With ${f.second} too`]:['Turn the dish to show what makes it special',f.feat||f.name],
-   [`Whole ${f.items.length>1?'set':'dish'} from a 45° angle`,[f.time,f.price].filter(Boolean).join(', ')||f.name],
-   [{place:'Hand passing over the takeout bag',delivery:'Hand packing it into a delivery bag',reels:'Lift the dish toward the camera'}[f.goal],{place:'See you again. Leave a review!',delivery:'Order on the delivery app',reels:'Save it and tag a friend!'}[f.goal]]],
+  cuts:[[`Close-up of ${f.first} (split or lift it)`,f.hook?`${f.hook}: a bite of ${f.first}`:`A bite of ${f.first}`],f.second?[`Set ${f.second} down beside it`,`With ${f.second} too`]:['Turn the dish to show what makes it special',f.feat||f.name],[`Whole ${f.items.length>1?'set':'dish'} from a 45° angle`,[f.time,f.price].filter(Boolean).join(', ')||f.name],[{place:'Hand passing over the takeout bag',delivery:'Hand packing it into a delivery bag',reels:'Lift the dish toward the camera'}[f.goal],{place:'See you again. Leave a review!',delivery:'Order on the delivery app',reels:'Save it and tag a friend!'}[f.goal]]],
   col:['Time','Shot','Caption / voice'],sec:'s'})
 };
-
 function build(v,shop){
- const F=facts(v),langs=v.lang==='kovi'?['ko','vi']:[v.lang];
- const R={};
- for(const l of langs){const f=F.L[l],t=TPL[l](f);
+ const F=facts(v),langs=v.lang==='kovi'?['ko','vi']:[v.lang],R={};
+ for(const l of langs){const f=F.L[l],x=TPL[l](f);
   const main=`${f.time?f.time+' ':''}${f.name}${f.comp&&f.comp!==f.name?' | '+f.comp:''}${f.price?' '+f.price:''}`;
-  t.caption=[t.open,main,f.feat,t.cta,shop?'— '+shop:''].filter(Boolean).join('\n');
-  t.board=[f.name,f.timeS?`(${f.timeS})`:'',f.comp&&f.comp!==f.name?f.comp:'',f.price].filter(Boolean).join(' ');
-  R[l]=t;}
+  x.caption=[x.open,main,f.feat,x.cta,shop?'— '+shop:''].filter(Boolean).join('\n');
+  x.board=[f.name,f.timeS?`(${f.timeS})`:'',f.comp&&f.comp!==f.name?f.comp:'',f.price].filter(Boolean).join(' ');
+  R[l]=x;}
  const k=F.L.ko,nos=s=>'#'+s.replace(/[\s()+·,]/g,'');
- const tags=[...new Set([nos(k.name),...k.items.map(nos),F.tg.tag,{place:'#동네맛집',delivery:'#배달맛집',reels:'#카페추천'}[v.gl]].filter(t=>t&&t.length>1))].join(' ');
+ const tags=[...new Set([nos(k.name),...k.items.map(nos),F.tg.tag,{place:'#동네맛집',delivery:'#배달맛집',reels:'#카페추천'}[v.gl]].filter(x=>x&&x.length>1))].join(' ');
  const C=[];
  if(!v.cko)C.push(['세트 구성(포함된 메뉴)','Thành phần trong set/món','Items included']);
  if(!F.p)C.push(['가격','Giá bán','Price']);
@@ -412,75 +669,23 @@ function build(v,shop){
  return{langs,R,tags,C,name:v.nko};
 }
 
-const LN={ko:'한국어',vi:'Tiếng Việt',en:'English'},IX={ko:0,vi:1,en:2};
-const TIMES=['0-3','3-9','9-15','15-20'];
-let last=null;
-function sec(id,ko,vi,body){return`<div class="sec"><div class="sh"><h3>${ko}<span class="vi">${vi}</span></h3><button type="button" class="cp" data-cp="${id}">복사 · Sao chép</button></div><div>${body}</div></div>`}
-function cols(langs,fn){return`<div class="bi" style="--n:${langs.length}">${langs.map(l=>`<div lang="${l}">${langs.length>1?`<span class="lh">${LN[l]}</span>`:''}${fn(l)}</div>`).join('')}</div>`}
-function render(o,isSample,src){
- last=o;const{langs,R,tags,C}=o,ko=langs[0];
- const cut=langs.map(l=>R[l]);
- const tbl=`<div class="scroll"><table class="stack"><thead><tr>${R[ko].col.map((c,i)=>`<th>${esc(c)}${langs[1]?` <span class="vi">${esc(R[langs[1]].col[i])}</span>`:''}</th>`).join('')}</tr></thead><tbody>${TIMES.map((t,i)=>`<tr><td>${t}${R[ko].sec}</td>${[0,1].map(j=>`<td><span lang="${ko}">${esc(R[ko].cuts[i][j])}</span>${langs[1]?`<span class="vi" lang="${langs[1]}">${esc(R[langs[1]].cuts[i][j])}</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
- $('#out').innerHTML=`<div class="ohead"><h2>${esc(o.name)}<span class="vi" style="font-size:15px;margin-top:4px">결과 · Kết quả</span></h2>${isSample?'<span class="sample">기획안 예시 입력 · Ví dụ từ bản kế hoạch</span>':''}${src==='ai'?'<span class="src ai">AI 생성 · Do AI viết</span>':src==='tpl'?'<span class="src">템플릿 · Theo mẫu</span>':''}</div>`
- +`<div class="sec" id="vsec"><div class="sh"><h3>미리보기 영상<span class="vi">Video xem trước 20 giây</span></h3><div class="vctl"><button type="button" class="cp" id="vpp">재생 · Phát</button></div></div><div class="vwrap"><button type="button" class="ph9" id="ph9" aria-label="미리보기 영상 재생/일시정지 · Phát/tạm dừng video"><div class="img" id="vimg"></div><div class="vtop"><b>REC</b><span id="vtc">0:00 / 0:20</span></div><div class="vsub" id="vsub"></div><div class="vbar"><i id="vbar"></i></div><span class="vplay" id="vbig"></span></button><div><div class="vlist" id="vlist"></div><p class="note" style="margin-top:10px">${photo?'올린 사진으로 만든 미리보기예요. · Xem trước bằng ảnh bạn tải lên.':'사진을 올리면 실제 메뉴 사진으로 보여 드려요. · Tải ảnh món lên để xem bằng ảnh thật.'} 실제 촬영은 컷 리스트를 보고 휴대폰 한 대로 하면 돼요. · Quay thật theo danh sách cảnh, chỉ cần 1 điện thoại.</p></div></div></div>`
- +sec('hooks','1. 첫 문장 3안','Ba câu mở đầu',cols(langs,l=>`<ol>${R[l].hooks.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`))
- +sec('cap','2. 채널 문구','Caption + hashtag',cols(langs,l=>`<div class="cap2">${esc(R[l].caption)}</div>`)+`<p class="tags">${esc(tags)}</p>`)
- +sec('board','3. 메뉴판 한 줄','Dòng bảng menu',cols(langs,l=>`<div class="board">${esc(R[l].board)}</div>`))
- +sec('cuts','4. 20초 컷 리스트','Cảnh quay 20 giây · 1 điện thoại',tbl)
- +sec('chk','5. 확인 필요','Cần xác nhận',cols(langs,l=>`<ul class="chk">${C.map(c=>`<li>${esc(c[IX[l]])}</li>`).join('')}</ul>`));
- vInit(o);
-}
-/* preview video player */
-const DUR=[3,6,6,5],START=[0,3,9,15],TOT=20;
-const MOVES=[p=>`scale(${1.55+.2*p})`,p=>`scale(1.25) translateX(${8-16*p}%)`,p=>`rotate(${-5+3*p}deg) scale(${1.15-.05*p})`,p=>`scale(${1.3-.3*p})`];
-let V={t:0,on:false,raf:0,last:0,o:null,scene:-1};
-const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-function vInit(o){
- cancelAnimationFrame(V.raf);V={t:0,on:false,raf:0,last:0,o,scene:-1};
- $('#vimg').innerHTML=photo?`<img src="${photo.url}" alt="">`:'<svg viewBox="80 40 300 300" preserveAspectRatio="xMidYMid slice"><use href="#food"/></svg>';
- const{langs,R}=o,a=R[langs[0]],b=langs[1]?R[langs[1]]:null;
- $('#vlist').innerHTML=TIMES.map((t,i)=>`<button type="button" data-sc="${i}"><b>${t}${a.sec}</b><span><span lang="${langs[0]}">${esc(a.cuts[i][0])}</span>${b?`<span class="vi" lang="${langs[1]}">${esc(b.cuts[i][0])}</span>`:''}</span></button>`).join('');
- $('#ph9').onclick=vToggle;$('#vpp').onclick=vToggle;
- $('#vlist').onclick=e=>{const x=e.target.closest('[data-sc]');if(x){V.t=START[+x.dataset.sc]+.01;vDraw();if(!V.on)vToggle()}};
- vDraw();
-}
-function vDraw(){
- const t=Math.min(V.t,TOT),i=t>=15?3:t>=9?2:t>=3?1:0,p=RM()?0:(t-START[i])/DUR[i];
- $('#vimg').style.transform=MOVES[i](Math.max(0,Math.min(1,p)));
- $('#vbar').style.width=(t/TOT*100)+'%';
- $('#vtc').textContent=`0:${String(Math.floor(t)).padStart(2,'0')} / 0:20`;
- if(i!==V.scene){V.scene=i;const{langs,R}=V.o,a=R[langs[0]].cuts[i][1],b=langs[1]?R[langs[1]].cuts[i][1]:'';
-  const el=$('#vsub');el.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;el.append(s)}
-  document.querySelectorAll('#vlist [data-sc]').forEach(x=>x.setAttribute('aria-current',x.dataset.sc==i))}
- $('#vbig').classList.toggle('hide',V.on);
- $('#vpp').textContent=V.on?'일시정지 · Tạm dừng':(V.t>=TOT?'다시 보기 · Xem lại':'재생 · Phát');
-}
-function vTick(now){if(!V.on)return;V.t+=(now-V.last)/1000;V.last=now;if(V.t>=TOT){V.t=TOT;V.on=false}vDraw();if(V.on)V.raf=requestAnimationFrame(vTick)}
-function vToggle(){if(!document.getElementById('vimg'))return;if(V.on){V.on=false;cancelAnimationFrame(V.raf);vDraw();return}if(V.t>=TOT){V.t=0;V.scene=-1}V.on=true;V.last=performance.now();vDraw();V.raf=requestAnimationFrame(vTick)}
-function text(id){if(!last)return'';const{langs,R,tags,C}=last;
- const per=l=>({hooks:R[l].hooks.map((h,i)=>`${i+1}. ${h}`).join('\n'),cap:R[l].caption+'\n'+tags,board:R[l].board,cuts:TIMES.map((t,i)=>`${t}${R[l].sec} | ${R[l].cuts[i][0]} | ${R[l].cuts[i][1]}`).join('\n'),chk:C.map(c=>'- '+c[IX[l]]).join('\n')})[id];
- return langs.map(per).join('\n\n');}
-
-/* menu photo (kept in memory only) */
+/* ---------- photo ---------- */
 let photo=null;
-async function shrink(file){
- const url=URL.createObjectURL(file);
+async function shrink(file){const url=URL.createObjectURL(file);
  try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
   const k=Math.min(1,1024/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
   c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return{blob,url:URL.createObjectURL(blob)}}
- finally{URL.revokeObjectURL(url)}
-}
-function setPhoto(p){if(photo)URL.revokeObjectURL(photo.url);photo=p;const t=$('#thumb');
- t.classList.toggle('hide',!p);if(p)t.src=p.url;else t.removeAttribute('src');$('#phx').classList.toggle('hide',!p);
- $('#phn').textContent=p?'사진 준비됨 · Đã có ảnh':'JPG·PNG · 사진은 저장되지 않아요 · Ảnh không được lưu lại';$('#ph').value=''}
+ finally{URL.revokeObjectURL(url)}}
+function setPhoto(p){if(photo)URL.revokeObjectURL(photo.url);photo=p;const th=$('#thumb');
+ th.classList.toggle('hide',!p);if(p)th.src=p.url;else th.removeAttribute('src');$('#phx').classList.toggle('hide',!p);$('#phn').textContent=t(p?'phOk':'phNone');$('#ph').value=''}
 $('#ph').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
- if(!/^image\/(png|jpeg|webp)$/.test(f.type)){toast('JPG·PNG 사진만 가능해요 · Chỉ nhận ảnh JPG/PNG');return}
- try{setPhoto(await shrink(f))}catch(err){toast('사진을 열 수 없어요 · Không mở được ảnh')}});
+ if(!/^image\/(png|jpeg|webp)$/.test(f.type)){toast(t('badImg'));return}
+ try{setPhoto(await shrink(f))}catch(err){toast(t('noImg'))}});
 $('#phx').onclick=()=>setPhoto(null);
 
-/* real AI via platform */
-let AI=null;
+/* ---------- real AI ---------- */
+let AI=null,aiState='wait';
 const SYS=`# Role
 You write marketing copy for small cafes, bakeries and casual restaurants in Korea, including shops run by Vietnamese and other foreign owners.
 # Task
@@ -501,123 +706,200 @@ Return only JSON, no prose:
  "checks":[{"ko":"...","vi":"...","en":"..."}]}
 "out" has exactly one key per requested language code. "checks" lists facts that are missing or need the owner's confirmation; use [] if none.`;
 function aiFacts(v,shop){
- const F=facts(v),g=GL.find(x=>x.k===v.gl),t=TN.find(x=>x.k===v.tn);
+ const F=facts(v),g=GL.find(x=>x.k===v.gl),tn=TN.find(x=>x.k===v.tn);
  const per=l=>{const f=F.L[l];return{menu_name:f.name,items:f.comp||null,features:f.feat||null,price:f.price||null,selling_hours:f.time||null,menu_board_hours:f.timeS||null}};
  return{languages:v.lang==='kovi'?['ko','vi']:[v.lang],facts_by_language:{ko:per('ko'),vi:per('vi'),en:per('en')},
-  target_customer:F.tg.k==='none'?null:F.tg.ko+' / '+F.tg.vi,goal:v.gl+' ('+g.ko+')',tone:v.tn+' ('+t.ko+')',shop_name:shop||null,
+  target_customer:F.tg.k==='none'?null:F.tg.l[0]+' / '+F.tg.l[1],goal:v.gl+' ('+g.l[0]+')',tone:v.tn+' ('+tn.l[0]+')',shop_name:shop||null,
   vietnamese_given_by_owner:{menu_name:!!v.nvi,items:!!v.cvi,features:!!v.fvi}};
 }
 const won=s=>[...String(s).matchAll(/(?:₩\s?)?(\d{1,3}(?:[.,]\d{3})+|\d{3,})\s*(?:원|won)?/g)].filter(m=>/원|won|₩/.test(m[0])).map(m=>Number(m[1].replace(/[.,]/g,'')));
+const S2=x=>String(x??'');
+function dedupe(C){const seen=new Set();return C.filter(c=>{const k=c[0].replace(/\s/g,'');if(seen.has(k))return false;seen.add(k);return true})}
 async function aiBuild(v,shop){
  const base=build(v,shop),langs=base.langs;
- const msg=SYS+'\n\n# Facts (JSON)\n'+JSON.stringify(aiFacts(v,shop),null,1);
+ let msg=SYS+'\n\n# Facts (JSON)\n'+JSON.stringify(aiFacts(v,shop),null,1);
  let imgOK=false;if(photo){try{imgOK=!!(AI.limits&&(await AI.limits()).images)}catch(e){}}
  const opts={modelTier:'default',cache:false};
- let m2=msg;
- if(photo&&imgOK){opts.images=[photo.blob];m2+='\n\n# Photo\nA photo of this menu is attached. Use it only to describe what is visibly there (look, colour, texture, plating) and to plan the shots. Do not name ingredients, sizes or prices that are not in the facts.'}
- const r=await AI.json(m2,opts);
+ if(photo&&imgOK){opts.images=[photo.blob];msg+='\n\n# Photo\nA photo of this menu is attached. Use it only to describe what is visibly there (look, colour, texture, plating) and to plan the shots. Do not name ingredients, sizes or prices that are not in the facts.'}
+ const r=await AI.json(msg,opts);
  const out=r&&r.out;if(!out)throw new Error('empty');
  const R={};
- for(const l of langs){const o=out[l],t=base.R[l];if(!o)throw new Error('lang '+l);
-  const S=x=>typeof x==='string'?x:'';
-  const cuts=Array.isArray(o.cuts)?o.cuts.slice(0,4).map(c=>[S(c&&c[0]),S(c&&c[1])]):[];
-  while(cuts.length<4)cuts.push(t.cuts[cuts.length]);
-  R[l]={...t,hooks:(Array.isArray(o.hooks)?o.hooks.map(S).filter(Boolean).slice(0,3):t.hooks),caption:S(o.caption)||t.caption,board:S(o.board)||t.board,cuts};}
+ for(const l of langs){const o=out[l],x=base.R[l];if(!o)throw new Error('lang '+l);
+  const s=y=>typeof y==='string'?y:'';
+  const cuts=Array.isArray(o.cuts)?o.cuts.slice(0,4).map(c=>[s(c&&c[0]),s(c&&c[1])]):[];
+  while(cuts.length<4)cuts.push(x.cuts[cuts.length]);
+  R[l]={...x,hooks:(Array.isArray(o.hooks)?o.hooks.map(s).filter(Boolean).slice(0,3):x.hooks),caption:s(o.caption)||x.caption,board:s(o.board)||x.board,cuts};}
  const C=[...base.C];
  for(const c of Array.isArray(r.checks)?r.checks:[]){if(c&&typeof c==='object'&&(c.ko||c.vi))C.push([S2(c.ko||c.vi),S2(c.vi||c.ko),S2(c.en||c.ko)])}
- const all=JSON.stringify(R),p=Number(v.pr)||0,bad=[...new Set(won(all).filter(n=>n!==p))];
- if(bad.length)C.unshift([`AI 문구에 입력하지 않은 가격이 있어요: ${bad.map(n=>n.toLocaleString('ko-KR')+'원').join(', ')}. 게시 전에 꼭 고쳐 주세요`,`Văn bản AI có giá bạn không nhập: ${bad.map(n=>n.toLocaleString('vi-VN')+' won').join(', ')}. Hãy sửa trước khi đăng`,`AI copy has a price you did not enter: ${bad.join(', ')}`]);
+ const p=Number(v.pr)||0,bad=[...new Set(won(JSON.stringify(R)).filter(n=>n!==p))];
+ if(bad.length)C.unshift([`AI 문구에 입력하지 않은 가격이 있어요: ${bad.map(n=>n.toLocaleString('ko-KR')+'원').join(', ')}. 게시 전에 꼭 고쳐 주세요`,`Văn bản AI có giá bạn không nhập: ${bad.map(n=>n.toLocaleString('vi-VN')+' won').join(', ')}. Hãy sửa trước khi đăng`,`AI copy has a price you did not enter: ${bad.map(n=>'₩'+n.toLocaleString('en-US')).join(', ')}. Fix it before posting`]);
  const tags=typeof r.tags==='string'&&r.tags.trim()?r.tags.trim():base.tags;
  return{...base,R,C:dedupe(C),tags};
 }
-const S2=x=>String(x??'');
-function dedupe(C){const seen=new Set();return C.filter(c=>{const k=c[0].replace(/\s/g,'');if(seen.has(k))return false;seen.add(k);return true})}
-function aiBanner(){const el=$('#aimode');el.innerHTML=AI?'AI 연결됨 · 처음 한 번 사용 허락이 필요해요 &nbsp;|&nbsp; Đã nối AI · lần đầu cần cho phép sử dụng':'AI를 쓸 수 없는 화면이라 템플릿으로 만듭니다 &nbsp;|&nbsp; Không dùng được AI ở đây, đang tạo theo mẫu'}
-(async()=>{try{AI=await window.claude?.use?.('sample')||null}catch(e){AI=null}aiBanner()})();
+function aiBanner(){const el=$('#aib');el.textContent=t(aiState==='on'?'aiOn':aiState==='off'?'aiOff':'aiWait');el.classList.toggle('on',aiState==='on')}
+(async()=>{try{AI=await window.claude?.use?.('sample')||null}catch(e){AI=null}aiState=AI?'on':'off';aiBanner()})();
 
-/* toast + modal */
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
+/* ---------- output ---------- */
+const LN={ko:'한국어',vi:'Tiếng Việt',en:'English'},IX={ko:0,vi:1,en:2},TIMES=['0-3','3-9','9-15','15-20'];
+let last=null;
+function sec(id,k,body){return`<div class="sec"><div class="sh"><h3>${t(k)}</h3><button type="button" class="cp" data-cp="${id}">${t('copy')}</button></div><div>${body}</div></div>`}
+function cols(langs,fn){return`<div class="bi" style="--n:${langs.length}">${langs.map(l=>`<div lang="${l}">${langs.length>1?`<span class="lh">${LN[l]}</span>`:''}${fn(l)}</div>`).join('')}</div>`}
+function render(o,sample,src){
+ last={o,sample,src};const{langs,R,tags,C}=o,a=langs[0],b=langs[1];
+ const tbl=`<div class="scroll"><table class="stack"><thead><tr>${R[a].col.map((c,i)=>`<th>${esc(c)}${b?` / ${esc(R[b].col[i])}`:''}</th>`).join('')}</tr></thead><tbody>${TIMES.map((tm,i)=>`<tr><td>${tm}${R[a].sec}</td>${[0,1].map(j=>`<td><span lang="${a}">${esc(R[a].cuts[i][j])}</span>${b?`<span class="v2" lang="${b}">${esc(R[b].cuts[i][j])}</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ $('#out').innerHTML=`<div class="ohead"><h2>${esc(o.name)}</h2>${sample?`<span class="note">${t('sample')}</span>`:''}<span class="src${src==='ai'?' ai':''}">${t(src==='ai'?'srcAi':'srcTpl')}</span></div>`
+ +`<div class="sec"><div class="sh"><h3>${t('vid')}</h3><button type="button" class="cp" id="vpp"></button></div><div class="vwrap"><button type="button" class="ph9" id="ph9" aria-label="${t('play')} / ${t('pause')}"><div class="img" id="vimg"></div><div class="vtop"><b>REC</b><span id="vtc">0:00 / 0:20</span></div><div class="vsub" id="vsub"></div><div class="vbar"><i id="vbar"></i></div><span class="vplay" id="vbig"></span></button><div><div class="vlist" id="vlist"></div><p class="note" style="margin-top:10px">${t(photo?'vNoteP':'vNoteN')} ${t('vNote2')}</p></div></div></div>`
+ +sec('hooks','s1',cols(langs,l=>`<ol>${R[l].hooks.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`))
+ +sec('cap','s2',cols(langs,l=>`<div class="cap2">${esc(R[l].caption)}</div>`)+`<p class="tags">${esc(tags)}</p>`)
+ +sec('board','s3',cols(langs,l=>`<div class="board">${esc(R[l].board)}</div>`))
+ +sec('cuts','s4',tbl)
+ +sec('chk','s5',cols(langs,l=>`<ul class="chk">${C.map(c=>`<li>${esc(c[IX[l]])}</li>`).join('')}</ul>`));
+ vInit(o);
+}
+function text(id){if(!last)return'';const{langs,R,tags,C}=last.o;
+ const per=l=>({hooks:R[l].hooks.map((h,i)=>`${i+1}. ${h}`).join('\n'),cap:R[l].caption+'\n'+tags,board:R[l].board,cuts:TIMES.map((tm,i)=>`${tm}${R[l].sec} | ${R[l].cuts[i][0]} | ${R[l].cuts[i][1]}`).join('\n'),chk:C.map(c=>'- '+c[IX[l]]).join('\n')})[id];
+ return langs.map(per).join('\n\n')}
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch(err){toast(t('copyFail'))}}
+$('#out').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copyText(text(b.dataset.cp))});
+
+/* ---------- preview video ---------- */
+const DUR=[3,6,6,5],START=[0,3,9,15],TOT=20;
+const MOVES=[p=>`scale(${1.55+.2*p})`,p=>`scale(1.25) translateX(${8-16*p}%)`,p=>`rotate(${-5+3*p}deg) scale(${1.15-.05*p})`,p=>`scale(${1.3-.3*p})`];
+let V={t:0,on:false,raf:0,last:0,o:null,scene:-1};
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function vInit(o){
+ cancelAnimationFrame(V.raf);const keep=V.o===o?V.t:0;V={t:keep,on:false,raf:0,last:0,o,scene:-1};
+ $('#vimg').innerHTML=photo?`<img src="${photo.url}" alt="">`:'<svg viewBox="80 40 300 300" preserveAspectRatio="xMidYMid slice"><use href="#food"/></svg>';
+ const{langs,R}=o,a=R[langs[0]],b=langs[1]?R[langs[1]]:null;
+ $('#vlist').innerHTML=TIMES.map((tm,i)=>`<button type="button" data-sc="${i}"><b>${tm}${a.sec}</b><span><span lang="${langs[0]}">${esc(a.cuts[i][0])}</span>${b?`<span class="v2" lang="${langs[1]}">${esc(b.cuts[i][0])}</span>`:''}</span></button>`).join('');
+ $('#ph9').onclick=vToggle;$('#vpp').onclick=vToggle;
+ $('#vlist').onclick=e=>{const x=e.target.closest('[data-sc]');if(x){V.t=START[+x.dataset.sc]+.01;vDraw();if(!V.on)vToggle()}};
+ vDraw();
+}
+function vDraw(){
+ if(!V.o||!$('#vimg'))return;
+ const tt=Math.min(V.t,TOT),i=tt>=15?3:tt>=9?2:tt>=3?1:0,p=RM()?0:(tt-START[i])/DUR[i];
+ $('#vimg').style.transform=MOVES[i](Math.max(0,Math.min(1,p)));
+ $('#vbar').style.width=(tt/TOT*100)+'%';
+ $('#vtc').textContent=`0:${pad(Math.floor(tt))} / 0:20`;
+ if(i!==V.scene){V.scene=i;const{langs,R}=V.o,a=R[langs[0]].cuts[i][1],b=langs[1]?R[langs[1]].cuts[i][1]:'';
+  const el=$('#vsub');el.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;el.append(s)}
+  $$('#vlist [data-sc]').forEach(x=>x.setAttribute('aria-current',x.dataset.sc==i))}
+ $('#vbig').classList.toggle('hide',V.on);
+ $('#vpp').textContent=t(V.on?'pause':(V.t>=TOT?'replay':'play'));
+}
+function vTick(now){if(!V.on)return;V.t+=(now-V.last)/1000;V.last=now;if(V.t>=TOT){V.t=TOT;V.on=false}vDraw();if(V.on)V.raf=requestAnimationFrame(vTick)}
+function vToggle(){if(!$('#vimg'))return;if(V.on){V.on=false;cancelAnimationFrame(V.raf);vDraw();return}if(V.t>=TOT){V.t=0;V.scene=-1}V.on=true;V.last=performance.now();vDraw();V.raf=requestAnimationFrame(vTick)}
+
+/* ---------- toast + modal ---------- */
+function toast(m){const el=document.createElement('div');el.className='toast';el.textContent=m;document.body.append(el);setTimeout(()=>el.remove(),2400)}
 function modal(html){$('#modal').innerHTML=`<div class="mod" role="dialog" aria-modal="true"><div class="box">${html}</div></div>`;$('#modal .box button')?.focus()}
 const close=()=>$('#modal').innerHTML='';
-function planModal(why){
- const p=user.plan;
- modal(`<h2>요금제 <span class="vi" style="font-size:16px">Chọn gói</span></h2>${why?`<p class="note" style="color:var(--pink);font-size:15px">${why}</p>`:''}
- <div class="pc"><div class="${p==='free'?'on':''}"><b>무료 · Miễn phí</b><div class="pr">0원</div><ul><li>월 메뉴 2개 · 2 món/tháng</li><li>한 가지 언어 출력 · 1 ngôn ngữ</li></ul></div>
- <div class="${p==='pro'?'on':''}"><b>사장님 플랜 · Gói chủ quán</b><div class="pr">9,900원<span class="vi" style="display:inline"> /월 · tháng</span></div><ul><li>월 메뉴 10개 · 10 món/tháng</li><li>한국어+베트남어 나란히 보기 · Hàn + Việt song song</li><li>매장 정보 저장 · Lưu thông tin quán</li></ul></div></div>
- <p class="note">데모라서 결제 없이 바로 바뀝니다. · Bản giả lập: đổi gói ngay, không thanh toán.</p>
- <div class="acts"><button type="button" class="ghost" data-x>닫기 · Đóng</button><button type="button" class="pk" data-plan="${p==='pro'?'free':'pro'}">${p==='pro'?'무료로 변경 · Về gói miễn phí':'사장님 플랜 시작 · Nâng cấp'}</button></div>`);
-}
+function planCards(cur){return`<div class="plans2">
+ <div class="pl${cur==='free'?' on':''}"><b>${t('pFree')}</b><div class="pr">${ui==='en'?'₩0':ui==='vi'?'0 won':'0원'}</div><ul><li>${t('pf1')}</li><li>${t('pf2')}</li></ul>${cur==='free'?`<span class="note">${t('cur')}</span>`:''}</div>
+ <div class="pl${cur==='pro'?' on':''}"><b>${t('pPro')}</b><div class="pr">${ui==='en'?'₩9,900':ui==='vi'?'9.900 won':'9,900원'}<span class="note"> ${t('pm')}</span></div><ul><li>${t('pp1')}</li><li>${t('pp2')}</li><li>${t('pp3')}</li></ul>${cur==='pro'?`<span class="note">${t('cur')}</span>`:''}</div></div>`}
+function planModal(why){const p=user.plan;
+ modal(`<h2>${t('mPlans')}</h2>${why?`<p style="color:var(--eye);font-weight:600">${why}</p>`:''}${planCards(p)}<p class="note">${t('mDemo')}</p>
+ <div class="acts"><button type="button" class="ghost" data-x>${t('close')}</button><button type="button" class="pk" data-plan="${p==='pro'?'free':'pro'}">${t(p==='pro'?'downgrade':'upgrade')}</button></div>`)}
 $('#modal').addEventListener('click',e=>{
  if(e.target.matches('[data-x],.mod'))close();
- const pl=e.target.closest('[data-plan]');if(pl){user.plan=pl.dataset.plan;save();close();head();toast(user.plan==='pro'?'사장님 플랜으로 변경 · Đã nâng cấp':'무료 플랜으로 변경 · Đã về gói miễn phí')}
-});
+ const pl=e.target.closest('[data-plan]');if(pl){user.plan=pl.dataset.plan;save();close();head();renderBiz();toast(t(user.plan==='pro'?'toPro':'toFree'))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
-/* auth */
+/* ---------- auth ---------- */
 function save(){store.set('user',user);const all=store.get('users',{});all[user.email]=user;store.set('users',all)}
 let mode='in';
-function setMode(m){mode=m;$('#t-in').setAttribute('aria-selected',m==='in');$('#t-up').setAttribute('aria-selected',m==='up');$('#upx').classList.toggle('hide',m==='in');$('#asub').textContent=m==='in'?'로그인 · Đăng nhập':'가입하고 시작 · Đăng ký & bắt đầu';$('#pw').autocomplete=m==='in'?'current-password':'new-password';$('#aerr').textContent=''}
+function setMode(m){mode=m;$('#t-in').setAttribute('aria-selected',m==='in');$('#t-up').setAttribute('aria-selected',m==='up');$('#upx').classList.toggle('hide',m==='in');$('#asub').textContent=t(m==='in'?'loginGo':'signupGo');$('#pw').autocomplete=m==='in'?'current-password':'new-password';$('#aerr').textContent=''}
 $('#t-in').onclick=()=>setMode('in');$('#t-up').onclick=()=>setMode('up');
 $('#af').addEventListener('submit',e=>{e.preventDefault();
- const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value;
- if(!/^\S+@\S+\.\S+$/.test(em)){$('#aerr').textContent='이메일 형식을 확인해 주세요 · Email chưa đúng định dạng';return}
- if(pw.length<4){$('#aerr').textContent='비밀번호는 4자 이상 · Mật khẩu tối thiểu 4 ký tự';return}
- const all=store.get('users',{});
- if(mode==='in'){if(!all[em]){$('#aerr').textContent='가입된 계정이 없어요. 회원가입을 눌러 주세요 · Chưa có tài khoản, hãy đăng ký';return}user=all[em]}
- else{if(all[em]){$('#aerr').textContent='이미 가입된 이메일이에요 · Email đã được đăng ký';return}
-  user={email:em,shop:$('#shop0').value.trim(),plan:document.querySelector('input[name=pl]:checked').value,usage:{}}}
- save();start();
-});
+ const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,all=store.get('users',{});
+ if(!/^\S+@\S+\.\S+$/.test(em)){$('#aerr').textContent=t('eMail');return}
+ if(pw.length<4){$('#aerr').textContent=t('ePw');return}
+ if(mode==='in'){if(!all[em]){$('#aerr').textContent=t('eNo');return}user=all[em]}
+ else{if(all[em]){$('#aerr').textContent=t('eDup');return}user={email:em,shop:$('#shop0').value.trim(),plan:document.querySelector('input[name=pl]:checked').value,usage:{}}}
+ save();start();});
 $('#demo').onclick=()=>{const all=store.get('users',{});user=all['demo@kmenufit.app']||{email:'demo@kmenufit.app',shop:'소금빵 카페',plan:'pro',usage:{}};save();start()};
-$('#bout').onclick=()=>{store.del('user');user=null;$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#pw').value=''};
+$('#bout').onclick=()=>{store.del('user');user=null;$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#pw').value='';if(V.on)vToggle()};
 $('#bplan').onclick=()=>planModal('');
+const used=()=>(user.usage||{})[month()]||[];
+function head(){$('#hshop').textContent=user.shop||t('shop');$('#hmail').textContent=user.email;$('#hplan').textContent=t(user.plan==='pro'?'pPro':'pFree');
+ $('#huse').textContent=t('useT',{n:used().length,m:LIM[user.plan]});$('#shoplock').textContent=user.plan==='pro'?'':t('proOnly')}
+$('#saveshop').onclick=()=>{if(user.plan!=='pro'){planModal(t('lockShop'));return}user.shop=$('#shop').value.trim();save();head();toast(t('saved'))};
 
-function used(){return(user.usage||{})[month()]||[]}
-function head(){
- $('#hshop').textContent=user.shop||user.email;
- $('#hplan').textContent=PLAN[user.plan];
- $('#huse').innerHTML=`이번 달 <b>${used().length}/${LIM[user.plan]}</b> 메뉴<br><span style="opacity:.85">Tháng này ${used().length}/${LIM[user.plan]} món</span>`;
- $('#shoplock').textContent=user.plan==='pro'?'':'· 사장님 플랜 · Gói chủ quán';
-}
-$('#saveshop').onclick=()=>{if(user.plan!=='pro'){planModal('매장 정보 저장은 사장님 플랜 기능이에요 · Lưu thông tin quán thuộc gói chủ quán');return}user.shop=$('#shop').value.trim();save();head();toast('저장했어요 · Đã lưu')};
-
-/* generate */
+/* ---------- form ---------- */
+function setForm(v){IDS.forEach(i=>{if(i in v)$('#'+i).value=v[i]??''});RAD.forEach(r=>{const el=$(`#${r}-${v[r]}`);if(el)el.checked=true})}
+function getForm(){const v={};IDS.forEach(i=>v[i]=$('#'+i).value.trim());RAD.forEach(r=>v[r]=(document.querySelector(`input[name=${r}]:checked`)||{}).value);return v}
 const draftKey=()=>'draft.'+user.email;
 $('#f').addEventListener('input',()=>store.set(draftKey(),getForm()));
+$('#f').addEventListener('change',()=>store.set(draftKey(),getForm()));
 $('#f').addEventListener('submit',async e=>{e.preventDefault();
  const v=getForm();
- if(!v.nko){$('#nko').focus();toast('메뉴 이름을 입력해 주세요 · Hãy nhập tên món');return}
- if(v.t1&&v.t2&&v.t2<=v.t1){$('#t2').focus();toast('종료 시간이 시작보다 늦어야 해요 · Giờ kết thúc phải sau giờ bắt đầu');return}
- if(v.lang==='kovi'&&user.plan!=='pro'){planModal('한국어+베트남어 나란히 보기는 사장님 플랜 기능이에요. 무료 플랜은 한 가지 언어만 출력합니다. · Xem song song Hàn + Việt thuộc gói chủ quán; gói miễn phí chỉ có 1 ngôn ngữ.');return}
+ if(!v.nko){$('#nko').focus();toast(t('needName'));return}
+ if(v.t1&&v.t2&&v.t2<=v.t1){$('#t2').focus();toast(t('badTime'));return}
+ if(v.lang==='kovi'&&user.plan!=='pro'){planModal(t('lockLang'));return}
  const key=v.nko.replace(/\s+/g,''),u=used();
- if(!u.includes(key)){if(u.length>=LIM[user.plan]){planModal(`이번 달 메뉴 ${LIM[user.plan]}개를 모두 썼어요. 같은 메뉴는 다시 만들어도 차감되지 않습니다. · Bạn đã dùng hết ${LIM[user.plan]} món tháng này; tạo lại món cũ không bị tính thêm.`);return}
+ if(!u.includes(key)){if(u.length>=LIM[user.plan]){planModal(t('limit',{m:LIM[user.plan]}));return}
   user.usage=user.usage||{};user.usage[month()]=[...u,key];save();head()}
  const shop=user.plan==='pro'?$('#shop').value.trim():'';
  let res=null,src='tpl';
- if(AI){const b=$('#go'),lbl=b.textContent;b.disabled=true;b.textContent='AI가 쓰는 중… · AI đang viết…';
-  $('#out').setAttribute('aria-busy','true');
+ if(AI){const b=$('#go');b.disabled=true;b.textContent=t('goBusy');$('#out').setAttribute('aria-busy','true');
   try{res=await aiBuild(v,shop);src='ai'}
-  catch(err){const c=err&&err.code;
-   if(c==='not_granted'){AI=null;aiBanner()}
-   toast(c==='rate_limited'?'AI 요청이 많아요. 잠시 후 다시 · AI đang bận, thử lại sau':c==='not_granted'?'AI 사용이 허락되지 않아 템플릿으로 만들었어요 · Chưa cho phép AI, đã tạo theo mẫu':'AI 응답을 못 받아 템플릿으로 만들었어요 · AI lỗi, đã tạo theo mẫu')}
-  finally{b.disabled=false;b.textContent=lbl;$('#out').removeAttribute('aria-busy')}}
+  catch(err){const c=err&&err.code;if(c==='not_granted'){AI=null;aiState='off';aiBanner()}toast(t(c==='rate_limited'?'aiBusy':c==='not_granted'?'aiDenied':'aiErr'))}
+  finally{b.disabled=false;b.textContent=t('go');$('#out').removeAttribute('aria-busy')}}
  render(res||build(v,shop),false,src);
  if(!RM())vToggle();
- if(matchMedia('(max-width:900px)').matches)$('#out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ if(matchMedia('(max-width:900px)').matches)$('#out').scrollIntoView({behavior:RM()?'auto':'smooth'});
 });
-$('#out').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;
- try{await navigator.clipboard.writeText(text(b.dataset.cp));toast('복사했어요 · Đã sao chép')}catch(err){toast('복사가 막혔어요. 직접 선택해 주세요 · Không sao chép được, hãy bôi đen để chép')}});
 
+/* ---------- gallery ---------- */
+let gf='all';
+function renderGal(){
+ const F=[['all','fAll'],['cafe','fCafe'],['bakery','fBakery'],['rest','fRest']];
+ $('#gf').innerHTML=F.map(([k,l])=>`<button type="button" data-gf="${k}" aria-pressed="${gf===k}">${t(l)}</button>`).join('');
+ const L=ui==='en'?'en':ui==='vi'?'vi':'ko';
+ $('#gal').innerHTML=GAL.map((g,i)=>{if(gf!=='all'&&g.type!==gf)return'';
+  const o=build({...g.v,lang:L},''),r=o.R[L],gl=GL.find(x=>x.k===g.v.gl),ty={cafe:'fCafe',bakery:'fBakery',rest:'fRest'}[g.type];
+  return`<article class="gc"><div class="gimg"><svg viewBox="0 0 400 250" aria-hidden="true">${g.art==='food'?'<use href="#food" width="400" height="300" y="-30"/>':`<use href="#${g.art}"/>`}</svg><div class="tagrow"><span class="tag">${t(ty)}</span><span class="tag p">${gl.l[UIX[ui]]}</span></div></div>
+  <div class="gb"><h3>${esc(L==='vi'?g.v.nvi:g.v.nko)}</h3><div class="board">${esc(r.board)}</div><p class="hook">${esc(r.hooks[0])}</p><button type="button" class="pri" data-ex="${i}">${t('useEx')}</button></div></article>`}).join('');
+}
+$('#gf').addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(b){gf=b.dataset.gf;renderGal()}});
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;
+ const v=GAL[+b.dataset.ex].v;pending={...v,lang:user&&user.plan!=='pro'?'ko':v.lang};
+ if(user){setForm(pending);store.set(draftKey(),getForm());pending=null}
+ location.hash='make';window.scrollTo({top:0})});
+let pending=null;
+
+/* ---------- business ---------- */
+const fmt=n=>ui==='en'?'₩'+Math.round(n).toLocaleString('en-US'):ui==='vi'?Math.round(n).toLocaleString('vi-VN')+' won':Math.round(n).toLocaleString('ko-KR')+'원';
+const num=n=>n.toLocaleString(ui==='vi'?'vi-VN':ui==='en'?'en-US':'ko-KR');
+function sim(){
+ const paid=+$('#s-paid').value,free=+$('#s-free').value,menus=+$('#s-menus').value,cost=+$('#s-cost').value;
+ $('#o-paid').textContent=num(paid);$('#o-free').textContent=num(free);$('#o-menus').textContent=num(menus);$('#o-cost').textContent=fmt(cost);
+ const rev=paid*9900,c=(paid*menus+free*2)*cost;
+ $('#k-rev').textContent=fmt(rev);$('#k-cost').textContent=fmt(c);$('#k-net').textContent=(rev-c<0?'-':'')+fmt(Math.abs(rev-c));
+}
+['#s-paid','#s-free','#s-menus','#s-cost'].forEach(id=>$(id).addEventListener('input',sim));
+function renderBiz(){
+ $('#plans2').innerHTML=planCards(user?user.plan:'');
+ const G=[['g1','g1d','사장님 메뉴 하나만 알려 주세요. 게시할 문구를 같이 만들어 드릴게요.'],['g2','g2d','Viết quảng cáo tiếng Hàn, đọc lại nghĩa bằng tiếng Việt.'],['g3','g3d','신메뉴 문구, 가격은 그대로 두고 채널에 맞게.']];
+ $('#gtm').innerHTML=G.map(([h,d,q],i)=>`<div class="gt"><b>${t(h)}</b><span class="note">${t(d)}</span><q>${esc(q)}</q><button type="button" data-q="${i}">${t('copy')}</button></div>`).join('');
+ sim();
+}
+$('#gtm').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)copyText(b.previousElementSibling.textContent)});
+$('#copy1').onclick=()=>copyText(t('pitch'));
+
+/* ---------- start ---------- */
 function start(){
  $('#login').classList.add('hide');$('#app').classList.remove('hide');
  const d=store.get(draftKey(),null);
  setForm(d||{...EX,shop:user.shop||''});
  if(!d)$('#shop').value=user.shop||'';
- head();
- const v=getForm();
- const lang=v.lang==='kovi'&&user.plan!=='pro'?'ko':v.lang;
+ if(pending){setForm(pending);store.set(draftKey(),getForm());pending=null}
+ head();renderBiz();
+ const v=getForm(),lang=v.lang==='kovi'&&user.plan!=='pro'?'ko':v.lang;
  render(build({...v,lang},user.plan==='pro'?v.shop:''),!d,'tpl');
 }
+applyUI();show();
 if(user)start();
 }
 </script>
