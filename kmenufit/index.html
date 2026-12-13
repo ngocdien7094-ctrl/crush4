@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K-MenuFit demo</title>
-<meta name="claude:search" content="Bản demo của K-MenuFit (메뉴핏 AI): chủ quán cà phê hoặc quán ăn nhập món mới, giá, giờ bán và kênh đăng, rồi nhận câu mở đầu, caption kèm hashtag, dòng bảng menu và danh sách cảnh quay 20 giây bằng tiếng Hàn và tiếng Việt đặt cạnh nhau, do AI viết theo quy tắc giữ nguyên giá và giờ. Có màn hình đăng nhập, gói miễn phí và gói chủ quán, giới hạn số món mỗi tháng. Giao diện xanh dương và hồng, logo AD.">
+<meta name="claude:search" content="Bản demo của K-MenuFit (메뉴핏 AI): chủ quán cà phê hoặc quán ăn nhập món mới, giá, giờ bán và kênh đăng, rồi nhận câu mở đầu, caption kèm hashtag, dòng bảng menu và danh sách cảnh quay 20 giây bằng tiếng Hàn và tiếng Việt đặt cạnh nhau, do AI viết theo quy tắc giữ nguyên giá và giờ. Có tải ảnh món cho AI xem, video xem trước 20 giây dạng khung điện thoại với hình minh hoạ, màn hình đăng nhập, gói miễn phí và gói chủ quán, giới hạn số món mỗi tháng. Giao diện xanh dương và hồng, logo AD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,8 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 :lang(ko){font-family:"Noto Sans KR","Be Vietnam Pro",system-ui,sans-serif}
-h1,h2,h3{line-height:1.1;margin:0}
+h1,h2,h3{line-height:1.1;margin:0;word-break:keep-all}
+:lang(ko) p,.board,.phone{word-break:keep-all}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:600}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
@@ -32,12 +33,13 @@ button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px
 /* login */
 #login{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .hero{background:var(--blue);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:28px;justify-content:center;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--pink);right:-160px;bottom:-180px;opacity:.9}
 .hero>*{position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
 .hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}
 .hero p{margin:0;max-width:34em;opacity:.92}
-.phone{background:#fff;color:#111633;border-radius:26px;padding:18px;max-width:380px;box-shadow:0 24px 0 -8px rgba(0,0,0,.18);border:6px solid #0e1a66}
+.stage{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.scene{flex:1 1 220px;max-width:420px;min-width:200px;border-radius:22px}
+.phone{flex:1 1 260px;background:#fff;color:#111633;border-radius:26px;padding:18px;max-width:380px;box-shadow:0 24px 0 -8px rgba(0,0,0,.18);border:6px solid #0e1a66}
 .phone small{color:#4d5680;display:block;font-size:13px}
 .phone .line{font-weight:800;font-size:17px;margin:4px 0 12px}
 .phone .cap{background:#fff0f6;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:8px}
@@ -115,6 +117,33 @@ td:first-child{font-weight:800;color:var(--pink);white-space:nowrap}
 .scroll{overflow-x:auto}
 .empty{padding:40px 18px;text-align:center;color:var(--mut)}
 
+/* photo upload */
+.file{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--blue);border-radius:14px;padding:10px;background:var(--card)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file .fb{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+.file:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.file .x{min-height:36px;padding:0 10px;background:transparent;color:var(--pink);border:1.5px solid var(--pink);margin-left:auto}
+/* video preview */
+.vwrap{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:22px;align-items:center}
+.ph9{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#0e1a66;border:8px solid #0b0f2a;width:100%;max-width:280px;margin:auto;cursor:pointer;padding:0;min-height:0}
+.ph9 .img{position:absolute;inset:0;will-change:transform;transform-origin:50% 55%}
+.ph9 .img>*{width:100%;height:100%;object-fit:cover;display:block}
+.vtop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;color:#fff;font-size:12px;font-weight:600}
+.vtop b{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+.vtop b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.vsub{position:absolute;left:12px;right:12px;bottom:44px;text-align:center;color:#fff;font-weight:800;font-size:17px;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.vsub small{display:block;font-size:13px;font-weight:600;color:#ffd3e5;margin-top:4px}
+.vbar{position:absolute;left:14px;right:14px;bottom:20px;height:5px;background:rgba(255,255,255,.3);border-radius:3px;overflow:hidden}
+.vbar i{display:block;height:100%;width:0;background:var(--pink)}
+.vplay{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:rgba(255,61,139,.92);display:flex;align-items:center;justify-content:center}
+.vplay::after{content:"";border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.vlist{display:grid;gap:8px}
+.vlist button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;text-align:left;background:var(--soft);color:var(--ink);padding:10px 12px;font-weight:400;border:2px solid transparent;align-items:start}
+.vlist button b{color:var(--pink)}
+.vlist button[aria-current=true]{border-color:var(--pink);background:var(--psoft)}
+.vlist .vi{margin-top:2px}
+.vctl{display:flex;gap:8px;flex-wrap:wrap}
 /* modal */
 .mod{position:fixed;inset:0;background:rgba(10,14,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
 .box{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:640px;width:100%;display:grid;gap:16px;max-height:100%;overflow:auto}
@@ -128,6 +157,7 @@ td:first-child{font-weight:800;color:var(--pink);white-space:nowrap}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;z-index:10}
 
 @media(max-width:900px){#login{grid-template-columns:1fr}main{grid-template-columns:1fr}}
+@media(max-width:700px){.vwrap{grid-template-columns:1fr}}
 @media(max-width:560px){.pair,.plans,.pc{grid-template-columns:1fr}.bi{grid-template-columns:1fr}.bi>div[lang]{border-left:0!important;padding-left:0!important}.bi>div[lang=vi]{border-top:2px dashed var(--pink);padding-top:10px!important}
 .use{order:5;width:100%}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}}
@@ -135,7 +165,37 @@ td:first-child{font-weight:800;color:var(--pink);white-space:nowrap}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 48 48"><rect x="1" y="1" width="30" height="30" rx="9" fill="#1f4fff" stroke="#fff" stroke-width="2"/><rect x="17" y="17" width="30" height="30" rx="9" fill="#ff3d8b" stroke="#fff" stroke-width="2"/><text x="16" y="23" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">A</text><text x="32" y="39" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">D</text></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 48 48"><rect x="1" y="1" width="30" height="30" rx="9" fill="#1f4fff" stroke="#fff" stroke-width="2"/><rect x="17" y="17" width="30" height="30" rx="9" fill="#ff3d8b" stroke="#fff" stroke-width="2"/><text x="16" y="23" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">A</text><text x="32" y="39" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">D</text></symbol>
+<symbol id="food" viewBox="0 0 400 300">
+ <rect width="400" height="300" fill="#ffe3ef"/>
+ <circle cx="250" cy="140" r="120" fill="#ff3d8b"/>
+ <circle cx="80" cy="60" r="34" fill="#ffffff" opacity=".55"/>
+ <rect y="228" width="400" height="72" fill="#1f4fff"/>
+ <rect y="222" width="400" height="10" fill="#4f74ff"/>
+ <ellipse cx="300" cy="236" rx="70" ry="9" fill="#0e1a66" opacity=".35"/>
+ <ellipse cx="196" cy="234" rx="44" ry="7" fill="#0e1a66" opacity=".35"/>
+ <path d="M150 92h92l-12 140h-68z" fill="#eef3ff"/>
+ <path d="M155 150h82l-7 82h-68z" fill="#8a5a3c"/>
+ <path d="M155 150h82l-1 14h-80z" fill="#a8734f"/>
+ <path d="M152 112h88l-3 38h-82z" fill="#fff6ea"/>
+ <path d="M226 96h10l-10 134h-6z" fill="#ffffff" opacity=".7"/>
+ <rect x="144" y="84" width="104" height="12" rx="6" fill="#d6defa"/>
+ <rect x="206" y="30" width="9" height="70" rx="4" fill="#ff3d8b" transform="rotate(14 210 65)"/>
+ <path d="M240 224c-4-30 30-46 62-46s66 16 62 46z" fill="#d98f3e"/>
+ <path d="M252 206c10-18 30-24 50-24s40 6 50 24c-14-8-32-11-50-11s-36 3-50 11z" fill="#f2c27b"/>
+ <path d="M262 192l12 22M290 182l6 30M318 182l-4 30M344 192l-12 22" stroke="#b8702c" stroke-width="4" stroke-linecap="round"/>
+ <g fill="#fff"><circle cx="280" cy="196" r="2.5"/><circle cx="305" cy="190" r="2.5"/><circle cx="330" cy="197" r="2.5"/><circle cx="296" cy="204" r="2"/><circle cx="318" cy="205" r="2"/></g>
+</symbol>
+<symbol id="cam" viewBox="0 0 120 200">
+ <rect x="8" y="8" width="104" height="184" rx="18" fill="#0b0f2a"/>
+ <rect x="16" y="24" width="88" height="150" rx="8" fill="#ffe3ef"/>
+ <path d="M16 140h88v34H16z" fill="#1f4fff"/>
+ <circle cx="60" cy="100" r="30" fill="#ff3d8b"/>
+ <path d="M48 86h24l-3 34H51z" fill="#fff"/>
+ <circle cx="60" cy="16" r="3" fill="#3a4270"/>
+ <circle cx="30" cy="36" r="5" fill="#ff3d8b"/>
+ <rect x="40" y="33" width="26" height="6" rx="3" fill="#0b0f2a" opacity=".6"/>
+</symbol></defs></svg>
 
 <!-- LOGIN -->
 <section id="login">
@@ -145,11 +205,14 @@ td:first-child{font-weight:800;color:var(--pink);white-space:nowrap}
       <h1>신메뉴 문구,<br>가격은 그대로 채널에 맞게</h1>
       <p style="margin-top:14px">동네 카페·식당의 신메뉴를, 가격 실수 없이 채널 문구와 촬영 컷으로.<br><span lang="vi">Viết quảng cáo tiếng Hàn, đọc lại nghĩa bằng tiếng Việt.</span></p>
     </div>
+    <div class="stage">
+    <svg class="scene" viewBox="0 0 400 300" role="img" aria-label="아이스 라떼와 소금빵을 스마트폰으로 촬영하는 그림 · Hình minh hoạ quay latte và bánh mì muối bằng điện thoại"><use href="#food"/><use href="#cam" x="12" y="96" width="78" height="130"/></svg>
     <div class="phone" aria-label="결과 미리보기 · Xem trước kết quả">
       <small>메뉴판 한 줄 · Dòng bảng menu</small>
       <div class="line">모닝 세트 (08~10시) 아메리카노 + 소금빵 5,900원</div>
       <div class="cap">출근길, 아메리카노 + 소금빵 어때요?<br><b lang="vi">Trên đường đi làm, thử Americano + bánh mì muối nhé?</b></div>
       <small>확인 필요 · Cần xác nhận: 포장·매장 가격이 같은지</small>
+    </div>
     </div>
   </div>
   <div class="auth">
@@ -198,6 +261,10 @@ td:first-child{font-weight:800;color:var(--pink);white-space:nowrap}
           <label>메뉴·세트 이름 * <span class="vi">Tên món (tiếng Hàn)</span><input id="nko" required></label>
           <label lang="vi">Tên món tiếng Việt <span class="vi">베트남어 이름</span><input id="nvi"></label>
         </div>
+      </div>
+      <div>
+        <span style="font-weight:600;font-size:15px">메뉴 사진 <span class="vi">Ảnh món (tuỳ chọn) · AI xem ảnh để tả món và gợi ý cảnh quay</span></span>
+        <div class="file" style="margin-top:6px"><img id="thumb" class="thumb hide" alt="올린 메뉴 사진 · Ảnh món đã tải"><label class="fb" for="ph">사진 선택 · Chọn ảnh</label><input id="ph" type="file" accept="image/png,image/jpeg,image/webp"><span class="note" id="phn">JPG·PNG · 사진은 저장되지 않아요 · Ảnh không được lưu lại</span><button type="button" class="x hide" id="phx">삭제 · Xoá</button></div>
       </div>
       <div class="pair">
         <label>구성 <span class="vi">Thành phần (Hàn)</span><input id="cko" placeholder="아메리카노 + 소금빵"></label>
@@ -355,15 +422,62 @@ function render(o,isSample,src){
  const cut=langs.map(l=>R[l]);
  const tbl=`<div class="scroll"><table class="stack"><thead><tr>${R[ko].col.map((c,i)=>`<th>${esc(c)}${langs[1]?` <span class="vi">${esc(R[langs[1]].col[i])}</span>`:''}</th>`).join('')}</tr></thead><tbody>${TIMES.map((t,i)=>`<tr><td>${t}${R[ko].sec}</td>${[0,1].map(j=>`<td><span lang="${ko}">${esc(R[ko].cuts[i][j])}</span>${langs[1]?`<span class="vi" lang="${langs[1]}">${esc(R[langs[1]].cuts[i][j])}</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  $('#out').innerHTML=`<div class="ohead"><h2>${esc(o.name)}<span class="vi" style="font-size:15px;margin-top:4px">결과 · Kết quả</span></h2>${isSample?'<span class="sample">기획안 예시 입력 · Ví dụ từ bản kế hoạch</span>':''}${src==='ai'?'<span class="src ai">AI 생성 · Do AI viết</span>':src==='tpl'?'<span class="src">템플릿 · Theo mẫu</span>':''}</div>`
+ +`<div class="sec" id="vsec"><div class="sh"><h3>미리보기 영상<span class="vi">Video xem trước 20 giây</span></h3><div class="vctl"><button type="button" class="cp" id="vpp">재생 · Phát</button></div></div><div class="vwrap"><button type="button" class="ph9" id="ph9" aria-label="미리보기 영상 재생/일시정지 · Phát/tạm dừng video"><div class="img" id="vimg"></div><div class="vtop"><b>REC</b><span id="vtc">0:00 / 0:20</span></div><div class="vsub" id="vsub"></div><div class="vbar"><i id="vbar"></i></div><span class="vplay" id="vbig"></span></button><div><div class="vlist" id="vlist"></div><p class="note" style="margin-top:10px">${photo?'올린 사진으로 만든 미리보기예요. · Xem trước bằng ảnh bạn tải lên.':'사진을 올리면 실제 메뉴 사진으로 보여 드려요. · Tải ảnh món lên để xem bằng ảnh thật.'} 실제 촬영은 컷 리스트를 보고 휴대폰 한 대로 하면 돼요. · Quay thật theo danh sách cảnh, chỉ cần 1 điện thoại.</p></div></div></div>`
  +sec('hooks','1. 첫 문장 3안','Ba câu mở đầu',cols(langs,l=>`<ol>${R[l].hooks.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`))
  +sec('cap','2. 채널 문구','Caption + hashtag',cols(langs,l=>`<div class="cap2">${esc(R[l].caption)}</div>`)+`<p class="tags">${esc(tags)}</p>`)
  +sec('board','3. 메뉴판 한 줄','Dòng bảng menu',cols(langs,l=>`<div class="board">${esc(R[l].board)}</div>`))
  +sec('cuts','4. 20초 컷 리스트','Cảnh quay 20 giây · 1 điện thoại',tbl)
  +sec('chk','5. 확인 필요','Cần xác nhận',cols(langs,l=>`<ul class="chk">${C.map(c=>`<li>${esc(c[IX[l]])}</li>`).join('')}</ul>`));
+ vInit(o);
 }
+/* preview video player */
+const DUR=[3,6,6,5],START=[0,3,9,15],TOT=20;
+const MOVES=[p=>`scale(${1.55+.2*p})`,p=>`scale(1.25) translateX(${8-16*p}%)`,p=>`rotate(${-5+3*p}deg) scale(${1.15-.05*p})`,p=>`scale(${1.3-.3*p})`];
+let V={t:0,on:false,raf:0,last:0,o:null,scene:-1};
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function vInit(o){
+ cancelAnimationFrame(V.raf);V={t:0,on:false,raf:0,last:0,o,scene:-1};
+ $('#vimg').innerHTML=photo?`<img src="${photo.url}" alt="">`:'<svg viewBox="80 40 300 300" preserveAspectRatio="xMidYMid slice"><use href="#food"/></svg>';
+ const{langs,R}=o,a=R[langs[0]],b=langs[1]?R[langs[1]]:null;
+ $('#vlist').innerHTML=TIMES.map((t,i)=>`<button type="button" data-sc="${i}"><b>${t}${a.sec}</b><span><span lang="${langs[0]}">${esc(a.cuts[i][0])}</span>${b?`<span class="vi" lang="${langs[1]}">${esc(b.cuts[i][0])}</span>`:''}</span></button>`).join('');
+ $('#ph9').onclick=vToggle;$('#vpp').onclick=vToggle;
+ $('#vlist').onclick=e=>{const x=e.target.closest('[data-sc]');if(x){V.t=START[+x.dataset.sc]+.01;vDraw();if(!V.on)vToggle()}};
+ vDraw();
+}
+function vDraw(){
+ const t=Math.min(V.t,TOT),i=t>=15?3:t>=9?2:t>=3?1:0,p=RM()?0:(t-START[i])/DUR[i];
+ $('#vimg').style.transform=MOVES[i](Math.max(0,Math.min(1,p)));
+ $('#vbar').style.width=(t/TOT*100)+'%';
+ $('#vtc').textContent=`0:${String(Math.floor(t)).padStart(2,'0')} / 0:20`;
+ if(i!==V.scene){V.scene=i;const{langs,R}=V.o,a=R[langs[0]].cuts[i][1],b=langs[1]?R[langs[1]].cuts[i][1]:'';
+  const el=$('#vsub');el.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;el.append(s)}
+  document.querySelectorAll('#vlist [data-sc]').forEach(x=>x.setAttribute('aria-current',x.dataset.sc==i))}
+ $('#vbig').classList.toggle('hide',V.on);
+ $('#vpp').textContent=V.on?'일시정지 · Tạm dừng':(V.t>=TOT?'다시 보기 · Xem lại':'재생 · Phát');
+}
+function vTick(now){if(!V.on)return;V.t+=(now-V.last)/1000;V.last=now;if(V.t>=TOT){V.t=TOT;V.on=false}vDraw();if(V.on)V.raf=requestAnimationFrame(vTick)}
+function vToggle(){if(!document.getElementById('vimg'))return;if(V.on){V.on=false;cancelAnimationFrame(V.raf);vDraw();return}if(V.t>=TOT){V.t=0;V.scene=-1}V.on=true;V.last=performance.now();vDraw();V.raf=requestAnimationFrame(vTick)}
 function text(id){if(!last)return'';const{langs,R,tags,C}=last;
  const per=l=>({hooks:R[l].hooks.map((h,i)=>`${i+1}. ${h}`).join('\n'),cap:R[l].caption+'\n'+tags,board:R[l].board,cuts:TIMES.map((t,i)=>`${t}${R[l].sec} | ${R[l].cuts[i][0]} | ${R[l].cuts[i][1]}`).join('\n'),chk:C.map(c=>'- '+c[IX[l]]).join('\n')})[id];
  return langs.map(per).join('\n\n');}
+
+/* menu photo (kept in memory only) */
+let photo=null;
+async function shrink(file){
+ const url=URL.createObjectURL(file);
+ try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const k=Math.min(1,1024/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return{blob,url:URL.createObjectURL(blob)}}
+ finally{URL.revokeObjectURL(url)}
+}
+function setPhoto(p){if(photo)URL.revokeObjectURL(photo.url);photo=p;const t=$('#thumb');
+ t.classList.toggle('hide',!p);if(p)t.src=p.url;else t.removeAttribute('src');$('#phx').classList.toggle('hide',!p);
+ $('#phn').textContent=p?'사진 준비됨 · Đã có ảnh':'JPG·PNG · 사진은 저장되지 않아요 · Ảnh không được lưu lại';$('#ph').value=''}
+$('#ph').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+ if(!/^image\/(png|jpeg|webp)$/.test(f.type)){toast('JPG·PNG 사진만 가능해요 · Chỉ nhận ảnh JPG/PNG');return}
+ try{setPhoto(await shrink(f))}catch(err){toast('사진을 열 수 없어요 · Không mở được ảnh')}});
+$('#phx').onclick=()=>setPhoto(null);
 
 /* real AI via platform */
 let AI=null;
@@ -397,7 +511,11 @@ const won=s=>[...String(s).matchAll(/(?:₩\s?)?(\d{1,3}(?:[.,]\d{3})+|\d{3,})\s
 async function aiBuild(v,shop){
  const base=build(v,shop),langs=base.langs;
  const msg=SYS+'\n\n# Facts (JSON)\n'+JSON.stringify(aiFacts(v,shop),null,1);
- const r=await AI.json(msg,{modelTier:'default',cache:false});
+ let imgOK=false;if(photo){try{imgOK=!!(AI.limits&&(await AI.limits()).images)}catch(e){}}
+ const opts={modelTier:'default',cache:false};
+ let m2=msg;
+ if(photo&&imgOK){opts.images=[photo.blob];m2+='\n\n# Photo\nA photo of this menu is attached. Use it only to describe what is visibly there (look, colour, texture, plating) and to plan the shots. Do not name ingredients, sizes or prices that are not in the facts.'}
+ const r=await AI.json(m2,opts);
  const out=r&&r.out;if(!out)throw new Error('empty');
  const R={};
  for(const l of langs){const o=out[l],t=base.R[l];if(!o)throw new Error('lang '+l);
@@ -484,6 +602,7 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();
    toast(c==='rate_limited'?'AI 요청이 많아요. 잠시 후 다시 · AI đang bận, thử lại sau':c==='not_granted'?'AI 사용이 허락되지 않아 템플릿으로 만들었어요 · Chưa cho phép AI, đã tạo theo mẫu':'AI 응답을 못 받아 템플릿으로 만들었어요 · AI lỗi, đã tạo theo mẫu')}
   finally{b.disabled=false;b.textContent=lbl;$('#out').removeAttribute('aria-busy')}}
  render(res||build(v,shop),false,src);
+ if(!RM())vToggle();
  if(matchMedia('(max-width:900px)').matches)$('#out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
 $('#out').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;
