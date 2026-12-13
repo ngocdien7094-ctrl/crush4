@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K-MenuFit demo</title>
-<meta name="claude:search" content="Bản demo của K-MenuFit (메뉴핏 AI), app một trang có tab Trang chủ, Tạo nội dung, Món mẫu và Mô hình kinh doanh, đổi giao diện Hàn, Việt, Anh. Chủ quán cà phê hoặc quán ăn nhập món mới, giá, giờ bán, có thể tải ảnh món, rồi AI viết câu mở đầu, caption, dòng bảng menu và danh sách cảnh quay 20 giây kèm video xem trước, giữ nguyên giá và giờ. Có đăng nhập, gói miễn phí và gói chủ quán, thanh kéo tính doanh thu. Màu xanh dương và hồng, hình minh hoạ vẽ tay, logo AD.">
+<meta name="claude:search" content="Bản demo của K-MenuFit (메뉴핏 AI), app một trang có tab Trang chủ, Tạo nội dung, Món mẫu và Mô hình kinh doanh, đổi giao diện Hàn, Việt, Anh. Có bốn tình huống mẫu để điền nhanh. Chủ quán cà phê hoặc quán ăn nhập món mới, giá, giờ bán, có thể tải ảnh món, rồi AI viết câu mở đầu, caption, dòng bảng menu và danh sách cảnh quay 20 giây kèm video xem trước, giữ nguyên giá và giờ; có thể chọn video tự quay và sửa phụ đề. Có đăng nhập, gói miễn phí và gói chủ quán, thanh kéo tính doanh thu. Màu xanh dương và hồng, hình minh hoạ vẽ tay, logo AD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -192,7 +192,7 @@ td:first-child{font-weight:800;color:var(--eye);white-space:nowrap}
 .ph9 .img{position:absolute;inset:0;will-change:transform;transform-origin:50% 55%}
 .ph9 .img>*{width:100%;height:100%;object-fit:cover;display:block}
 .vtop{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;color:#fff;font-size:12px;font-weight:600}
-.vtop b{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+.vtop span{white-space:nowrap}.vtop b{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
 .vtop b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
 .vsub{position:absolute;left:12px;right:12px;bottom:44px;text-align:center;color:#fff;font-weight:800;font-size:17px;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 .vsub small{display:block;font-size:13px;font-weight:600;color:#ffd3e5;margin-top:4px}
@@ -491,13 +491,13 @@ const S={
 cta:['무료로 시작','Dùng thử miễn phí','Start free'],
 tHome:['홈','Trang chủ','Home'],tMake:['문구 만들기','Tạo nội dung','Create copy'],tGal:['메뉴 예시','Món mẫu','Examples'],tBiz:['비즈니스 모델','Mô hình kinh doanh','Business model'],
 heroEye:['동네 카페·베이커리·식당 사장님을 위한 AI 홍보 도우미','Trợ lý quảng cáo AI cho quán cà phê, tiệm bánh, quán ăn','AI promo helper for neighborhood cafes and restaurants'],
-heroH:['신메뉴 문구, 가격은 그대로 채널에 맞게','Món mới lên kênh nào cũng đúng giá, đúng giờ','New-menu copy for every channel, prices untouched'],
-heroP:['메뉴 하나만 알려 주세요. 플레이스·배달앱·릴스에 바로 붙여 넣을 문구와 20초 촬영 컷을 만들고, 한국어와 베트남어를 나란히 보여 드려요.','Chỉ cần cho biết một món. AI viết sẵn nội dung cho Naver Place, app giao hàng, Reels và danh sách cảnh quay 20 giây, tiếng Hàn và tiếng Việt đặt cạnh nhau.','Tell us one menu item. Get ready-to-paste copy for Place, delivery apps and Reels plus a 20-second shot list, with Korean and Vietnamese side by side.'],
-heroB1:['AI로 문구 만들기','Tạo nội dung bằng AI','Create copy with AI'],heroB2:['메뉴 예시 보기 →','Xem món mẫu →','See examples →'],
+heroH:['신메뉴 하나로, 게시할 문구까지','Một món mới, đủ nội dung để đăng','One new dish, everything you need to post'],
+heroP:['메뉴·가격·판매 시간을 입력하면 AI가 문구와 4개 촬영 컷을 써요. 휴대폰으로 찍고 자막과 함께 미리 볼 수 있어요.','Nhập món, giá và giờ bán. AI viết nội dung và 4 cảnh quay. Quay bằng điện thoại, xem thử với phụ đề.','Enter the dish, price and hours. The AI writes the copy and 4 shots. Film on your phone and preview it with subtitles.'],
+heroB1:['지금 만들어 보기','Tạo thử ngay','Try it now'],heroB2:['메뉴 예시 보기 →','Xem món mẫu →','See examples →'],
 howEye:['3단계','3 bước','3 steps'],howH:['입력하고, 확인하고, 게시하세요','Nhập, kiểm tra, rồi đăng','Enter, check, post'],
-st1:['메뉴·가격·시간 입력','Nhập món, giá, giờ','Enter menu, price, hours'],st1d:['사진을 올리면 AI가 메뉴 모습도 참고해요.','Tải ảnh lên để AI tả đúng món.','Add a photo and the AI uses it too.'],
-st2:['AI가 채널 문구 작성','AI viết nội dung theo kênh','AI writes channel copy'],st2d:['첫 문장 3안, 캡션·해시태그, 메뉴판 한 줄, 20초 컷 리스트.','3 câu mở đầu, caption, hashtag, dòng bảng menu, cảnh quay 20 giây.','3 hooks, caption and hashtags, menu line, 20s shot list.'],
-st3:['확인 필요 항목 체크 후 게시','Xem mục cần xác nhận rồi đăng','Check flagged items, then post'],st3d:['없는 정보는 지어내지 않고 따로 표시해요.','Thông tin thiếu không bị bịa, được ghi riêng.','Missing facts are flagged, never invented.'],
+st1:['메뉴·가격·판매 시간 입력','Nhập món, giá và giờ bán','Enter the dish, price and hours'],st1d:['사진을 올리면 AI가 메뉴 모습도 참고해요.','Tải ảnh lên để AI tả đúng món.','Add a photo and the AI uses it too.'],
+st2:['AI가 문구와 4개 촬영 컷 작성','AI viết nội dung và 4 cảnh quay','AI writes the copy and 4 shots'],st2d:['첫 문장 3안, 캡션·해시태그, 메뉴판 한 줄, 20초 컷 리스트.','3 câu mở đầu, caption, hashtag, dòng bảng menu, cảnh quay 20 giây.','3 hooks, caption and hashtags, menu line, 20s shot list.'],
+st3:['휴대폰으로 찍고 자막과 함께 미리 보기','Quay bằng điện thoại, xem thử với phụ đề','Film on your phone, preview with subtitles'],st3d:['없는 정보는 지어내지 않고 따로 표시해요.','Thông tin thiếu không bị bịa, được ghi riêng.','Missing facts are flagged, never invented.'],
 f1e:['차별점 1','Điểm khác biệt 1','Difference 1'],f1:['가격·시간 고정','Giữ nguyên giá và giờ','Prices and hours locked'],f1d:['입력한 값만 사용하고, AI 문구에 다른 가격이 보이면 경고해요.','Chỉ dùng số bạn nhập; nếu AI viết giá khác, trang sẽ cảnh báo.','Only your numbers are used; a different price in AI copy is flagged.'],
 f2e:['차별점 2','Điểm khác biệt 2','Difference 2'],f2:['한국어·베트남어 나란히','Tiếng Hàn và tiếng Việt song song','Korean and Vietnamese side by side'],f2d:['뜻을 베트남어로 확인한 뒤 한국어 문구를 게시하세요.','Đọc nghĩa bằng tiếng Việt rồi mới đăng bản tiếng Hàn.','Check the meaning in Vietnamese, then post the Korean.'],
 f3e:['차별점 3','Điểm khác biệt 3','Difference 3'],f3:['채널 문구 + 20초 컷','Nội dung theo kênh + cảnh quay 20 giây','Channel copy + 20s shots'],f3d:['휴대폰 한 대로 찍는 컷 리스트와 미리보기 영상까지.','Danh sách cảnh quay bằng 1 điện thoại, kèm video xem trước.','A one-phone shot list with a preview video.'],
@@ -510,19 +510,19 @@ eMail:['이메일 형식을 확인해 주세요','Email chưa đúng định d�
 plansBtn:['요금제','Gói','Plans'],logout:['로그아웃','Đăng xuất','Sign out'],
 useT:['이번 달 {n}/{m} 메뉴','Tháng này {n}/{m} món','{n}/{m} menus this month'],
 formEye:['신메뉴 입력','Nhập món mới','New menu'],formH:['메뉴 정보를 알려 주세요','Cho biết thông tin món','Tell us about the menu'],
-aiOn:['AI 연결됨 · 처음 한 번 사용 허락이 필요해요','Đã nối AI · lần đầu cần cho phép','AI connected · allow it once on first use'],aiOff:['AI를 쓸 수 없는 화면이라 템플릿으로 만들어요','Không dùng được AI ở đây, sẽ tạo theo mẫu','AI is not available here; templates will be used'],aiWait:['AI 연결 확인 중','Đang kiểm tra AI','Checking AI'],
+aiOn:['AI 연결됨 · 처음 한 번 사용 허락이 필요해요','Đã nối AI · lần đầu cần cho phép','AI connected · allow it once on first use'],aiOff:['여기서는 AI를 쓸 수 없어요. 로그인한 상태로 claude.ai에서 페이지를 열어 주세요.','Chưa dùng được AI ở đây. Hãy mở trang trên claude.ai khi đã đăng nhập.','AI is not available here. Open the page on claude.ai while signed in.'],aiWait:['AI 연결 확인 중','Đang kiểm tra AI','Checking AI'],
 save:['저장','Lưu','Save'],proOnly:['· 사장님 플랜','· Gói chủ quán','· Owner plan'],
 nKo:['메뉴·세트 이름 (한국어) *','Tên món (tiếng Hàn) *','Menu name (Korean) *'],nVi:['메뉴 이름 (베트남어)','Tên món (tiếng Việt)','Menu name (Vietnamese)'],
 photo:['메뉴 사진 (선택) · AI가 보고 메뉴 모습과 촬영 컷에 참고해요','Ảnh món (tuỳ chọn) · AI xem ảnh để tả món và gợi ý cảnh quay','Menu photo (optional) · the AI uses it for looks and shots'],
 pick:['사진 선택','Chọn ảnh','Choose photo'],del:['삭제','Xoá','Remove'],phNone:['JPG·PNG · 사진은 저장되지 않아요','JPG/PNG · ảnh không được lưu lại','JPG/PNG · photos are not saved'],phOk:['사진 준비됨','Đã có ảnh','Photo ready'],
-cKo:['구성 (한국어)','Thành phần (tiếng Hàn)','Items (Korean)'],cVi:['구성 (베트남어)','Thành phần (tiếng Việt)','Items (Vietnamese)'],
-fKo:['특징·옵션 (한국어)','Đặc điểm (tiếng Hàn)','Features (Korean)'],fVi:['특징·옵션 (베트남어)','Đặc điểm (tiếng Việt)','Features (Vietnamese)'],
-price:['가격 (원)','Giá (won)','Price (KRW)'],t1:['판매 시작','Giờ bắt đầu bán','Sales start'],t2:['판매 종료','Giờ kết thúc','Sales end'],
-lTg:['타깃 고객','Khách hàng mục tiêu','Target customer'],lGl:['채널·목표','Kênh và mục tiêu','Channel and goal'],lTn:['톤','Giọng văn','Tone'],lLang:['출력 언어','Ngôn ngữ đầu ra','Output language'],
-go:['AI로 문구 만들기','Tạo nội dung bằng AI','Create copy with AI'],goBusy:['AI가 쓰는 중…','AI đang viết…','AI is writing…'],
+cKo:['세트 구성 (한국어)','Giá và set: món trong set (tiếng Hàn)','Set items (Korean)'],cVi:['세트 구성 (베트남어)','Món trong set (tiếng Việt)','Set items (Vietnamese)'],
+fKo:['메뉴 특징 (한국어)','Món và đặc điểm (tiếng Hàn)','Dish features (Korean)'],fVi:['메뉴 특징 (베트남어)','Món và đặc điểm (tiếng Việt)','Dish features (Vietnamese)'],
+price:['가격 (원)','Giá (won)','Price (KRW)'],t1:['판매 시간·조건: 시작','Giờ bán, điều kiện: bắt đầu','Selling hours: start'],t2:['판매 시간·조건: 종료','Giờ bán, điều kiện: kết thúc','Selling hours: end'],
+lTg:['고객','Khách hàng','Customers'],lGl:['목표','Mục tiêu','Goal'],lTn:['톤','Giọng văn','Tone'],lLang:['문구 언어','Ngôn ngữ của nội dung','Content language'],
+go:['문구 만들기','Tạo nội dung','Create content'],goBusy:['AI가 쓰는 중…','AI đang viết…','AI is writing…'],
 rule:['가격·시간은 입력한 값만 사용하고, 없는 정보는 ‘확인 필요’로 표시해요.','Giá và giờ chỉ lấy đúng như bạn nhập; thông tin thiếu nằm ở mục “Cần xác nhận”.','Prices and hours are used exactly as entered; missing facts go under “Check”.'],
 result:['결과','Kết quả','Result'],sample:['기획안 예시 입력','Ví dụ từ bản kế hoạch','Example from the plan'],srcAi:['AI 생성','Do AI viết','Written by AI'],srcTpl:['템플릿','Theo mẫu','Template'],
-vid:['미리보기 영상 · 20초','Video xem trước · 20 giây','Preview video · 20s'],play:['재생','Phát','Play'],pause:['일시정지','Tạm dừng','Pause'],replay:['다시 보기','Xem lại','Replay'],
+vid:['자막과 함께 영상 미리 보기','Xem thử video với phụ đề','Preview the video with subtitles'],play:['재생','Phát','Play'],pause:['일시정지','Tạm dừng','Pause'],replay:['다시 보기','Xem lại','Replay'],
 vNoteP:['올린 사진으로 만든 미리보기예요.','Xem trước bằng ảnh bạn tải lên.','Preview made from your photo.'],vNoteN:['사진을 올리면 실제 메뉴 사진으로 보여 드려요.','Tải ảnh món lên để xem bằng ảnh thật.','Upload a photo to preview your real dish.'],vNote2:['실제 촬영은 컷 리스트대로 휴대폰 한 대로 하면 돼요.','Quay thật theo danh sách cảnh, chỉ cần 1 điện thoại.','Film it for real with one phone, following the shot list.'],
 s1:['1. 첫 문장 3안','1. Ba câu mở đầu','1. Three hooks'],s2:['2. 채널 문구 (캡션 + 해시태그)','2. Caption + hashtag','2. Caption + hashtags'],s3:['3. 메뉴판 한 줄','3. Dòng bảng menu','3. Menu board line'],s4:['4. 20초 컷 리스트','4. Cảnh quay 20 giây','4. 20-second shot list'],s5:['5. 확인 필요','5. Cần xác nhận','5. Check before posting'],
 copy:['복사','Sao chép','Copy'],copied:['복사했어요','Đã sao chép','Copied'],copyFail:['복사가 막혔어요. 직접 선택해 주세요','Không sao chép được, hãy bôi đen để chép','Copy was blocked; select the text instead'],
@@ -535,15 +535,15 @@ aiBusy:['AI 요청이 많아요. 잠시 후 다시 해 주세요','AI đang bậ
 badImg:['JPG·PNG 사진만 가능해요','Chỉ nhận ảnh JPG/PNG','JPG/PNG only'],noImg:['사진을 열 수 없어요','Không mở được ảnh','Could not open the photo'],
 mPlans:['요금제','Chọn gói','Plans'],mDemo:['데모라서 결제 없이 바로 바뀌어요.','Bản demo: đổi gói ngay, không thanh toán.','Demo: switches instantly, no payment.'],close:['닫기','Đóng','Close'],upgrade:['사장님 플랜 시작','Nâng cấp gói chủ quán','Start Owner plan'],downgrade:['무료로 변경','Về gói miễn phí','Switch to Free'],
 pm:['/월','/tháng','/month'],pf1:['월 메뉴 2개','2 món mỗi tháng','2 menus a month'],pf2:['한 가지 언어 출력','1 ngôn ngữ đầu ra','One output language'],pp1:['월 메뉴 10개','10 món mỗi tháng','10 menus a month'],pp2:['한국어+베트남어 나란히 보기','Xem song song Hàn + Việt','Korean + Vietnamese side by side'],pp3:['매장 정보 저장','Lưu thông tin quán','Saved shop info'],cur:['현재 플랜','Gói hiện tại','Current plan'],
-galEye:['메뉴 예시','Món mẫu','Examples'],galH:['우리 가게와 비슷한 메뉴로 시작해 보세요','Bắt đầu từ món giống quán của bạn','Start from a menu like yours'],
-galNote:['예시 메뉴예요. 모닝 세트와 라떼는 기획안에서, 나머지는 데모용으로 만든 예시예요.','Món mẫu: set buổi sáng và latte lấy từ bản kế hoạch, các món còn lại là ví dụ cho bản demo.','Sample menus: the morning set and latte come from the plan; the rest are demo examples.'],
+galEye:['예시','Ví dụ','Examples'],galH:['예시 상황을 하나 골라 보세요','Chọn một tình huống mẫu','Pick a sample situation'],
+galNote:['예시예요. 모닝 세트와 라떼는 기획안에서, 칼국수와 케이크는 데모용으로 만든 예시예요.','Tình huống mẫu: set buổi sáng và latte lấy từ bản kế hoạch, mì dao và bánh kem là ví dụ cho bản demo.','Samples: the morning set and latte come from the plan; the noodles and cake are demo examples.'],
 fAll:['전체','Tất cả','All'],fCafe:['카페','Cà phê','Cafe'],fBakery:['베이커리','Tiệm bánh','Bakery'],fRest:['식당','Quán ăn','Restaurant'],
-useEx:['이 메뉴로 만들기','Tạo với món này','Use this menu'],
+useEx:['예시 채우기','Điền ví dụ','Fill in example'],
 bizEye:['수익화 (검증 전 가설)','Kiếm tiền (giả thuyết, chưa kiểm chứng)','Monetization (unvalidated hypothesis)'],bizH:['영상 수가 아니라 메뉴 수로 과금해요','Tính phí theo số món, không theo số video','Priced per menu, not per video'],
 bizP:['신메뉴는 매일 나오지 않으므로 메뉴 수로 과금합니다. 가격은 사장님 인터뷰와 AI 사용 원가를 확인한 뒤 확정해요. 무료 한도는 간편 로그인으로 관리해요.','Món mới không ra mỗi ngày nên tính phí theo số món. Giá sẽ chốt sau khi phỏng vấn chủ quán và tính chi phí AI. Giới hạn miễn phí quản lý bằng đăng nhập nhanh.','New menus do not launch daily, so pricing is per menu. Prices are confirmed after owner interviews and AI cost checks. Free limits use simple sign-in.'],
 copy1:['한 줄 소개 복사','Sao chép câu giới thiệu 1 dòng','Copy one-line pitch'],
 pitch:['K-MenuFit: 동네 카페·식당의 신메뉴를, 가격 실수 없이 채널 문구와 촬영 컷으로.','K-MenuFit: món mới của quán cà phê, quán ăn thành nội dung cho từng kênh và cảnh quay, không sai giá.','K-MenuFit: turn a neighborhood cafe’s new menu into channel copy and shots, without price mistakes.'],
-plEye:['요금제','Gói dịch vụ','Plans'],plH:['무료로 시작하고, 필요하면 사장님 플랜','Bắt đầu miễn phí, cần thì lên gói chủ quán','Start free, upgrade when needed'],plNote:['가격은 가설이며 인터뷰와 AI 원가 확인 후 확정해요.','Giá là giả thuyết, sẽ chốt sau phỏng vấn và tính chi phí AI.','Prices are a hypothesis, to be confirmed after interviews and AI cost checks.'],
+plEye:['요금','Bảng giá','Pricing'],plH:['예상 요금표','Bảng giá dự kiến','Planned pricing'],plNote:['데모 버전은 결제를 받지 않아요. 가격은 인터뷰와 AI 원가 확인 후 확정해요.','Bản demo chưa thu phí. Giá sẽ chốt sau phỏng vấn và tính chi phí AI.','The demo charges nothing. Prices are confirmed after interviews and AI cost checks.'],
 simH:['월 예상 매출 시뮬레이터','Mô phỏng doanh thu hằng tháng','Monthly revenue simulator'],simP:['슬라이더를 움직여 가입 매장 수와 AI 원가에 따른 월 수익을 확인해 보세요.','Kéo thanh trượt để xem doanh thu theo số quán đăng ký và chi phí AI.','Move the sliders to see monthly results by sign-ups and AI cost.'],
 sPaid:['사장님 플랜 매장 수','Số quán dùng gói chủ quán','Owner-plan shops'],sFree:['무료 사용자 수','Số người dùng miễn phí','Free users'],sMenus:['유료 매장당 월 메뉴 수','Số món mỗi tháng / quán trả phí','Menus per paid shop / month'],sCost:['메뉴 1개당 AI 원가','Chi phí AI cho 1 món','AI cost per menu'],
 kRev:['월 매출','Doanh thu tháng','Monthly revenue'],kCost:['월 AI 원가','Chi phí AI tháng','Monthly AI cost'],kNet:['월 남는 금액','Còn lại mỗi tháng','Monthly margin'],
@@ -553,6 +553,10 @@ g1:['동네 매장 방문 (첫 10곳)','Đến tận quán (10 quán đầu)','V
 g2:['베트남인 사장님 커뮤니티 (Facebook·Zalo)','Cộng đồng chủ quán người Việt (Facebook, Zalo)','Vietnamese owner groups (Facebook, Zalo)'],g2d:['두 언어 비교 화면을 보여 줘요.','Cho xem màn hình so sánh hai ngôn ngữ.','Show the side-by-side language screen.'],
 g3:['자영업자 커뮤니티','Cộng đồng chủ cửa hàng nhỏ','Small-business owner communities'],g3d:['운영 규칙을 확인하고 전후 비교 사례를 공유해요.','Xem quy định nhóm rồi chia sẻ ví dụ trước và sau.','Check group rules, then share before-and-after examples.'],
 kpiL:['확인 지표:','Chỉ số theo dõi:','Metrics:'],kpiT:['생성한 문구를 실제로 게시한 비율, 일주일 안에 다시 사용한 비율','tỉ lệ nội dung được đăng thật, tỉ lệ quay lại dùng trong 1 tuần','share of generated copy actually posted, share who return within a week'],
+sit:[['모닝 세트','Set buổi sáng','Morning set'],['배달 메뉴','Món giao hàng','Delivery dish'],['새 케이크','Bánh mới','New cake'],['릴스용 음료','Đồ uống cho Reels','Drink for Reels']],
+sitd:[['재방문 이끌기','Kéo khách quay lại','Bring guests back'],['주문 늘리기','Thúc đẩy đặt món','Drive orders'],['가격 정하기 전에 써 보기','Thử khi chưa có giá','Try before a price is set'],['저장·댓글 받기','Xin lượt lưu, bình luận','Ask for saves and comments']],
+myVid:['촬영한 영상 선택','Chọn video đã quay','Choose your video'],myVidN:['촬영한 영상을 고르고 아래에서 자막을 고치세요. 영상은 내 휴대폰에서만, 처음 20초만 재생돼요.','Chọn video đã quay. Sửa phụ đề bên dưới. Video chỉ phát trên máy bạn, 20 giây đầu.','Choose a video you filmed and edit the subtitles below. It plays only on your device, first 20 seconds.'],
+subL:['자막','Phụ đề','Subtitle'],vidDel:['영상 빼기','Bỏ video','Remove video'],badVid:['MP4·MOV·WebM 영상만 가능해요','Chỉ nhận video MP4, MOV, WebM','MP4, MOV or WebM only'],
 foot:['데모 버전 · 동네 카페·식당의 신메뉴를, 가격 실수 없이 채널 문구와 촬영 컷으로.','Bản demo · nội dung món mới cho từng kênh, không sai giá.','Demo · new-menu copy for every channel, without price mistakes.'],
 };
 const UIX={ko:0,vi:1,en:2};
@@ -569,16 +573,16 @@ const TG=[
  {k:'family',l:['주말 가족','Gia đình cuối tuần','Weekend families'],h:{ko:'주말 나들이',vi:'Cuối tuần đi chơi',en:'Weekend outing'},tag:'#주말나들이'},
  {k:'local',l:['동네 주민','Cư dân quanh đây','Neighbors'],h:{ko:'동네 산책길',vi:'Đi dạo quanh khu phố',en:'Out for a walk'},tag:'#동네카페'},
  {k:'none',l:['선택 안 함','Chưa chọn','Not set'],h:null,tag:''}];
-const GL=[{k:'place',l:['플레이스 재방문·리뷰','Quay lại & đánh giá','Revisits & reviews']},{k:'delivery',l:['배달 주문','Đơn giao hàng','Delivery orders']},{k:'reels',l:['릴스 저장·댓글','Reels: lưu & bình luận','Reels saves & comments']}];
+const GL=[{k:'place',l:['재방문·리뷰','Khách quay lại và đánh giá','Revisits and reviews']},{k:'delivery',l:['배달 주문 늘리기','Thúc đẩy đặt món','Drive delivery orders']},{k:'reels',l:['릴스 저장·댓글','Xin lượt lưu, bình luận','Reels saves and comments']}];
 const TN=[{k:'plain',l:['담백','Mộc mạc','Plain']},{k:'warm',l:['감성','Cảm xúc','Warm']},{k:'value',l:['가성비','Giá hời','Good value']}];
-const LG=[{k:'ko',l:['한국어','Tiếng Hàn','Korean']},{k:'vi',l:['베트남어','Tiếng Việt','Vietnamese']},{k:'en',l:['영어','Tiếng Anh','English']},{k:'kovi',l:['한국어+베트남어','Hàn + Việt','Korean + Vietnamese'],pro:1}];
+const LG=[{k:'ko',l:['한국어','Tiếng Hàn','Korean']},{k:'vi',l:['베트남어','Tiếng Việt','Vietnamese']},{k:'en',l:['영어','Tiếng Anh','English']},{k:'kovi',l:['한국어 + 베트남어','한국어 + Tiếng Việt','Korean + Vietnamese'],pro:1}];
 const IDS=['shop','nko','nvi','cko','cvi','fko','fvi','pr','t1','t2'],RAD=['tg','gl','tn','lang'];
 const EX={nko:'모닝 세트',nvi:'Set buổi sáng',cko:'아메리카노 + 소금빵',cvi:'Americano + bánh mì muối',fko:'',fvi:'',pr:'5900',t1:'08:00',t2:'10:00',tg:'office',gl:'place',tn:'plain',lang:'kovi'};
 const GAL=[
- {type:'bakery',art:'food',src:1,v:{...EX}},
- {type:'cafe',art:'latte',src:1,v:{nko:'시그니처 아이스 솔티드 크림 라떼',nvi:'Latte kem muối đá',cko:'',cvi:'',fko:'오트밀크 무료 변경',fvi:'Đổi sữa yến mạch miễn phí',pr:'',t1:'',t2:'',tg:'student',gl:'reels',tn:'warm',lang:'kovi'}},
+ {type:'bakery',art:'food',v:{...EX}},
  {type:'rest',art:'bowl',v:{nko:'바지락 칼국수',nvi:'Mì dao nghêu',cko:'',cvi:'',fko:'',fvi:'',pr:'9000',t1:'11:00',t2:'15:00',tg:'local',gl:'delivery',tn:'plain',lang:'kovi'}},
- {type:'cafe',art:'cake',v:{nko:'딸기 생크림 케이크 조각',nvi:'Bánh kem dâu (1 miếng)',cko:'',cvi:'',fko:'',fvi:'',pr:'6500',t1:'',t2:'',tg:'family',gl:'reels',tn:'value',lang:'kovi'}},
+ {type:'bakery',art:'cake',v:{nko:'딸기 생크림 케이크 조각',nvi:'Bánh kem dâu (1 miếng)',cko:'',cvi:'',fko:'',fvi:'',pr:'',t1:'',t2:'',tg:'family',gl:'place',tn:'warm',lang:'kovi'}},
+ {type:'cafe',art:'latte',v:{nko:'시그니처 아이스 솔티드 크림 라떼',nvi:'Latte kem muối đá',cko:'',cvi:'',fko:'오트밀크 무료 변경',fvi:'Đổi sữa yến mạch miễn phí',pr:'',t1:'',t2:'',tg:'student',gl:'reels',tn:'warm',lang:'kovi'}},
 ];
 
 /* ---------- static text + chips ---------- */
@@ -745,10 +749,14 @@ let last=null;
 function sec(id,k,body){return`<div class="sec"><div class="sh"><h3>${t(k)}</h3><button type="button" class="cp" data-cp="${id}">${t('copy')}</button></div><div>${body}</div></div>`}
 function cols(langs,fn){return`<div class="bi" style="--n:${langs.length}">${langs.map(l=>`<div lang="${l}">${langs.length>1?`<span class="lh">${LN[l]}</span>`:''}${fn(l)}</div>`).join('')}</div>`}
 function render(o,sample,src){
+ if(!last||last.o!==o)subEd=[null,null,null,null];
  last={o,sample,src};const{langs,R,tags,C}=o,a=langs[0],b=langs[1];
  const tbl=`<div class="scroll"><table class="stack"><thead><tr>${R[a].col.map((c,i)=>`<th>${esc(c)}${b?` / ${esc(R[b].col[i])}`:''}</th>`).join('')}</tr></thead><tbody>${TIMES.map((tm,i)=>`<tr><td>${tm}${R[a].sec}</td>${[0,1].map(j=>`<td><span lang="${a}">${esc(R[a].cuts[i][j])}</span>${b?`<span class="v2" lang="${b}">${esc(R[b].cuts[i][j])}</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  $('#out').innerHTML=`<div class="ohead"><h2>${esc(o.name)}</h2>${sample?`<span class="note">${t('sample')}</span>`:''}<span class="src${src==='ai'?' ai':''}">${t(src==='ai'?'srcAi':'srcTpl')}</span></div>`
- +`<div class="sec"><div class="sh"><h3>${t('vid')}</h3><button type="button" class="cp" id="vpp"></button></div><div class="vwrap"><button type="button" class="ph9" id="ph9" aria-label="${t('play')} / ${t('pause')}"><div class="img" id="vimg"></div><div class="vtop"><b>REC</b><span id="vtc">0:00 / 0:20</span></div><div class="vsub" id="vsub"></div><div class="vbar"><i id="vbar"></i></div><span class="vplay" id="vbig"></span></button><div><div class="vlist" id="vlist"></div><p class="note" style="margin-top:10px">${t(photo?'vNoteP':'vNoteN')} ${t('vNote2')}</p></div></div></div>`
+ +`<div class="sec"><div class="sh"><h3>${t('vid')}</h3><button type="button" class="cp" id="vpp"></button></div><div class="vwrap"><button type="button" class="ph9" id="ph9" aria-label="${t('play')} / ${t('pause')}"><div class="img" id="vimg"></div><div class="vtop"><b>REC</b><span id="vtc">0:00 / 0:20</span></div><div class="vsub" id="vsub"></div><div class="vbar"><i id="vbar"></i></div><span class="vplay" id="vbig"></span></button><div><div class="vlist" id="vlist"></div><p class="note" style="margin-top:10px">${t(photo?'vNoteP':'vNoteN')} ${t('vNote2')}</p></div></div>
+ <div style="border-top:1px dashed var(--line);display:grid;gap:12px"><p class="note">${t('myVidN')}</p>
+ <div class="file"><label class="fb" for="mv">${t('myVid')}</label><input id="mv" type="file" accept="video/mp4,video/quicktime,video/webm"><span class="note" id="mvn">${myVid?esc(myVid.name):''}</span>${myVid?`<button type="button" class="x" id="mvx">${t('vidDel')}</button>`:''}</div>
+ <div class="pair">${TIMES.map((tm,i)=>`<label>${t('subL')} ${tm.replace('-','–')}s<input data-sub="${i}" value="${esc(subEd[i]??R[a].cuts[i][1])}"></label>`).join('')}</div></div></div>`
  +sec('hooks','s1',cols(langs,l=>`<ol>${R[l].hooks.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`))
  +sec('cap','s2',cols(langs,l=>`<div class="cap2">${esc(R[l].caption)}</div>`)+`<p class="tags">${esc(tags)}</p>`)
  +sec('board','s3',cols(langs,l=>`<div class="board">${esc(R[l].board)}</div>`))
@@ -763,33 +771,40 @@ async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t('c
 $('#out').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copyText(text(b.dataset.cp))});
 
 /* ---------- preview video ---------- */
+let myVid=null,subEd=[null,null,null,null];
+$('#out').addEventListener('input',e=>{const x=e.target.closest('[data-sub]');if(!x)return;subEd[+x.dataset.sub]=x.value;V.scene=-1;vDraw()});
+$('#out').addEventListener('change',e=>{if(e.target.id!=='mv')return;const f=e.target.files[0];if(!f)return;
+ if(!/^video\//.test(f.type)){toast(t('badVid'));return}
+ if(myVid)URL.revokeObjectURL(myVid.url);myVid={url:URL.createObjectURL(f),name:f.name};if(V.on)vToggle();V.t=0;render(last.o,last.sample,last.src)});
+$('#out').addEventListener('click',e=>{if(e.target.id!=='mvx')return;if(V.on)vToggle();URL.revokeObjectURL(myVid.url);myVid=null;V.t=0;render(last.o,last.sample,last.src)});
+const vEl=()=>$('#vimg video');
 const DUR=[3,6,6,5],START=[0,3,9,15],TOT=20;
 const MOVES=[p=>`scale(${1.55+.2*p})`,p=>`scale(1.25) translateX(${8-16*p}%)`,p=>`rotate(${-5+3*p}deg) scale(${1.15-.05*p})`,p=>`scale(${1.3-.3*p})`];
 let V={t:0,on:false,raf:0,last:0,o:null,scene:-1};
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function vInit(o){
  cancelAnimationFrame(V.raf);const keep=V.o===o?V.t:0;V={t:keep,on:false,raf:0,last:0,o,scene:-1};
- $('#vimg').innerHTML=photo?`<img src="${photo.url}" alt="">`:'<svg viewBox="80 40 300 300" preserveAspectRatio="xMidYMid slice"><use href="#food"/></svg>';
+ $('#vimg').innerHTML=myVid?`<video src="${myVid.url}" muted playsinline preload="auto"></video>`:photo?`<img src="${photo.url}" alt="">`:'<svg viewBox="80 40 300 300" preserveAspectRatio="xMidYMid slice"><use href="#food"/></svg>';
  const{langs,R}=o,a=R[langs[0]],b=langs[1]?R[langs[1]]:null;
  $('#vlist').innerHTML=TIMES.map((tm,i)=>`<button type="button" data-sc="${i}"><b>${tm}${a.sec}</b><span><span lang="${langs[0]}">${esc(a.cuts[i][0])}</span>${b?`<span class="v2" lang="${langs[1]}">${esc(b.cuts[i][0])}</span>`:''}</span></button>`).join('');
  $('#ph9').onclick=vToggle;$('#vpp').onclick=vToggle;
- $('#vlist').onclick=e=>{const x=e.target.closest('[data-sc]');if(x){V.t=START[+x.dataset.sc]+.01;vDraw();if(!V.on)vToggle()}};
+ $('#vlist').onclick=e=>{const x=e.target.closest('[data-sc]');if(x){V.t=START[+x.dataset.sc]+.01;const ve=vEl();if(ve)try{ve.currentTime=V.t}catch(err){}vDraw();if(!V.on)vToggle()}};
  vDraw();
 }
 function vDraw(){
  if(!V.o||!$('#vimg'))return;
  const tt=Math.min(V.t,TOT),i=tt>=15?3:tt>=9?2:tt>=3?1:0,p=RM()?0:(tt-START[i])/DUR[i];
- $('#vimg').style.transform=MOVES[i](Math.max(0,Math.min(1,p)));
+ $('#vimg').style.transform=myVid?'none':MOVES[i](Math.max(0,Math.min(1,p)));
  $('#vbar').style.width=(tt/TOT*100)+'%';
  $('#vtc').textContent=`0:${pad(Math.floor(tt))} / 0:20`;
- if(i!==V.scene){V.scene=i;const{langs,R}=V.o,a=R[langs[0]].cuts[i][1],b=langs[1]?R[langs[1]].cuts[i][1]:'';
+ if(i!==V.scene){V.scene=i;const{langs,R}=V.o,ed=subEd[i]!=null&&subEd[i]!==R[langs[0]].cuts[i][1],a=ed?subEd[i]:R[langs[0]].cuts[i][1],b=!ed&&langs[1]?R[langs[1]].cuts[i][1]:'';
   const el=$('#vsub');el.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;el.append(s)}
   $$('#vlist [data-sc]').forEach(x=>x.setAttribute('aria-current',x.dataset.sc==i))}
  $('#vbig').classList.toggle('hide',V.on);
  $('#vpp').textContent=t(V.on?'pause':(V.t>=TOT?'replay':'play'));
 }
-function vTick(now){if(!V.on)return;V.t+=(now-V.last)/1000;V.last=now;if(V.t>=TOT){V.t=TOT;V.on=false}vDraw();if(V.on)V.raf=requestAnimationFrame(vTick)}
-function vToggle(){if(!$('#vimg'))return;if(V.on){V.on=false;cancelAnimationFrame(V.raf);vDraw();return}if(V.t>=TOT){V.t=0;V.scene=-1}V.on=true;V.last=performance.now();vDraw();V.raf=requestAnimationFrame(vTick)}
+function vTick(now){if(!V.on)return;const ve=vEl();if(ve&&!ve.paused)V.t=ve.currentTime;else if(!ve)V.t+=(now-V.last)/1000;V.last=now;if(ve&&ve.ended)V.t=TOT;if(V.t>=TOT){V.t=TOT;V.on=false;if(ve)ve.pause()}vDraw();if(V.on)V.raf=requestAnimationFrame(vTick)}
+function vToggle(){if(!$('#vimg'))return;const ve=vEl();if(V.on){V.on=false;cancelAnimationFrame(V.raf);if(ve)ve.pause();vDraw();return}if(V.t>=TOT){V.t=0;V.scene=-1}if(ve){try{ve.currentTime=V.t}catch(e){}ve.play().catch(()=>{})}V.on=true;V.last=performance.now();vDraw();V.raf=requestAnimationFrame(vTick)}
 
 /* ---------- toast + modal ---------- */
 function toast(m){const el=document.createElement('div');el.className='toast';el.textContent=m;document.body.append(el);setTimeout(()=>el.remove(),2400)}
@@ -860,7 +875,7 @@ function renderGal(){
  $('#gal').innerHTML=GAL.map((g,i)=>{if(gf!=='all'&&g.type!==gf)return'';
   const o=build({...g.v,lang:L},''),r=o.R[L],gl=GL.find(x=>x.k===g.v.gl),ty={cafe:'fCafe',bakery:'fBakery',rest:'fRest'}[g.type];
   return`<article class="gc"><div class="gimg"><svg viewBox="0 0 400 250" aria-hidden="true">${g.art==='food'?'<use href="#food" width="400" height="300" y="-30"/>':`<use href="#${g.art}"/>`}</svg><div class="tagrow"><span class="tag">${t(ty)}</span><span class="tag p">${gl.l[UIX[ui]]}</span></div></div>
-  <div class="gb"><h3>${esc(L==='vi'?g.v.nvi:g.v.nko)}</h3><div class="board">${esc(r.board)}</div><p class="hook">${esc(r.hooks[0])}</p><button type="button" class="pri" data-ex="${i}">${t('useEx')}</button></div></article>`}).join('');
+  <div class="gb"><h3>${S.sit[i][UIX[ui]]}</h3><p class="note">${S.sitd[i][UIX[ui]]} · ${esc(L==='vi'?g.v.nvi:g.v.nko)}</p><div class="board">${esc(r.board)}</div><p class="hook">${esc(r.hooks[0])}</p><button type="button" class="pri" data-ex="${i}">${t('useEx')}</button></div></article>`}).join('');
 }
 $('#gf').addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(b){gf=b.dataset.gf;renderGal()}});
 $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;
