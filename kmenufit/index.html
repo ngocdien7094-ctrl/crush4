@@ -557,6 +557,7 @@ sit:[['모닝 세트','Set buổi sáng','Morning set'],['배달 메뉴','Món g
 sitd:[['재방문 이끌기','Kéo khách quay lại','Bring guests back'],['주문 늘리기','Thúc đẩy đặt món','Drive orders'],['가격 정하기 전에 써 보기','Thử khi chưa có giá','Try before a price is set'],['저장·댓글 받기','Xin lượt lưu, bình luận','Ask for saves and comments']],
 myVid:['촬영한 영상 선택','Chọn video đã quay','Choose your video'],myVidN:['촬영한 영상을 고르고 아래에서 자막을 고치세요. 영상은 내 휴대폰에서만, 처음 20초만 재생돼요.','Chọn video đã quay. Sửa phụ đề bên dưới. Video chỉ phát trên máy bạn, 20 giây đầu.','Choose a video you filmed and edit the subtitles below. It plays only on your device, first 20 seconds.'],
 subL:['자막','Phụ đề','Subtitle'],vidDel:['영상 빼기','Bỏ video','Remove video'],badVid:['MP4·MOV·WebM 영상만 가능해요','Chỉ nhận video MP4, MOV, WebM','MP4, MOV or WebM only'],
+spin:['다른 문구로 바꾸기','Đổi câu khác','Try other wording'],spinBusy:['새 문구 만드는 중…','Đang viết câu mới…','Writing new lines…'],
 foot:['데모 버전 · 동네 카페·식당의 신메뉴를, 가격 실수 없이 채널 문구와 촬영 컷으로.','Bản demo · nội dung món mới cho từng kênh, không sai giá.','Demo · new-menu copy for every channel, without price mistakes.'],
 };
 const UIX={ko:0,vi:1,en:2};
@@ -571,7 +572,7 @@ const TG=[
  {k:'office',l:['출근길 직장인','Dân văn phòng','Commuters'],h:{ko:'출근길',vi:'Trên đường đi làm',en:'On your way to work'},tag:'#출근길카페'},
  {k:'student',l:['등굣길 대학생','Sinh viên','Students'],h:{ko:'등굣길',vi:'Trên đường đến trường',en:'On your way to class'},tag:'#대학가카페'},
  {k:'family',l:['주말 가족','Gia đình cuối tuần','Weekend families'],h:{ko:'주말 나들이',vi:'Cuối tuần đi chơi',en:'Weekend outing'},tag:'#주말나들이'},
- {k:'local',l:['동네 주민','Cư dân quanh đây','Neighbors'],h:{ko:'동네 산책길',vi:'Đi dạo quanh khu phố',en:'Out for a walk'},tag:'#동네카페'},
+ {k:'local',l:['동네 주민','Cư dân quanh đây','Neighbors'],h:{ko:'동네 산책길',vi:'Đi dạo quanh khu phố',en:'Out for a walk'},tag:'#우리동네'},
  {k:'none',l:['선택 안 함','Chưa chọn','Not set'],h:null,tag:''}];
 const GL=[{k:'place',l:['재방문·리뷰','Khách quay lại và đánh giá','Revisits and reviews']},{k:'delivery',l:['배달 주문 늘리기','Thúc đẩy đặt món','Drive delivery orders']},{k:'reels',l:['릴스 저장·댓글','Xin lượt lưu, bình luận','Reels saves and comments']}];
 const TN=[{k:'plain',l:['담백','Mộc mạc','Plain']},{k:'warm',l:['감성','Cảm xúc','Warm']},{k:'value',l:['가성비','Giá hời','Good value']}];
@@ -626,13 +627,18 @@ function times(a,b){
 }
 function prices(p){const n=Number(p);if(!p||!isFinite(n)||n<=0)return null;return{ko:n.toLocaleString('ko-KR')+'원',vi:n.toLocaleString('vi-VN')+' won',en:'₩'+n.toLocaleString('en-US')}}
 function facts(v){
+ const txt=[v.nko,v.cko,v.fko,v.nvi,v.cvi].join(' ').toLowerCase();
+ const cat=/케이크|쿠키|마카롱|빙수|타르트|푸딩|디저트|와플|크로플|bánh kem|cake|dessert/.test(txt)?'dessert':/라떼|커피|아메리카노|에이드|티|차|스무디|주스|음료|밀크|에스프레소|latte|coffee|cà phê|trà|nước|sinh tố/.test(txt)&&!/빵|bánh mì/.test(txt)?'drink':/빵|크루아상|베이글|샌드위치|토스트|bánh mì|bread/.test(txt)?'bread':/국수|칼국수|라면|우동|국밥|찌개|덮밥|정식|비빔|밥|김밥|떡볶이|phở|bún|cơm|mì|noodle|rice/.test(txt)?'meal':'food';
+ const h0=v.t1?Number(v.t1.split(':')[0]):-1;
+ const ctx=h0<0?'none':h0<11?'morning':h0<15?'lunch':h0<18?'afternoon':'evening';
  const tm=times(v.t1,v.t2),p=prices(v.pr),tg=TG.find(x=>x.k===v.tg)||TG[4],L={};
  for(const l of['ko','vi','en']){
   const name=l==='vi'?(v.nvi||v.nko):v.nko,comp=l==='vi'?(v.cvi||v.cko):v.cko,feat=l==='vi'?(v.fvi||v.fko):v.fko;
   const items=comp?comp.split(/\s*[+,]\s*/).filter(Boolean):[];
   L[l]={name,comp,feat,items,first:items[0]||name,second:items[1]||'',what:comp||name,price:p?p[l]:'',time:tm?tm[l]:'',timeS:tm?tm[l+'S']:'',hook:tg.h?tg.h[l]:'',goal:v.gl,tone:v.tn};
  }
- return{L,tg,t:tm,p};
+ for(const l of['ko','vi','en'])Object.assign(L[l],{cat,ctx,tl:tg.k==='none'?'':tg.l[UIX[l]]});
+ return{L,tg,t:tm,p,cat,ctx};
 }
 const TPL={
  ko:f=>({hooks:[f.hook?`${f.hook}, ${f.what} 어때요?`:`오늘은 ${f.what} 어때요?`,[f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),{plain:`${f.name}, 간단하게 든든하게`,warm:`하루를 여는 작은 여유, ${f.name}`,value:f.price?`${f.price}으로 든든하게, ${f.name}`:`부담 없이 든든하게, ${f.name}`}[f.tone]],
@@ -651,15 +657,91 @@ const TPL={
   cuts:[[`Close-up of ${f.first} (split or lift it)`,f.hook?`${f.hook}: a bite of ${f.first}`:`A bite of ${f.first}`],f.second?[`Set ${f.second} down beside it`,`With ${f.second} too`]:['Turn the dish to show what makes it special',f.feat||f.name],[`Whole ${f.items.length>1?'set':'dish'} from a 45° angle`,[f.time,f.price].filter(Boolean).join(', ')||f.name],[{place:'Hand passing over the takeout bag',delivery:'Hand packing it into a delivery bag',reels:'Lift the dish toward the camera'}[f.goal],{place:'See you again. Leave a review!',delivery:'Order on the delivery app',reels:'Save it and tag a friend!'}[f.goal]]],
   col:['Time','Shot','Caption / voice'],sec:'s'})
 };
+/* ---------- copy engine: varied hooks, captions, hashtags ---------- */
+function rng(seed){let a=seed>>>0||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0};
+const pickN=(arr,n,r)=>{const a=arr.filter(Boolean),o=[];while(a.length&&o.length<n)o.push(a.splice(Math.floor(r()*a.length),1)[0]);return o};
+const one=(arr,r)=>arr[Math.floor(r()*arr.length)];
+const EMO={drink:'☕',bread:'🥐',meal:'🍜',dessert:'🍰',food:'🍽️'};
+const HK={
+ ko:[f=>`${f.hook||{morning:'바쁜 아침',lunch:'점심시간',afternoon:'나른한 오후',evening:'퇴근길',none:'오늘'}[f.ctx]}, ${f.what} 어때요?`,
+  f=>({morning:`아침을 거르기 아쉬운 날, ${f.name}`,lunch:`점심 메뉴 고민 끝, ${f.name}`,afternoon:`오후에 힘이 필요할 땐 ${f.name}`,evening:`오늘 하루 수고한 나에게, ${f.name}`,none:`오늘은 뭘로 할까? 고민될 땐 ${f.name}`})[f.ctx],
+  f=>f.price&&`${f.price}에 만나는 ${f.name}`,
+  f=>f.time&&`${f.time}, ${f.what}${f.price?' '+f.price:''}`,
+  f=>f.feat&&`${f.name}, 포인트는 ${f.feat}`,
+  f=>`새로 나온 ${f.name}, 먼저 만나 보세요`,
+  f=>({drink:`한 모금에 기분 전환, ${f.name}`,bread:`한 입 베어 물고 싶은 ${f.name}`,meal:`한 그릇으로 든든하게, ${f.name}`,dessert:`하루에 달콤한 쉼표 하나, ${f.name}`,food:`한 번 맛보면 생각나는 ${f.name}`})[f.cat],
+  f=>f.items.length>1&&`${f.items.join(' + ')}, 함께라서 더 좋은 조합`,
+  f=>f.tl&&`${f.tl}에게 딱 맞는 ${f.name}`,
+  f=>({plain:`${f.name}, 꾸밈없이 맛있게`,warm:`천천히 머물고 싶은 날의 ${f.name}`,value:f.price?`부담 없이 ${f.price}, ${f.name}`:`가볍게 즐기는 ${f.name}`})[f.tone],
+  f=>f.goal==='reels'&&`저장해 두고 꼭 먹어 볼 ${f.name}`,
+  f=>f.goal==='delivery'&&`집에서도 ${f.name}, 지금 주문하세요`,
+  f=>f.goal==='place'&&`지나가다 들르기 좋은 ${f.name}`],
+ vi:[f=>`${f.hook||{morning:'Sáng bận rộn',lunch:'Giờ trưa',afternoon:'Chiều uể oải',evening:'Tan làm rồi',none:'Hôm nay'}[f.ctx]}, thử ${f.what} nhé?`,
+  f=>({morning:`Sáng không muốn bỏ bữa? Có ${f.name}`,lunch:`Hết đau đầu chọn món trưa: ${f.name}`,afternoon:`Chiều cần nạp năng lượng? Có ${f.name}`,evening:`Thưởng cho mình sau một ngày dài: ${f.name}`,none:`Hôm nay chọn gì? Thử ${f.name}`})[f.ctx],
+  f=>f.price&&`${f.price} cho một phần ${f.name}`,
+  f=>f.time&&`${f.time}: ${f.what}${f.price?' '+f.price:''}`,
+  f=>f.feat&&`${f.name}, điểm nhấn: ${f.feat}`,
+  f=>`Món mới ${f.name}, thử ngay hôm nay`,
+  f=>({drink:`Một ngụm là đổi tâm trạng: ${f.name}`,bread:`Muốn cắn ngay một miếng: ${f.name}`,meal:`Một tô no lòng: ${f.name}`,dessert:`Một chút ngọt ngào cho ngày dài: ${f.name}`,food:`Ăn một lần là nhớ: ${f.name}`})[f.cat],
+  f=>f.items.length>1&&`${f.items.join(' + ')}, cặp đôi ăn ý`,
+  f=>f.tl&&`Dành cho ${f.tl.toLowerCase()}: ${f.name}`,
+  f=>({plain:`${f.name}: đơn giản mà ngon`,warm:`Ngày muốn chậm lại, có ${f.name}`,value:f.price?`No bụng mà nhẹ ví: ${f.name} ${f.price}`:`Nhẹ ví mà vẫn ngon: ${f.name}`})[f.tone],
+  f=>f.goal==='reels'&&`Lưu lại để nhất định phải thử: ${f.name}`,
+  f=>f.goal==='delivery'&&`Ở nhà vẫn có ${f.name}, đặt ngay nhé`,
+  f=>f.goal==='place'&&`Tiện đường ghé thử ${f.name}`],
+ en:[f=>`${f.hook||{morning:'Busy morning',lunch:'Lunch break',afternoon:'Slow afternoon',evening:'Heading home',none:'Today'}[f.ctx]}? Try ${f.what}.`,
+  f=>({morning:`Don't skip breakfast: ${f.name}`,lunch:`Lunch, sorted: ${f.name}`,afternoon:`Afternoon pick-me-up: ${f.name}`,evening:`You earned it today: ${f.name}`,none:`Can't decide today? ${f.name}`})[f.ctx],
+  f=>f.price&&`${f.name} for ${f.price}`,
+  f=>f.time&&`${f.time}: ${f.what}${f.price?' '+f.price:''}`,
+  f=>f.feat&&`${f.name}, with ${f.feat}`,
+  f=>`New: ${f.name}. Be the first to try it`,
+  f=>({drink:`One sip, new mood: ${f.name}`,bread:`Made for the first bite: ${f.name}`,meal:`A bowl that fills you up: ${f.name}`,dessert:`A sweet pause in your day: ${f.name}`,food:`Once you try it, you'll be back: ${f.name}`})[f.cat],
+  f=>f.items.length>1&&`${f.items.join(' + ')}: better together`,
+  f=>f.tl&&`Made for ${f.tl.toLowerCase()}: ${f.name}`,
+  f=>({plain:`${f.name}: simple and good`,warm:`For a slow kind of day: ${f.name}`,value:f.price?`Easy on the wallet: ${f.name} ${f.price}`:`Good food, fair price: ${f.name}`})[f.tone],
+  f=>f.goal==='reels'&&`Save this, then come try ${f.name}`,
+  f=>f.goal==='delivery'&&`${f.name}, delivered. Order now`,
+  f=>f.goal==='place'&&`Worth a stop on your way: ${f.name}`]
+};
+const CP={
+ ko:{open:{plain:['','오늘의 추천 메뉴.','기본에 충실한 메뉴를 소개해요.'],warm:['천천히 시작하고 싶은 날.','오늘은 나를 위한 작은 선물.','잠깐 쉬어 가도 괜찮아요.'],value:['가볍게, 든든하게, 부담 없이.','가성비 메뉴 찾고 있었다면 여기.','지갑도 마음도 가벼운 메뉴.']},
+  sense:{drink:['바쁜 하루 사이, 잠깐 숨 고르는 한 잔.','한 모금이면 기분이 달라져요.'],bread:['커피 한 잔과 곁들이기 좋은 빵.','손이 자꾸 가는 한 입.'],meal:['한 그릇이면 든든한 한 끼.','배도 마음도 채워 주는 한 그릇.'],dessert:['달콤한 한 입으로 하루를 마무리해요.','사진부터 찍고 싶어지는 디저트.'],food:['자꾸 생각나는 맛, 직접 확인해 보세요.','한 번 드셔 보시면 알게 될 거예요.']},
+  cta:{place:['다음에도 들러 주시고, 드셔 보신 솔직한 후기도 남겨 주세요.','드셔 보셨다면 솔직한 후기 한 줄 부탁드려요. 또 만나요!','오늘 들러 주신 분들, 솔직한 리뷰 기다릴게요.'],delivery:[n=>`배달앱에서 ${n} 주문해 보세요.`,n=>`지금 배달앱에서 ${n} 검색!`,n=>`집에서 편하게, ${n} 배달 주문하세요.`],reels:['나중에 보려면 저장해 두고, 같이 올 친구를 댓글로 불러 주세요.','저장 꾹! 같이 먹고 싶은 친구를 태그해 주세요.','먹어 보고 싶다면 댓글로 알려 주세요.']},tm:'⏰ ',pr:'💳 '},
+ vi:{open:{plain:['','Món gợi ý hôm nay.','Đơn giản, đúng vị.'],warm:['Một ngày muốn bắt đầu thật chậm.','Hôm nay tự thưởng cho mình một chút.','Ghé nghỉ chân một lát cũng được mà.'],value:['Nhẹ nhàng, no bụng, không lo giá.','Đang tìm món ngon mà vừa túi tiền?','Ví nhẹ, bụng no, lòng vui.']},
+  sense:{drink:['Giữa ngày bận rộn, một ly để thở chậm lại.','Một ngụm thôi là thấy khác ngay.'],bread:['Món bánh hợp với một tách cà phê.','Ăn một miếng lại muốn thêm miếng nữa.'],meal:['Một tô là đủ no cho cả buổi.','No bụng, ấm lòng.'],dessert:['Một miếng ngọt để khép lại ngày dài.','Đẹp đến mức muốn chụp ảnh trước khi ăn.'],food:['Vị ngon làm bạn nhớ mãi, thử là biết.','Ăn thử một lần rồi bạn sẽ hiểu.']},
+  cta:{place:['Lần sau ghé lại nhé, và để lại đánh giá thật lòng sau khi thưởng thức.','Ăn rồi thì để lại một dòng đánh giá thật lòng nhé. Hẹn gặp lại!','Cảm ơn bạn đã ghé, quán chờ đánh giá thật lòng của bạn.'],delivery:[n=>`Đặt ${n} trên app giao hàng nhé.`,n=>`Mở app giao hàng, tìm ${n} ngay!`,n=>`Ở nhà vẫn thưởng thức ${n}, đặt giao ngay.`],reels:['Lưu lại để lần sau ghé, và gọi bạn đi cùng ở phần bình luận.','Lưu ngay! Tag người bạn muốn đi ăn cùng nhé.','Muốn thử thì bình luận cho quán biết nha.']},tm:'⏰ ',pr:'💳 '},
+ en:{open:{plain:['','Today’s pick.','Simple, done right.'],warm:['For days you want to start slowly.','A small treat for yourself today.','Stay a while. You deserve it.'],value:['Simple, filling, easy on the wallet.','Looking for good food at a fair price?','Light on the wallet, big on comfort.']},
+  sense:{drink:['A sip to slow down in a busy day.','One sip and the mood changes.'],bread:['Made to go with your coffee.','Hard to stop at one bite.'],meal:['One bowl, and you’re set.','Fills you up, lifts you up.'],dessert:['A sweet bite to end a long day.','Pretty enough to photograph first.'],food:['A taste you’ll keep thinking about.','Try it once and you’ll see.']},
+  cta:{place:['Come back again, and leave an honest review after you try it.','Tried it? Leave us one honest line. See you again!','Thanks for stopping by. We’d love your honest review.'],delivery:[n=>`Order ${n} on the delivery app.`,n=>`Open your delivery app and search ${n}!`,n=>`Stay in and get ${n} delivered.`],reels:['Save this for your next visit, and tag a friend to bring along.','Save it! Tag the friend you’d share it with.','Want to try it? Tell us in the comments.']},tm:'⏰ ',pr:'💳 '}
+};
+const TAGS={cat:{drink:['#카페','#카페추천','#오늘의커피','#음료추천','#카페스타그램'],bread:['#빵스타그램','#베이커리','#빵지순례','#동네빵집'],meal:['#점심메뉴','#맛집추천','#오늘뭐먹지','#한그릇'],dessert:['#디저트','#디저트카페','#달달구리','#케이크맛집'],food:['#맛집','#동네맛집','#오늘뭐먹지','#맛스타그램']},
+ ctx:{morning:['#아침메뉴','#모닝커피','#출근길'],lunch:['#점심메뉴','#직장인점심'],afternoon:['#오후의여유','#티타임'],evening:['#퇴근길','#저녁메뉴'],none:[]},
+ goal:{place:['#재방문','#동네맛집','#솔직후기'],delivery:['#배달맛집','#배달추천','#배달음식'],reels:['#릴스','#저장각','#카페추천']}};
+function plan(F,v,r){
+ const ok=HK.ko.map((fn,i)=>fn(F.L.ko)?i:null).filter(i=>i!==null),c=CP.ko;
+ return{hk:pickN(ok,3,r),open:Math.floor(r()*c.open[v.tn].length),sense:Math.floor(r()*2),cta:Math.floor(r()*3),A:r()<.5,emo:v.tn!=='plain'||r()<.5};
+}
+function copyFor(l,f,shop,P){
+ const c=CP[l],H=P.hk.map(i=>HK[l][i](f)).filter(Boolean),emo=P.emo;
+ const factsA=[`${emo?EMO[f.cat]+' ':''}${f.name}${f.comp&&f.comp!==f.name?` (${f.comp})`:''}`,f.time&&(emo?c.tm:'')+f.time,f.price&&(emo?c.pr:'')+f.price].filter(Boolean).join('\n');
+ const factsB=`${f.time?f.time+' ':''}${f.name}${f.comp&&f.comp!==f.name?' | '+f.comp:''}${f.price?' '+f.price:''}`;
+ let cta=c.cta[f.goal][P.cta];if(typeof cta==='function')cta=cta(f.name);
+ const cap=[c.open[f.tone][P.open],c.sense[f.cat][P.sense],P.A?factsA:factsB,f.feat&&'✔ '+f.feat,cta,shop&&'— '+shop].filter(Boolean).join('\n');
+ return{hooks:H,caption:cap};
+}
+function tagsFor(F,v,r){const k=F.L.ko,nos=x=>'#'+x.replace(/[\s()+·,]/g,'');
+ return[...new Set([nos(k.name),...k.items.slice(0,2).map(nos),...pickN(TAGS.cat[F.cat],2,r),...pickN(TAGS.ctx[F.ctx],1,r),F.tg.tag,...pickN(TAGS.goal[v.gl],1,r),'#신메뉴'].filter(x=>x&&x.length>1))].slice(0,8).join(' ')}
+let spin=0;
 function build(v,shop){
  const F=facts(v),langs=v.lang==='kovi'?['ko','vi']:[v.lang],R={};
+ const seed=hash(JSON.stringify([v.nko,v.cko,v.fko,v.pr,v.t1,v.tg,v.gl,v.tn]))+spin*104729;
+ const P=plan(F,v,rng(seed));
  for(const l of langs){const f=F.L[l],x=TPL[l](f);
-  const main=`${f.time?f.time+' ':''}${f.name}${f.comp&&f.comp!==f.name?' | '+f.comp:''}${f.price?' '+f.price:''}`;
-  x.caption=[x.open,main,f.feat,x.cta,shop?'— '+shop:''].filter(Boolean).join('\n');
+  const cp=copyFor(l,f,shop,P);x.hooks=cp.hooks;x.caption=cp.caption;
   x.board=[f.name,f.timeS?`(${f.timeS})`:'',f.comp&&f.comp!==f.name?f.comp:'',f.price].filter(Boolean).join(' ');
   R[l]=x;}
- const k=F.L.ko,nos=s=>'#'+s.replace(/[\s()+·,]/g,'');
- const tags=[...new Set([nos(k.name),...k.items.map(nos),F.tg.tag,{place:'#동네맛집',delivery:'#배달맛집',reels:'#카페추천'}[v.gl]].filter(x=>x&&x.length>1))].join(' ');
+ const tags=tagsFor(F,v,rng(seed+31));
  const C=[];
  if(!v.cko)C.push(['세트 구성(포함된 메뉴)','Thành phần trong set/món','Items included']);
  if(!F.p)C.push(['가격','Giá bán','Price']);
@@ -670,7 +752,7 @@ function build(v,shop){
   if(v.fko&&!v.fvi)C.push(['특징 베트남어 표기','Đặc điểm bằng tiếng Việt','Vietnamese feature text']);}
  if(langs.includes('en'))C.push(['영어 메뉴 이름 (지금은 한국어 그대로)','Tên món tiếng Anh','English menu name (Korean kept for now)']);
  C.push({place:['포장·매장 이용에 같은 가격이 적용되는지','Giá mang đi và ăn tại quán có giống nhau không','Same price for takeout and dine-in?'],delivery:['배달앱 가격이 매장 가격과 같은지, 배달비·최소 주문 금액','Giá trên app giao hàng có giống giá tại quán không, phí giao và đơn tối thiểu','Delivery-app price vs in-store price, delivery fee, minimum order'],reels:['영상 배경 음악의 사용 권한','Quyền dùng nhạc nền cho video','Rights to the background music']}[v.gl]);
- return{langs,R,tags,C,name:v.nko};
+ return{langs,R,tags,C,name:v.nko,v,shop};
 }
 
 /* ---------- photo ---------- */
@@ -703,6 +785,9 @@ From the shop's facts, write channel copy, a menu board line and a 20-second sma
 6. Filming directions must work with one smartphone.
 7. Write in each requested language with the same facts. Vietnamese must be natural Vietnamese, so a Vietnamese owner can check the meaning of the Korean line.
 8. Tone: plain = 담백 (simple, honest); warm = 감성 (emotional, cozy); value = 가성비 (good value, without inventing discounts).
+9. Make it fresh and specific to this dish, never generic. The 3 hooks must use 3 different styles: a customer situation or question (use the target customer and the time of day), a mood or sensory moment (no invented ingredients or textures you cannot know), and a short fact line with price or hours if given. Avoid empty words like "맛있는", "최고의", "special".
+10. Caption: 3 to 6 short lines with line breaks: a hook line, one mood line, the facts (name, items, hours, price, each exactly as given), the feature if given, then the call to action. 1 to 3 fitting emoji are fine.
+11. Hashtags: mix the dish name, its category, time of day or occasion, and the channel; no hashtags for facts that were not given.
 # Output
 Return only JSON, no prose:
 {"out":{"<lang>":{"hooks":["3 opening lines"],"caption":"caption text, may use \\n line breaks, without hashtags","board":"one menu board line","cuts":[["0-3s scene","subtitle"],["3-9s scene","subtitle"],["9-15s scene","subtitle"],["15-20s scene","subtitle"]]}},
@@ -719,9 +804,10 @@ function aiFacts(v,shop){
 const won=s=>[...String(s).matchAll(/(?:₩\s?)?(\d{1,3}(?:[.,]\d{3})+|\d{3,})\s*(?:원|won)?/g)].filter(m=>/원|won|₩/.test(m[0])).map(m=>Number(m[1].replace(/[.,]/g,'')));
 const S2=x=>String(x??'');
 function dedupe(C){const seen=new Set();return C.filter(c=>{const k=c[0].replace(/\s/g,'');if(seen.has(k))return false;seen.add(k);return true})}
-async function aiBuild(v,shop){
+async function aiBuild(v,shop,vary){
  const base=build(v,shop),langs=base.langs;
  let msg=SYS+'\n\n# Facts (JSON)\n'+JSON.stringify(aiFacts(v,shop),null,1);
+ if(vary&&last&&last.o&&last.o.R)msg+='\n\n# Variation '+vary+'\nThe owner asked for new wording. Do not reuse these earlier hooks or caption openings; take a different angle:\n'+JSON.stringify(Object.fromEntries(Object.entries(last.o.R).map(([l,x])=>[l,{hooks:x.hooks,caption:x.caption.split('\n')[0]}])));
  let imgOK=false;if(photo){try{imgOK=!!(AI.limits&&(await AI.limits()).images)}catch(e){}}
  const opts={modelTier:'default',cache:false};
  if(photo&&imgOK){opts.images=[photo.blob];msg+='\n\n# Photo\nA photo of this menu is attached. Use it only to describe what is visibly there (look, colour, texture, plating) and to plan the shots. Do not name ingredients, sizes or prices that are not in the facts.'}
@@ -746,7 +832,7 @@ function aiBanner(){const el=$('#aib');el.textContent=t(aiState==='on'?'aiOn':ai
 /* ---------- output ---------- */
 const LN={ko:'한국어',vi:'Tiếng Việt',en:'English'},IX={ko:0,vi:1,en:2},TIMES=['0-3','3-9','9-15','15-20'];
 let last=null;
-function sec(id,k,body){return`<div class="sec"><div class="sh"><h3>${t(k)}</h3><button type="button" class="cp" data-cp="${id}">${t('copy')}</button></div><div>${body}</div></div>`}
+function sec(id,k,body){return`<div class="sec"><div class="sh"><h3>${t(k)}</h3>${id==='hooks'||id==='cap'?`<button type="button" class="cp" data-spin>↻ ${t('spin')}</button>`:''}<button type="button" class="cp" data-cp="${id}">${t('copy')}</button></div><div>${body}</div></div>`}
 function cols(langs,fn){return`<div class="bi" style="--n:${langs.length}">${langs.map(l=>`<div lang="${l}">${langs.length>1?`<span class="lh">${LN[l]}</span>`:''}${fn(l)}</div>`).join('')}</div>`}
 function render(o,sample,src){
  if(!last||last.o!==o)subEd=[null,null,null,null];
@@ -769,6 +855,12 @@ function text(id){if(!last)return'';const{langs,R,tags,C}=last.o;
  return langs.map(per).join('\n\n')}
 async function copyText(s){try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch(err){toast(t('copyFail'))}}
 $('#out').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copyText(text(b.dataset.cp))});
+let spinning=false;
+$('#out').addEventListener('click',async e=>{const b=e.target.closest('[data-spin]');if(!b||!last||spinning)return;
+ spinning=true;spin++;const{v,shop}=last.o,keepT=V.t;let res=null,src='tpl';
+ $$('[data-spin]').forEach(x=>{x.disabled=true;x.textContent='↻ '+t('spinBusy')});
+ if(last.src==='ai'&&AI){try{res=await aiBuild(v,shop,spin);src='ai'}catch(err){const c=err&&err.code;if(c==='not_granted'){AI=null;aiState='off';aiBanner()}toast(t(c==='rate_limited'?'aiBusy':'aiErr'))}}
+ const sub=subEd.slice();render(res||build(v,shop),false,src);subEd=sub;spinning=false;V.t=keepT;vDraw();});
 
 /* ---------- preview video ---------- */
 let myVid=null,subEd=[null,null,null,null];
