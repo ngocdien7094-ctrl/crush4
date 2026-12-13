@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-MenuFit demo</title>
+<meta name="claude:search" content="Bản demo giả lập của K-MenuFit (메뉴핏 AI): chủ quán cà phê hoặc quán ăn nhập món mới, giá, giờ bán và kênh đăng, rồi nhận câu mở đầu, caption kèm hashtag, dòng bảng menu và danh sách cảnh quay 20 giây bằng tiếng Hàn và tiếng Việt đặt cạnh nhau. Có màn hình đăng nhập, gói miễn phí và gói chủ quán, giới hạn số món mỗi tháng. Giao diện xanh dương và hồng, logo AD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--blue:#1f4fff;--blue2:#1638c4;--pink:#ff3d8b;
+--bg:light-dark(#ffffff,#0d1020);--ink:light-dark(#111633,#eef0ff);--mut:light-dark(#4d5680,#a9b0d6);
+--soft:light-dark(#f1f4ff,#161b34);--psoft:light-dark(#fff0f6,#2a1426);--line:light-dark(#d6dcf5,#2b3152);--card:light-dark(#fff,#131830)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+:lang(ko){font-family:"Noto Sans KR","Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:600}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.vi{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.hide{display:none!important}
+.pri{background:var(--blue);color:#fff}.pri:hover{background:var(--blue2)}
+.pk{background:var(--pink);color:#fff}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.logo{width:44px;height:44px;flex:none}
+.demo{background:var(--pink);color:#fff;font-size:13px;text-align:center;padding:6px 16px}
+
+/* login */
+#login{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.hero{background:var(--blue);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:28px;justify-content:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--pink);right:-160px;bottom:-180px;opacity:.9}
+.hero>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}
+.hero p{margin:0;max-width:34em;opacity:.92}
+.phone{background:#fff;color:#111633;border-radius:26px;padding:18px;max-width:380px;box-shadow:0 24px 0 -8px rgba(0,0,0,.18);border:6px solid #0e1a66}
+.phone small{color:#4d5680;display:block;font-size:13px}
+.phone .line{font-weight:800;font-size:17px;margin:4px 0 12px}
+.phone .cap{background:#fff0f6;border-radius:14px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+.phone .cap b{color:#d81b6a}
+.auth{display:flex;align-items:center;justify-content:center;padding:clamp(24px,5vw,64px)}
+.auth form{width:100%;max-width:400px;display:grid;gap:14px}
+.tabs{display:flex;background:var(--soft);border-radius:14px;padding:4px}
+.tabs button{flex:1;background:transparent;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input:focus{border-color:var(--blue)}
+.note{font-size:13px;color:var(--mut);margin:0}
+.or{text-align:center;font-size:13px;color:var(--mut)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;display:block;font-weight:400}
+.plan input{width:auto;min-height:0;margin:0 6px 0 0}
+.plan:has(input:checked){border-color:var(--pink);background:var(--psoft)}
+.plan b{font-size:15px}
+
+/* app */
+header{background:var(--blue);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .brand{margin-right:auto}
+header .brand small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.badge{background:var(--pink);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.use{font-size:13px;line-height:1.3}
+.use b{font-size:15px}
+header button{min-height:40px;padding:0 14px;background:rgba(255,255,255,.14);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:clamp(16px,3vw,36px) max(4vw,16px);max-width:1300px;margin:auto}
+.panel{background:var(--soft);border-radius:20px;padding:20px;display:grid;gap:16px;align-self:start}
+.panel h2{font-size:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-weight:400;display:block}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;line-height:1.25}
+.chips span i{font-style:normal;font-size:12.5px;color:var(--mut)}
+.chips input:checked+span{border-color:var(--blue);background:var(--blue);color:#fff}
+.chips input:checked+span i{color:#dfe5ff}
+.chips input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.lock{font-size:12px;color:var(--pink);font-weight:600}
+.row{display:flex;gap:8px;align-items:end}
+.row>*{flex:1}
+#go{min-height:52px;font-size:17px}
+.out{display:grid;gap:18px;align-content:start}
+.ohead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ohead h2{font-size:clamp(26px,3vw,36px);margin-right:auto}
+.sample{font-size:13px;color:var(--mut)}
+.sec{border:1.5px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.sec>div{padding:16px 18px}
+.sh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px!important;background:var(--soft)}
+.sh h3{font-size:17px;margin-right:auto}
+.sh h3 .vi{display:inline;margin-left:6px}
+.cp{min-height:36px;padding:0 12px;font-size:14px;background:var(--card);color:var(--blue);border:1.5px solid var(--line)}
+.bi{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:14px}
+.bi>div{display:grid;gap:8px;align-content:start}
+.lh{font-size:13px;font-weight:600;color:var(--mut)}
+.bi>div[lang=vi]{border-left:3px solid var(--pink);padding-left:12px}
+.bi>div[lang=ko]:not(:only-child),.bi>div[lang=en]:not(:only-child){border-left:3px solid var(--blue);padding-left:12px}
+ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.cap2{white-space:pre-line}
+.tags{color:var(--blue);font-weight:600}
+:root[data-theme=dark] .tags{color:#8fa6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tags{color:#8fa6ff}}
+.board{font-size:19px;font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td .vi{margin-top:2px}
+td:first-child{font-weight:800;color:var(--pink);white-space:nowrap}
+.chk li::marker{color:var(--pink)}
+.scroll{overflow-x:auto}
+.empty{padding:40px 18px;text-align:center;color:var(--mut)}
+
+/* modal */
+.mod{position:fixed;inset:0;background:rgba(10,14,40,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.box{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:640px;width:100%;display:grid;gap:16px;max-height:100%;overflow:auto}
+.box h2{font-size:24px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc>div{border:2px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
+.pc>div.on{border-color:var(--pink);background:var(--psoft)}
+.pc .pr{font-size:28px;font-weight:800}
+.pc ul{margin:0;padding-left:18px;font-size:15px}
+.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;z-index:10}
+
+@media(max-width:900px){#login{grid-template-columns:1fr}main{grid-template-columns:1fr}}
+@media(max-width:560px){.pair,.plans,.pc{grid-template-columns:1fr}.bi{grid-template-columns:1fr}.bi>div[lang]{border-left:0!important;padding-left:0!important}.bi>div[lang=vi]{border-top:2px dashed var(--pink);padding-top:10px!important}
+.use{order:5;width:100%}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="lg" viewBox="0 0 48 48"><rect x="1" y="1" width="30" height="30" rx="9" fill="#1f4fff" stroke="#fff" stroke-width="2"/><rect x="17" y="17" width="30" height="30" rx="9" fill="#ff3d8b" stroke="#fff" stroke-width="2"/><text x="16" y="23" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">A</text><text x="32" y="39" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#fff">D</text></symbol></defs></svg>
+
+<!-- LOGIN -->
+<section id="login">
+  <div class="hero">
+    <div class="brand"><svg class="logo"><use href="#lg"/></svg>K-MenuFit <span style="font-weight:400;opacity:.8">메뉴핏 AI</span></div>
+    <div>
+      <h1>신메뉴 문구,<br>가격은 그대로 채널에 맞게</h1>
+      <p style="margin-top:14px">동네 카페·식당의 신메뉴를, 가격 실수 없이 채널 문구와 촬영 컷으로.<br><span lang="vi">Viết quảng cáo tiếng Hàn, đọc lại nghĩa bằng tiếng Việt.</span></p>
+    </div>
+    <div class="phone" aria-label="결과 미리보기 · Xem trước kết quả">
+      <small>메뉴판 한 줄 · Dòng bảng menu</small>
+      <div class="line">모닝 세트 (08~10시) 아메리카노 + 소금빵 5,900원</div>
+      <div class="cap">출근길, 아메리카노 + 소금빵 어때요?<br><b lang="vi">Trên đường đi làm, thử Americano + bánh mì muối nhé?</b></div>
+      <small>확인 필요 · Cần xác nhận: 포장·매장 가격이 같은지</small>
+    </div>
+  </div>
+  <div class="auth">
+    <form id="af" novalidate>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="t-in" aria-selected="true">로그인 <span class="vi" style="display:inline">· Đăng nhập</span></button>
+        <button type="button" role="tab" id="t-up" aria-selected="false">회원가입 <span class="vi" style="display:inline">· Đăng ký</span></button>
+      </div>
+      <label>이메일 <span class="vi">Email</span><input id="em" type="email" autocomplete="username" placeholder="owner@cafe.kr" required></label>
+      <label>비밀번호 <span class="vi">Mật khẩu</span><input id="pw" type="password" autocomplete="current-password" required></label>
+      <div id="upx" class="hide" style="display:grid;gap:14px">
+        <label>매장 이름 <span class="vi">Tên quán</span><input id="shop0" placeholder="예: 소금빵 카페"></label>
+        <div class="plans">
+          <label class="plan"><input type="radio" name="pl" value="free" checked><b>무료 · Miễn phí</b><span class="vi">월 메뉴 2개 · 1 ngôn ngữ</span></label>
+          <label class="plan"><input type="radio" name="pl" value="pro"><b>사장님 플랜</b><span class="vi">9,900원/월 · 10 món · Hàn + Việt</span></label>
+        </div>
+      </div>
+      <p id="aerr" class="note" style="color:var(--pink)"></p>
+      <button class="pri" id="asub">로그인 · Đăng nhập</button>
+      <div class="or">또는 · hoặc</div>
+      <button type="button" class="ghost" id="demo" style="color:var(--blue)">데모 계정으로 둘러보기 · Dùng thử tài khoản demo</button>
+      <p class="note">데모 버전: 계정은 이 브라우저에만 저장되고 비밀번호는 저장하지 않습니다. 실제 비밀번호를 쓰지 마세요.<br>Bản giả lập: tài khoản chỉ lưu trên trình duyệt này, không lưu mật khẩu. Đừng dùng mật khẩu thật.</p>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app" class="hide">
+  <div class="demo">데모 버전 · 실제 AI 대신 규칙으로 문구를 만듭니다 &nbsp;|&nbsp; Bản giả lập · tạo văn bản theo mẫu, chưa dùng AI thật</div>
+  <header>
+    <div class="brand"><svg class="logo"><use href="#lg"/></svg><div>K-MenuFit<small id="hshop"></small></div></div>
+    <span class="badge" id="hplan"></span>
+    <div class="use" id="huse"></div>
+    <button id="bplan">요금제 · Gói</button>
+    <button id="bout">로그아웃 · Đăng xuất</button>
+  </header>
+  <main>
+    <form class="panel" id="f" novalidate>
+      <h2>신메뉴 입력 <span class="vi">Nhập món mới</span></h2>
+      <div class="row">
+        <label>매장 이름 <span class="vi">Tên quán <span class="lock" id="shoplock"></span></span><input id="shop" placeholder="예: 소금빵 카페"></label>
+        <button type="button" class="cp" id="saveshop" style="flex:none;min-height:46px">저장 · Lưu</button>
+      </div>
+      <div>
+        <div class="pair">
+          <label>메뉴·세트 이름 * <span class="vi">Tên món (tiếng Hàn)</span><input id="nko" required></label>
+          <label lang="vi">Tên món tiếng Việt <span class="vi">베트남어 이름</span><input id="nvi"></label>
+        </div>
+      </div>
+      <div class="pair">
+        <label>구성 <span class="vi">Thành phần (Hàn)</span><input id="cko" placeholder="아메리카노 + 소금빵"></label>
+        <label lang="vi">Thành phần (Việt) <span class="vi">구성 베트남어</span><input id="cvi"></label>
+      </div>
+      <div class="pair">
+        <label>특징·옵션 <span class="vi">Đặc điểm (Hàn)</span><input id="fko" placeholder="오트밀크 무료 변경"></label>
+        <label lang="vi">Đặc điểm (Việt) <span class="vi">특징 베트남어</span><input id="fvi"></label>
+      </div>
+      <div class="pair">
+        <label>가격 (원) <span class="vi">Giá (won)</span><input id="pr" type="number" inputmode="numeric" min="0" step="100"></label>
+        <div></div>
+      </div>
+      <div class="pair">
+        <label>판매 시작 <span class="vi">Giờ bắt đầu bán</span><input id="t1" type="time"></label>
+        <label>판매 종료 <span class="vi">Giờ kết thúc</span><input id="t2" type="time"></label>
+      </div>
+      <fieldset><legend>타깃 고객 <span class="vi">Khách hàng mục tiêu</span></legend><div class="chips" id="tg"></div></fieldset>
+      <fieldset><legend>채널·목표 <span class="vi">Kênh & mục tiêu</span></legend><div class="chips" id="gl"></div></fieldset>
+      <fieldset><legend>톤 <span class="vi">Giọng văn</span></legend><div class="chips" id="tn"></div></fieldset>
+      <fieldset><legend>출력 언어 <span class="vi">Ngôn ngữ đầu ra</span></legend><div class="chips" id="lg2"></div></fieldset>
+      <button class="pk" id="go">문구 만들기 · Tạo nội dung</button>
+      <p class="note">가격·시간은 입력한 값만 사용하고, 없는 정보는 '확인 필요'로 표시합니다.<br>Giá và giờ chỉ lấy đúng như bạn nhập; thông tin thiếu sẽ nằm ở mục "Cần xác nhận".</p>
+    </form>
+    <div class="out" id="out"></div>
+  </main>
+</section>
+
+<div id="modal"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('kmf.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kmf.'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('kmf.'+k)}catch(e){}}};
+const LIM={free:2,pro:10};
+const PLAN={free:'무료 · Miễn phí',pro:'사장님 플랜 · Gói chủ quán'};
+const month=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
+let user=store.get('user',null);
+
+const TG=[
+ {k:'office',ko:'출근길 직장인',vi:'Dân văn phòng',h:{ko:'출근길',vi:'Trên đường đi làm',en:'On your way to work'},tag:'#출근길카페'},
+ {k:'student',ko:'등굣길 대학생',vi:'Sinh viên',h:{ko:'등굣길',vi:'Trên đường đến trường',en:'On your way to class'},tag:'#대학가카페'},
+ {k:'family',ko:'주말 가족',vi:'Gia đình cuối tuần',h:{ko:'주말 나들이',vi:'Cuối tuần đi chơi',en:'Weekend outing'},tag:'#주말나들이'},
+ {k:'local',ko:'동네 주민',vi:'Cư dân quanh đây',h:{ko:'동네 산책길',vi:'Đi dạo quanh khu phố',en:'Out for a walk'},tag:'#동네카페'},
+ {k:'none',ko:'선택 안 함',vi:'Chưa chọn',h:null,tag:''}];
+const GL=[{k:'place',ko:'플레이스 재방문·리뷰',vi:'Quay lại & đánh giá'},{k:'delivery',ko:'배달 주문',vi:'Đơn giao hàng'},{k:'reels',ko:'릴스 저장·댓글',vi:'Reels: lưu & bình luận'}];
+const TN=[{k:'plain',ko:'담백',vi:'Mộc mạc'},{k:'warm',ko:'감성',vi:'Cảm xúc'},{k:'value',ko:'가성비',vi:'Giá hời'}];
+const LG=[{k:'ko',ko:'한국어',vi:'Tiếng Hàn'},{k:'vi',ko:'베트남어',vi:'Tiếng Việt'},{k:'en',ko:'영어',vi:'Tiếng Anh'},{k:'kovi',ko:'한국어+베트남어',vi:'Hàn + Việt',pro:1}];
+const chips=(id,name,arr)=>{$(id).innerHTML=arr.map(o=>`<label><input type="radio" name="${name}" id="${name}-${o.k}" value="${o.k}"><span>${o.ko}<i>${o.vi}${o.pro?' · 사장님 플랜':''}</i></span></label>`).join('')};
+chips('#tg','tg',TG);chips('#gl','gl',GL);chips('#tn','tn',TN);chips('#lg2','lang',LG);
+
+const EX={shop:'',nko:'모닝 세트',nvi:'Set buổi sáng',cko:'아메리카노 + 소금빵',cvi:'Americano + bánh mì muối',fko:'',fvi:'',pr:'5900',t1:'08:00',t2:'10:00',tg:'office',gl:'place',tn:'plain',lang:'kovi'};
+const IDS=['shop','nko','nvi','cko','cvi','fko','fvi','pr','t1','t2'];
+const RAD=['tg','gl','tn','lang'];
+function setForm(v){IDS.forEach(i=>$('#'+i).value=v[i]??'');RAD.forEach(r=>{const el=$(`#${r}-${v[r]}`);if(el)el.checked=true})}
+function getForm(){const v={};IDS.forEach(i=>v[i]=$('#'+i).value.trim());RAD.forEach(r=>v[r]=(document.querySelector(`input[name=${r}]:checked`)||{}).value);return v}
+
+/* formatting of fixed facts */
+const pad=n=>String(n).padStart(2,'0');
+const hm=t=>{const[h,m]=t.split(':').map(Number);return{h,m}};
+function times(a,b){
+ if(!a||!b)return null;const A=hm(a),B=hm(b);
+ const kp=h=>h<12?'오전':'오후',k12=h=>h%12||12;
+ const kpart=(x,end)=>k12(x.h)+(x.m?`시 ${x.m}분`:(end?'시':''));
+ const ko=kp(A.h)===kp(B.h)?`${kp(A.h)} ${kpart(A)}~${kpart(B,1)}`:`${kp(A.h)} ${kpart(A,1)}~${kp(B.h)} ${kpart(B,1)}`;
+ const anyM=A.m||B.m;
+ const koS=anyM?`${pad(A.h)}:${pad(A.m)}~${pad(B.h)}:${pad(B.m)}`:`${pad(A.h)}~${pad(B.h)}시`;
+ const vh=x=>`${x.h}h${x.m?pad(x.m):''}`;
+ const vs=B.h<=12?' sáng':(A.h>=12&&B.h<=18?' chiều':(A.h>=17?' tối':''));
+ const vi=`${vh(A)}–${vh(B)}${vs}`;
+ const e12=x=>`${x.h%12||12}${x.m?':'+pad(x.m):''}`,ap=h=>h<12?'am':'pm';
+ const en=ap(A.h)===ap(B.h)?`${e12(A)}–${e12(B)}${ap(B.h)}`:`${e12(A)}${ap(A.h)}–${e12(B)}${ap(B.h)}`;
+ return{ko,koS,vi,viS:`${vh(A)}–${vh(B)}`,en,enS:en};
+}
+function prices(p){const n=Number(p);if(!p||!isFinite(n)||n<=0)return null;return{ko:n.toLocaleString('ko-KR')+'원',vi:n.toLocaleString('vi-VN')+' won',en:'₩'+n.toLocaleString('en-US')}}
+
+function facts(v){
+ const t=times(v.t1,v.t2),p=prices(v.pr),tg=TG.find(x=>x.k===v.tg)||TG[4];
+ const L={};
+ for(const l of['ko','vi','en']){
+  const name=l==='vi'?(v.nvi||v.nko):v.nko, comp=l==='vi'?(v.cvi||v.cko):v.cko, feat=l==='vi'?(v.fvi||v.fko):v.fko;
+  const items=comp?comp.split(/\s*[+,]\s*/).filter(Boolean):[];
+  L[l]={name,comp,feat,items,first:items[0]||name,second:items[1]||'',what:comp||name,price:p?p[l]:'',time:t?t[l]:'',timeS:t?t[l+'S']:'',hook:tg.h?tg.h[l]:'',goal:v.gl,tone:v.tn};
+ }
+ return{L,tg,t,p};
+}
+
+const TPL={
+ ko:f=>({
+  hooks:[f.hook?`${f.hook}, ${f.what} 어때요?`:`오늘은 ${f.what} 어때요?`,
+   [f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+   {plain:`${f.name}, 간단하게 든든하게`,warm:`하루를 여는 작은 여유, ${f.name}`,value:f.price?`${f.price}으로 든든하게, ${f.name}`:`부담 없이 든든하게, ${f.name}`}[f.tone]],
+  open:{plain:'',warm:'천천히 시작하고 싶은 날.',value:'가볍게, 든든하게, 부담 없이.'}[f.tone],
+  cta:{place:'다음에도 들러 주시고, 드셔 보신 솔직한 후기도 남겨 주세요.',delivery:`배달앱에서 ${f.name} 주문해 보세요.`,reels:'다음에 들를 때 보려면 저장해 두고, 같이 올 친구를 댓글로 불러 주세요.'}[f.goal],
+  cuts:[[`${f.first} 근접 샷 (반으로 가르거나 들어 올리기)`,f.hook?`${f.hook} ${f.first} 한 입`:`${f.first} 한 입`],
+   f.second?[`옆에 ${f.second} 내려놓기`,`${f.second}까지 함께`]:['메뉴를 돌려 가며 특징 보여 주기',f.feat||f.name],
+   [`${f.items.length>1?'세트':'메뉴'} 전체를 45도 각도에서 촬영`,[f.time,f.price].filter(Boolean).join(', ')||f.name],
+   [{place:'포장을 건네는 손',delivery:'배달 봉투에 담는 손',reels:'카메라 쪽으로 메뉴 들어 올리기'}[f.goal],{place:'또 만나요. 후기도 남겨 주세요',delivery:'배달앱에서 주문하세요',reels:'저장하고 친구 태그!'}[f.goal]]],
+  col:['시간','찍을 장면','자막 / 멘트'],sec:'초'}),
+ vi:f=>({
+  hooks:[f.hook?`${f.hook}, thử ${f.what} nhé?`:`Hôm nay thử ${f.what} nhé?`,
+   [f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+   {plain:`${f.name}: gọn nhẹ, no lâu`,warm:`Chút thảnh thơi mở đầu ngày mới, ${f.name}`,value:f.price?`${f.price}, ${f.name} no bụng`:`No bụng mà nhẹ ví, ${f.name}`}[f.tone]],
+  open:{plain:'',warm:'Một ngày muốn bắt đầu thật chậm.',value:'Nhẹ nhàng, no bụng, không lo giá.'}[f.tone],
+  cta:{place:'Lần sau ghé lại nhé, và để lại đánh giá thật lòng sau khi thưởng thức.',delivery:`Đặt ${f.name} trên app giao hàng nhé.`,reels:'Lưu lại để lần sau ghé, và gọi bạn đi cùng ở phần bình luận.'}[f.goal],
+  cuts:[[`Cận cảnh ${f.first} (bẻ đôi hoặc nâng lên)`,f.hook?`${f.hook}, một miếng ${f.first}`:`Một miếng ${f.first}`],
+   f.second?[`Đặt ${f.second} bên cạnh`,`Thêm ${f.second}`]:['Xoay món để thấy điểm đặc biệt',f.feat||f.name],
+   [`Quay cả ${f.items.length>1?'set':'món'} từ góc 45 độ`,[f.time,f.price].filter(Boolean).join(', ')||f.name],
+   [{place:'Tay trao túi mang đi',delivery:'Tay cho món vào túi giao hàng',reels:'Nâng món về phía camera'}[f.goal],{place:'Hẹn gặp lại. Nhớ để lại đánh giá nhé',delivery:'Đặt trên app giao hàng',reels:'Lưu lại và tag bạn bè!'}[f.goal]]],
+  col:['Thời gian','Cảnh quay','Phụ đề / lời thoại'],sec:'s'}),
+ en:f=>({
+  hooks:[f.hook?`${f.hook}? Try ${f.what}.`:`Try ${f.what} today.`,
+   [f.time,[f.what,f.price].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+   {plain:`${f.name}: simple and filling`,warm:`A slow, easy start: ${f.name}`,value:f.price?`${f.price} for ${f.what}`:`Filling and easy on the wallet: ${f.name}`}[f.tone]],
+  open:{plain:'',warm:'For days you want to start slowly.',value:'Simple, filling, easy on the wallet.'}[f.tone],
+  cta:{place:'Come back again, and leave an honest review after you try it.',delivery:`Order ${f.name} on the delivery app.`,reels:'Save this for your next visit, and tag a friend to bring along.'}[f.goal],
+  cuts:[[`Close-up of ${f.first} (split or lift it)`,f.hook?`${f.hook}: a bite of ${f.first}`:`A bite of ${f.first}`],
+   f.second?[`Set ${f.second} down beside it`,`With ${f.second} too`]:['Turn the dish to show what makes it special',f.feat||f.name],
+   [`Whole ${f.items.length>1?'set':'dish'} from a 45° angle`,[f.time,f.price].filter(Boolean).join(', ')||f.name],
+   [{place:'Hand passing over the takeout bag',delivery:'Hand packing it into a delivery bag',reels:'Lift the dish toward the camera'}[f.goal],{place:'See you again. Leave a review!',delivery:'Order on the delivery app',reels:'Save it and tag a friend!'}[f.goal]]],
+  col:['Time','Shot','Caption / voice'],sec:'s'})
+};
+
+function build(v,shop){
+ const F=facts(v),langs=v.lang==='kovi'?['ko','vi']:[v.lang];
+ const R={};
+ for(const l of langs){const f=F.L[l],t=TPL[l](f);
+  const main=`${f.time?f.time+' ':''}${f.name}${f.comp&&f.comp!==f.name?' | '+f.comp:''}${f.price?' '+f.price:''}`;
+  t.caption=[t.open,main,f.feat,t.cta,shop?'— '+shop:''].filter(Boolean).join('\n');
+  t.board=[f.name,f.timeS?`(${f.timeS})`:'',f.comp&&f.comp!==f.name?f.comp:'',f.price].filter(Boolean).join(' ');
+  R[l]=t;}
+ const k=F.L.ko,nos=s=>'#'+s.replace(/[\s()+·,]/g,'');
+ const tags=[...new Set([nos(k.name),...k.items.map(nos),F.tg.tag,{place:'#동네맛집',delivery:'#배달맛집',reels:'#카페추천'}[v.gl]].filter(t=>t&&t.length>1))].join(' ');
+ const C=[];
+ if(!v.cko)C.push(['세트 구성(포함된 메뉴)','Thành phần trong set/món','Items included']);
+ if(!F.p)C.push(['가격','Giá bán','Price']);
+ if(!F.t)C.push(['판매 시간','Giờ bán','Selling hours']);
+ if(v.tg==='none')C.push(['타깃 고객','Khách hàng mục tiêu','Target customer']);
+ if(langs.includes('vi')){if(!v.nvi)C.push(['메뉴 이름 베트남어 표기 (지금은 한국어 그대로)','Tên món tiếng Việt (đang giữ nguyên chữ Hàn)','Vietnamese menu name']);
+  if(v.cko&&!v.cvi)C.push(['구성 베트남어 표기','Thành phần bằng tiếng Việt','Vietnamese item names']);
+  if(v.fko&&!v.fvi)C.push(['특징 베트남어 표기','Đặc điểm bằng tiếng Việt','Vietnamese feature text']);}
+ if(langs.includes('en'))C.push(['영어 메뉴 이름 (지금은 한국어 그대로)','Tên món tiếng Anh','English menu name (Korean kept for now)']);
+ C.push({place:['포장·매장 이용에 같은 가격이 적용되는지','Giá mang đi và ăn tại quán có giống nhau không','Same price for takeout and dine-in?'],delivery:['배달앱 가격이 매장 가격과 같은지, 배달비·최소 주문 금액','Giá trên app giao hàng có giống giá tại quán không, phí giao và đơn tối thiểu','Delivery-app price vs in-store price, delivery fee, minimum order'],reels:['영상 배경 음악의 사용 권한','Quyền dùng nhạc nền cho video','Rights to the background music']}[v.gl]);
+ return{langs,R,tags,C,name:v.nko};
+}
+
+const LN={ko:'한국어',vi:'Tiếng Việt',en:'English'},IX={ko:0,vi:1,en:2};
+const TIMES=['0-3','3-9','9-15','15-20'];
+let last=null;
+function sec(id,ko,vi,body){return`<div class="sec"><div class="sh"><h3>${ko}<span class="vi">${vi}</span></h3><button type="button" class="cp" data-cp="${id}">복사 · Sao chép</button></div><div>${body}</div></div>`}
+function cols(langs,fn){return`<div class="bi" style="--n:${langs.length}">${langs.map(l=>`<div lang="${l}">${langs.length>1?`<span class="lh">${LN[l]}</span>`:''}${fn(l)}</div>`).join('')}</div>`}
+function render(o,isSample){
+ last=o;const{langs,R,tags,C}=o,ko=langs[0];
+ const cut=langs.map(l=>R[l]);
+ const tbl=`<div class="scroll"><table class="stack"><thead><tr>${R[ko].col.map((c,i)=>`<th>${esc(c)}${langs[1]?` <span class="vi">${esc(R[langs[1]].col[i])}</span>`:''}</th>`).join('')}</tr></thead><tbody>${TIMES.map((t,i)=>`<tr><td>${t}${R[ko].sec}</td>${[0,1].map(j=>`<td><span lang="${ko}">${esc(R[ko].cuts[i][j])}</span>${langs[1]?`<span class="vi" lang="${langs[1]}">${esc(R[langs[1]].cuts[i][j])}</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ $('#out').innerHTML=`<div class="ohead"><h2>${esc(o.name)}<span class="vi" style="font-size:15px;margin-top:4px">결과 · Kết quả</span></h2>${isSample?'<span class="sample">기획안 예시 입력 · Ví dụ từ bản kế hoạch</span>':''}</div>`
+ +sec('hooks','1. 첫 문장 3안','Ba câu mở đầu',cols(langs,l=>`<ol>${R[l].hooks.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`))
+ +sec('cap','2. 채널 문구','Caption + hashtag',cols(langs,l=>`<div class="cap2">${esc(R[l].caption)}</div>`)+`<p class="tags">${esc(tags)}</p>`)
+ +sec('board','3. 메뉴판 한 줄','Dòng bảng menu',cols(langs,l=>`<div class="board">${esc(R[l].board)}</div>`))
+ +sec('cuts','4. 20초 컷 리스트','Cảnh quay 20 giây · 1 điện thoại',tbl)
+ +sec('chk','5. 확인 필요','Cần xác nhận',cols(langs,l=>`<ul class="chk">${C.map(c=>`<li>${esc(c[IX[l]])}</li>`).join('')}</ul>`));
+}
+function text(id){if(!last)return'';const{langs,R,tags,C}=last;
+ const per=l=>({hooks:R[l].hooks.map((h,i)=>`${i+1}. ${h}`).join('\n'),cap:R[l].caption+'\n'+tags,board:R[l].board,cuts:TIMES.map((t,i)=>`${t}${R[l].sec} | ${R[l].cuts[i][0]} | ${R[l].cuts[i][1]}`).join('\n'),chk:C.map(c=>'- '+c[IX[l]]).join('\n')})[id];
+ return langs.map(per).join('\n\n');}
+
+/* toast + modal */
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
+function modal(html){$('#modal').innerHTML=`<div class="mod" role="dialog" aria-modal="true"><div class="box">${html}</div></div>`;$('#modal .box button')?.focus()}
+const close=()=>$('#modal').innerHTML='';
+function planModal(why){
+ const p=user.plan;
+ modal(`<h2>요금제 <span class="vi" style="font-size:16px">Chọn gói</span></h2>${why?`<p class="note" style="color:var(--pink);font-size:15px">${why}</p>`:''}
+ <div class="pc"><div class="${p==='free'?'on':''}"><b>무료 · Miễn phí</b><div class="pr">0원</div><ul><li>월 메뉴 2개 · 2 món/tháng</li><li>한 가지 언어 출력 · 1 ngôn ngữ</li></ul></div>
+ <div class="${p==='pro'?'on':''}"><b>사장님 플랜 · Gói chủ quán</b><div class="pr">9,900원<span class="vi" style="display:inline"> /월 · tháng</span></div><ul><li>월 메뉴 10개 · 10 món/tháng</li><li>한국어+베트남어 나란히 보기 · Hàn + Việt song song</li><li>매장 정보 저장 · Lưu thông tin quán</li></ul></div></div>
+ <p class="note">데모라서 결제 없이 바로 바뀝니다. · Bản giả lập: đổi gói ngay, không thanh toán.</p>
+ <div class="acts"><button type="button" class="ghost" data-x>닫기 · Đóng</button><button type="button" class="pk" data-plan="${p==='pro'?'free':'pro'}">${p==='pro'?'무료로 변경 · Về gói miễn phí':'사장님 플랜 시작 · Nâng cấp'}</button></div>`);
+}
+$('#modal').addEventListener('click',e=>{
+ if(e.target.matches('[data-x],.mod'))close();
+ const pl=e.target.closest('[data-plan]');if(pl){user.plan=pl.dataset.plan;save();close();head();toast(user.plan==='pro'?'사장님 플랜으로 변경 · Đã nâng cấp':'무료 플랜으로 변경 · Đã về gói miễn phí')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* auth */
+function save(){store.set('user',user);const all=store.get('users',{});all[user.email]=user;store.set('users',all)}
+let mode='in';
+function setMode(m){mode=m;$('#t-in').setAttribute('aria-selected',m==='in');$('#t-up').setAttribute('aria-selected',m==='up');$('#upx').classList.toggle('hide',m==='in');$('#asub').textContent=m==='in'?'로그인 · Đăng nhập':'가입하고 시작 · Đăng ký & bắt đầu';$('#pw').autocomplete=m==='in'?'current-password':'new-password';$('#aerr').textContent=''}
+$('#t-in').onclick=()=>setMode('in');$('#t-up').onclick=()=>setMode('up');
+$('#af').addEventListener('submit',e=>{e.preventDefault();
+ const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value;
+ if(!/^\S+@\S+\.\S+$/.test(em)){$('#aerr').textContent='이메일 형식을 확인해 주세요 · Email chưa đúng định dạng';return}
+ if(pw.length<4){$('#aerr').textContent='비밀번호는 4자 이상 · Mật khẩu tối thiểu 4 ký tự';return}
+ const all=store.get('users',{});
+ if(mode==='in'){if(!all[em]){$('#aerr').textContent='가입된 계정이 없어요. 회원가입을 눌러 주세요 · Chưa có tài khoản, hãy đăng ký';return}user=all[em]}
+ else{if(all[em]){$('#aerr').textContent='이미 가입된 이메일이에요 · Email đã được đăng ký';return}
+  user={email:em,shop:$('#shop0').value.trim(),plan:document.querySelector('input[name=pl]:checked').value,usage:{}}}
+ save();start();
+});
+$('#demo').onclick=()=>{const all=store.get('users',{});user=all['demo@kmenufit.app']||{email:'demo@kmenufit.app',shop:'소금빵 카페',plan:'pro',usage:{}};save();start()};
+$('#bout').onclick=()=>{store.del('user');user=null;$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#pw').value=''};
+$('#bplan').onclick=()=>planModal('');
+
+function used(){return(user.usage||{})[month()]||[]}
+function head(){
+ $('#hshop').textContent=user.shop||user.email;
+ $('#hplan').textContent=PLAN[user.plan];
+ $('#huse').innerHTML=`이번 달 <b>${used().length}/${LIM[user.plan]}</b> 메뉴<br><span style="opacity:.85">Tháng này ${used().length}/${LIM[user.plan]} món</span>`;
+ $('#shoplock').textContent=user.plan==='pro'?'':'· 사장님 플랜 · Gói chủ quán';
+}
+$('#saveshop').onclick=()=>{if(user.plan!=='pro'){planModal('매장 정보 저장은 사장님 플랜 기능이에요 · Lưu thông tin quán thuộc gói chủ quán');return}user.shop=$('#shop').value.trim();save();head();toast('저장했어요 · Đã lưu')};
+
+/* generate */
+const draftKey=()=>'draft.'+user.email;
+$('#f').addEventListener('input',()=>store.set(draftKey(),getForm()));
+$('#f').addEventListener('submit',e=>{e.preventDefault();
+ const v=getForm();
+ if(!v.nko){$('#nko').focus();toast('메뉴 이름을 입력해 주세요 · Hãy nhập tên món');return}
+ if(v.t1&&v.t2&&v.t2<=v.t1){$('#t2').focus();toast('종료 시간이 시작보다 늦어야 해요 · Giờ kết thúc phải sau giờ bắt đầu');return}
+ if(v.lang==='kovi'&&user.plan!=='pro'){planModal('한국어+베트남어 나란히 보기는 사장님 플랜 기능이에요. 무료 플랜은 한 가지 언어만 출력합니다. · Xem song song Hàn + Việt thuộc gói chủ quán; gói miễn phí chỉ có 1 ngôn ngữ.');return}
+ const key=v.nko.replace(/\s+/g,''),u=used();
+ if(!u.includes(key)){if(u.length>=LIM[user.plan]){planModal(`이번 달 메뉴 ${LIM[user.plan]}개를 모두 썼어요. 같은 메뉴는 다시 만들어도 차감되지 않습니다. · Bạn đã dùng hết ${LIM[user.plan]} món tháng này; tạo lại món cũ không bị tính thêm.`);return}
+  user.usage=user.usage||{};user.usage[month()]=[...u,key];save();head()}
+ render(build(v,user.plan==='pro'?$('#shop').value.trim():''),false);
+ if(matchMedia('(max-width:900px)').matches)$('#out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
+$('#out').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;
+ try{await navigator.clipboard.writeText(text(b.dataset.cp));toast('복사했어요 · Đã sao chép')}catch(err){toast('복사가 막혔어요. 직접 선택해 주세요 · Không sao chép được, hãy bôi đen để chép')}});
+
+function start(){
+ $('#login').classList.add('hide');$('#app').classList.remove('hide');
+ const d=store.get(draftKey(),null);
+ setForm(d||{...EX,shop:user.shop||''});
+ if(!d)$('#shop').value=user.shop||'';
+ head();
+ const v=getForm();
+ const lang=v.lang==='kovi'&&user.plan!=='pro'?'ko':v.lang;
+ render(build({...v,lang},user.plan==='pro'?v.shop:''),!d);
+}
+if(user)start();
+}
+</script>
+</body>
+</html>
