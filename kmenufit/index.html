@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K-MenuFit demo</title>
-<meta name="claude:search" content="Bản demo giả lập của K-MenuFit (메뉴핏 AI): chủ quán cà phê hoặc quán ăn nhập món mới, giá, giờ bán và kênh đăng, rồi nhận câu mở đầu, caption kèm hashtag, dòng bảng menu và danh sách cảnh quay 20 giây bằng tiếng Hàn và tiếng Việt đặt cạnh nhau. Có màn hình đăng nhập, gói miễn phí và gói chủ quán, giới hạn số món mỗi tháng. Giao diện xanh dương và hồng, logo AD.">
+<meta name="claude:search" content="Bản demo của K-MenuFit (메뉴핏 AI): chủ quán cà phê hoặc quán ăn nhập món mới, giá, giờ bán và kênh đăng, rồi nhận câu mở đầu, caption kèm hashtag, dòng bảng menu và danh sách cảnh quay 20 giây bằng tiếng Hàn và tiếng Việt đặt cạnh nhau, do AI viết theo quy tắc giữ nguyên giá và giờ. Có màn hình đăng nhập, gói miễn phí và gói chủ quán, giới hạn số món mỗi tháng. Giao diện xanh dương và hồng, logo AD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -87,7 +87,8 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
 .out{display:grid;gap:18px;align-content:start}
 .ohead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .ohead h2{font-size:clamp(26px,3vw,36px);margin-right:auto}
-.sample{font-size:13px;color:var(--mut)}
+.sample{font-size:13px;color:var(--mut)}.src{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--psoft);color:var(--pink)}.src.ai{background:var(--blue);color:#fff}
+#go[disabled]{opacity:.7;cursor:wait}
 .sec{border:1.5px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
 .sec>div{padding:16px 18px}
 .sh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px!important;background:var(--soft)}
@@ -177,7 +178,7 @@ td:first-child{font-weight:800;color:var(--pink);white-space:nowrap}
 
 <!-- APP -->
 <section id="app" class="hide">
-  <div class="demo">데모 버전 · 실제 AI 대신 규칙으로 문구를 만듭니다 &nbsp;|&nbsp; Bản giả lập · tạo văn bản theo mẫu, chưa dùng AI thật</div>
+  <div class="demo"><span id="aimode">데모 버전 · AI 연결 확인 중 &nbsp;|&nbsp; Bản demo · đang kiểm tra kết nối AI</span></div>
   <header>
     <div class="brand"><svg class="logo"><use href="#lg"/></svg><div>K-MenuFit<small id="hshop"></small></div></div>
     <span class="badge" id="hplan"></span>
@@ -349,11 +350,11 @@ const TIMES=['0-3','3-9','9-15','15-20'];
 let last=null;
 function sec(id,ko,vi,body){return`<div class="sec"><div class="sh"><h3>${ko}<span class="vi">${vi}</span></h3><button type="button" class="cp" data-cp="${id}">복사 · Sao chép</button></div><div>${body}</div></div>`}
 function cols(langs,fn){return`<div class="bi" style="--n:${langs.length}">${langs.map(l=>`<div lang="${l}">${langs.length>1?`<span class="lh">${LN[l]}</span>`:''}${fn(l)}</div>`).join('')}</div>`}
-function render(o,isSample){
+function render(o,isSample,src){
  last=o;const{langs,R,tags,C}=o,ko=langs[0];
  const cut=langs.map(l=>R[l]);
  const tbl=`<div class="scroll"><table class="stack"><thead><tr>${R[ko].col.map((c,i)=>`<th>${esc(c)}${langs[1]?` <span class="vi">${esc(R[langs[1]].col[i])}</span>`:''}</th>`).join('')}</tr></thead><tbody>${TIMES.map((t,i)=>`<tr><td>${t}${R[ko].sec}</td>${[0,1].map(j=>`<td><span lang="${ko}">${esc(R[ko].cuts[i][j])}</span>${langs[1]?`<span class="vi" lang="${langs[1]}">${esc(R[langs[1]].cuts[i][j])}</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
- $('#out').innerHTML=`<div class="ohead"><h2>${esc(o.name)}<span class="vi" style="font-size:15px;margin-top:4px">결과 · Kết quả</span></h2>${isSample?'<span class="sample">기획안 예시 입력 · Ví dụ từ bản kế hoạch</span>':''}</div>`
+ $('#out').innerHTML=`<div class="ohead"><h2>${esc(o.name)}<span class="vi" style="font-size:15px;margin-top:4px">결과 · Kết quả</span></h2>${isSample?'<span class="sample">기획안 예시 입력 · Ví dụ từ bản kế hoạch</span>':''}${src==='ai'?'<span class="src ai">AI 생성 · Do AI viết</span>':src==='tpl'?'<span class="src">템플릿 · Theo mẫu</span>':''}</div>`
  +sec('hooks','1. 첫 문장 3안','Ba câu mở đầu',cols(langs,l=>`<ol>${R[l].hooks.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>`))
  +sec('cap','2. 채널 문구','Caption + hashtag',cols(langs,l=>`<div class="cap2">${esc(R[l].caption)}</div>`)+`<p class="tags">${esc(tags)}</p>`)
  +sec('board','3. 메뉴판 한 줄','Dòng bảng menu',cols(langs,l=>`<div class="board">${esc(R[l].board)}</div>`))
@@ -363,6 +364,58 @@ function render(o,isSample){
 function text(id){if(!last)return'';const{langs,R,tags,C}=last;
  const per=l=>({hooks:R[l].hooks.map((h,i)=>`${i+1}. ${h}`).join('\n'),cap:R[l].caption+'\n'+tags,board:R[l].board,cuts:TIMES.map((t,i)=>`${t}${R[l].sec} | ${R[l].cuts[i][0]} | ${R[l].cuts[i][1]}`).join('\n'),chk:C.map(c=>'- '+c[IX[l]]).join('\n')})[id];
  return langs.map(per).join('\n\n');}
+
+/* real AI via platform */
+let AI=null;
+const SYS=`# Role
+You write marketing copy for small cafes, bakeries and casual restaurants in Korea, including shops run by Vietnamese and other foreign owners.
+# Task
+From the shop's facts, write channel copy, a menu board line and a 20-second smartphone cut list.
+# Rules
+1. Use only the facts given. Never invent prices, times, ingredients, discounts, locations or preparation time.
+2. Keep each price attached to exactly the items it was given for. Never move it to another item. Write prices and times exactly as given in the facts for each language.
+3. If a needed fact is missing, leave it out of the copy and list it under "checks".
+4. Open with the menu or a customer situation. No greetings or "we introduce".
+5. The call to action follows the goal: review & re-visit = ask visitors to come again and leave an honest review (no reward for reviews); delivery = order the menu; reels = save or comment.
+6. Filming directions must work with one smartphone.
+7. Write in each requested language with the same facts. Vietnamese must be natural Vietnamese, so a Vietnamese owner can check the meaning of the Korean line.
+8. Tone: plain = 담백 (simple, honest); warm = 감성 (emotional, cozy); value = 가성비 (good value, without inventing discounts).
+# Output
+Return only JSON, no prose:
+{"out":{"<lang>":{"hooks":["3 opening lines"],"caption":"caption text, may use \\n line breaks, without hashtags","board":"one menu board line","cuts":[["0-3s scene","subtitle"],["3-9s scene","subtitle"],["9-15s scene","subtitle"],["15-20s scene","subtitle"]]}},
+ "tags":"5 to 7 Korean hashtags separated by spaces",
+ "checks":[{"ko":"...","vi":"...","en":"..."}]}
+"out" has exactly one key per requested language code. "checks" lists facts that are missing or need the owner's confirmation; use [] if none.`;
+function aiFacts(v,shop){
+ const F=facts(v),g=GL.find(x=>x.k===v.gl),t=TN.find(x=>x.k===v.tn);
+ const per=l=>{const f=F.L[l];return{menu_name:f.name,items:f.comp||null,features:f.feat||null,price:f.price||null,selling_hours:f.time||null,menu_board_hours:f.timeS||null}};
+ return{languages:v.lang==='kovi'?['ko','vi']:[v.lang],facts_by_language:{ko:per('ko'),vi:per('vi'),en:per('en')},
+  target_customer:F.tg.k==='none'?null:F.tg.ko+' / '+F.tg.vi,goal:v.gl+' ('+g.ko+')',tone:v.tn+' ('+t.ko+')',shop_name:shop||null,
+  vietnamese_given_by_owner:{menu_name:!!v.nvi,items:!!v.cvi,features:!!v.fvi}};
+}
+const won=s=>[...String(s).matchAll(/(?:₩\s?)?(\d{1,3}(?:[.,]\d{3})+|\d{3,})\s*(?:원|won)?/g)].filter(m=>/원|won|₩/.test(m[0])).map(m=>Number(m[1].replace(/[.,]/g,'')));
+async function aiBuild(v,shop){
+ const base=build(v,shop),langs=base.langs;
+ const msg=SYS+'\n\n# Facts (JSON)\n'+JSON.stringify(aiFacts(v,shop),null,1);
+ const r=await AI.json(msg,{modelTier:'default',cache:false});
+ const out=r&&r.out;if(!out)throw new Error('empty');
+ const R={};
+ for(const l of langs){const o=out[l],t=base.R[l];if(!o)throw new Error('lang '+l);
+  const S=x=>typeof x==='string'?x:'';
+  const cuts=Array.isArray(o.cuts)?o.cuts.slice(0,4).map(c=>[S(c&&c[0]),S(c&&c[1])]):[];
+  while(cuts.length<4)cuts.push(t.cuts[cuts.length]);
+  R[l]={...t,hooks:(Array.isArray(o.hooks)?o.hooks.map(S).filter(Boolean).slice(0,3):t.hooks),caption:S(o.caption)||t.caption,board:S(o.board)||t.board,cuts};}
+ const C=[...base.C];
+ for(const c of Array.isArray(r.checks)?r.checks:[]){if(c&&typeof c==='object'&&(c.ko||c.vi))C.push([S2(c.ko||c.vi),S2(c.vi||c.ko),S2(c.en||c.ko)])}
+ const all=JSON.stringify(R),p=Number(v.pr)||0,bad=[...new Set(won(all).filter(n=>n!==p))];
+ if(bad.length)C.unshift([`AI 문구에 입력하지 않은 가격이 있어요: ${bad.map(n=>n.toLocaleString('ko-KR')+'원').join(', ')}. 게시 전에 꼭 고쳐 주세요`,`Văn bản AI có giá bạn không nhập: ${bad.map(n=>n.toLocaleString('vi-VN')+' won').join(', ')}. Hãy sửa trước khi đăng`,`AI copy has a price you did not enter: ${bad.join(', ')}`]);
+ const tags=typeof r.tags==='string'&&r.tags.trim()?r.tags.trim():base.tags;
+ return{...base,R,C:dedupe(C),tags};
+}
+const S2=x=>String(x??'');
+function dedupe(C){const seen=new Set();return C.filter(c=>{const k=c[0].replace(/\s/g,'');if(seen.has(k))return false;seen.add(k);return true})}
+function aiBanner(){const el=$('#aimode');el.innerHTML=AI?'AI 연결됨 · 처음 한 번 사용 허락이 필요해요 &nbsp;|&nbsp; Đã nối AI · lần đầu cần cho phép sử dụng':'AI를 쓸 수 없는 화면이라 템플릿으로 만듭니다 &nbsp;|&nbsp; Không dùng được AI ở đây, đang tạo theo mẫu'}
+(async()=>{try{AI=await window.claude?.use?.('sample')||null}catch(e){AI=null}aiBanner()})();
 
 /* toast + modal */
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
@@ -413,7 +466,7 @@ $('#saveshop').onclick=()=>{if(user.plan!=='pro'){planModal('매장 정보 저�
 /* generate */
 const draftKey=()=>'draft.'+user.email;
 $('#f').addEventListener('input',()=>store.set(draftKey(),getForm()));
-$('#f').addEventListener('submit',e=>{e.preventDefault();
+$('#f').addEventListener('submit',async e=>{e.preventDefault();
  const v=getForm();
  if(!v.nko){$('#nko').focus();toast('메뉴 이름을 입력해 주세요 · Hãy nhập tên món');return}
  if(v.t1&&v.t2&&v.t2<=v.t1){$('#t2').focus();toast('종료 시간이 시작보다 늦어야 해요 · Giờ kết thúc phải sau giờ bắt đầu');return}
@@ -421,7 +474,16 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
  const key=v.nko.replace(/\s+/g,''),u=used();
  if(!u.includes(key)){if(u.length>=LIM[user.plan]){planModal(`이번 달 메뉴 ${LIM[user.plan]}개를 모두 썼어요. 같은 메뉴는 다시 만들어도 차감되지 않습니다. · Bạn đã dùng hết ${LIM[user.plan]} món tháng này; tạo lại món cũ không bị tính thêm.`);return}
   user.usage=user.usage||{};user.usage[month()]=[...u,key];save();head()}
- render(build(v,user.plan==='pro'?$('#shop').value.trim():''),false);
+ const shop=user.plan==='pro'?$('#shop').value.trim():'';
+ let res=null,src='tpl';
+ if(AI){const b=$('#go'),lbl=b.textContent;b.disabled=true;b.textContent='AI가 쓰는 중… · AI đang viết…';
+  $('#out').setAttribute('aria-busy','true');
+  try{res=await aiBuild(v,shop);src='ai'}
+  catch(err){const c=err&&err.code;
+   if(c==='not_granted'){AI=null;aiBanner()}
+   toast(c==='rate_limited'?'AI 요청이 많아요. 잠시 후 다시 · AI đang bận, thử lại sau':c==='not_granted'?'AI 사용이 허락되지 않아 템플릿으로 만들었어요 · Chưa cho phép AI, đã tạo theo mẫu':'AI 응답을 못 받아 템플릿으로 만들었어요 · AI lỗi, đã tạo theo mẫu')}
+  finally{b.disabled=false;b.textContent=lbl;$('#out').removeAttribute('aria-busy')}}
+ render(res||build(v,shop),false,src);
  if(matchMedia('(max-width:900px)').matches)$('#out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
 $('#out').addEventListener('click',async e=>{const b=e.target.closest('[data-cp]');if(!b)return;
@@ -435,7 +497,7 @@ function start(){
  head();
  const v=getForm();
  const lang=v.lang==='kovi'&&user.plan!=='pro'?'ko':v.lang;
- render(build({...v,lang},user.plan==='pro'?v.shop:''),!d);
+ render(build({...v,lang},user.plan==='pro'?v.shop:''),!d,'tpl');
 }
 if(user)start();
 }
